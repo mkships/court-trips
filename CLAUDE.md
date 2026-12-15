@@ -24,6 +24,7 @@ decision changes, and date the change.
 | Directory | Lists and links out, no booking | Court Trips, TennisTraveller, Pickleball Resort Guide |
 | Booking software | Takes payment on the operator's behalf, behind the operator's own page | WeTravel, a Shopify or Squarespace checkout |
 | Lead | An operator we know of but haven't listed yet | /admin/operators → Leads |
+| Trip dates | A trip's dated sessions. Say "trip dates" on landing pages and "dates" elsewhere; "departures" was retired (Nov 2026) because it read like an airport board | |
 
 The test: where does the player pay? The operator → operator. The site in the middle → marketplace.
 Signs of a marketplace: trips from many different organisers (names, ratings, "hosted by"), "List your
@@ -71,10 +72,11 @@ the admin tab is "Marketplaces & directories".
   sport) and is a strength in Europe and Bali.
 - **First harvest, Nov 2026:** about 90 new drafts. Europe 21, North America 46, SE Asia 13,
   Maldives & Caribbean 9. The Maldives has no listings yet (only leads, e.g. COMO Maalifushi).
+- `harvest/venues-todo.md` lists draft venues still to fill in and those short of photos.
 - **Leads** live in the database (`organizations.status = 'lead'`) with a note on what to check. The
   import saves the report's leads and turns a lead active when a listing names it.
 - **Ideas noted, not done:** Active Away's 2027 calendar PDF as a better source (the fetch can't read
-  PDFs); Casa de Campo as a Places to Stay entry; researching which marketplaces offer affiliate
+  PDFs); Casa de Campo as a venue on /resorts ("Resorts & clubs"); researching which marketplaces offer affiliate
   programmes; a map view.
 
 ## Owner preferences and how to work here
@@ -83,13 +85,15 @@ the admin tab is "Marketplaces & directories".
   copy-paste blocks, one per command, and say what output to expect.
 - Copy should be concise and on-brand, and UI should feel considered rather than generic. The owner
   gives detailed UI feedback from screenshots; fix what's asked and keep hover, focus and disabled
-  states consistent (the shared rules in `web/src/lib/ui.ts`).
+  states consistent (the shared rules in `web/src/lib/ui.ts`). The logo, colours and illustration
+  come from the First Light kit in `brand/first-light/`.
 - **Open a PR only when asked; merge only when told.** Branch per piece of work. Full PR links, never
   a bare `#8`.
 - Commits and PRs carry no model names. Never ask for secrets in chat: they go in Vercel or
   `web/.env.local`.
-- Admin sign-in (GitHub OAuth, one account) works on production only, not on preview links; locally,
-  `/admin/auth/dev` signs in during development.
+- Admin sign-in is GitHub OAuth for one account. It works on production and on `*.vercel.app` preview
+  links (updated Dec 2026: GitHub accepts any subdomain of the callback's host). Locally, "Continue
+  without GitHub" on the sign-in page (`/admin/auth/dev`) signs in during development only.
 - Deploys run the database migrations (`web/scripts/migrate.mjs` in the build); each preview gets
   its own Neon branch. Import pending harvest files before merging a migration that backfills them.
 
