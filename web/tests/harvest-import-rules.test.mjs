@@ -208,11 +208,17 @@ describe("venue matching", () => {
     expect(matchVenue("La Manga Club Murcia", "Spain", venues)?.id).toBe(2);
   });
 
-  // venue-link.mjs gives "Sani Resort" / "Sani Resort Halkidiki" as its example of a match, but
-  // "resort" is dropped first, leaving "sani": too short for the contains rule. This records
-  // today's behaviour; change it here if the rule changes.
-  it("doesn't match a longer form when the shared part is under 8 letters", () => {
-    expect(matchVenue("Sani Resort Halkidiki", "Greece", venues)).toBeNull();
+  it("matches a short name's longer forms", () => {
+    expect(matchVenue("Sani Resort Halkidiki", "Greece", venues)?.id).toBe(1);
+    expect(matchVenue("The Sani Resort, Halkidiki", "Greece", venues)?.id).toBe(1);
+    // and the other way round: a venue saved under the longer name
+    expect(matchVenue("Sani Resort", "Greece", [{ id: 9, name: "Sani Resort Halkidiki", aliases: [], country: "Greece" }])?.id).toBe(9);
+  });
+
+  it("doesn't match a short name that only appears inside a longer one", () => {
+    const clubs = [{ id: 4, name: "Tennis Club", aliases: [], country: "Spain" }];
+    expect(matchVenue("Marbella Tennis Club", "Spain", clubs)).toBeNull();
+    expect(matchVenue("Sani", "Greece", [{ id: 5, name: "Sani Beach Hotel", aliases: [], country: "Greece" }])).toBeNull();
   });
 
   it("doesn't match across countries or on short names", () => {
