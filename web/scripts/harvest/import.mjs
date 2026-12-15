@@ -28,7 +28,8 @@ import { mkdir, readdir, rename } from "node:fs/promises";
 import path from "node:path";
 import { fetchPhoto, storePhoto } from "../../src/lib/photo-store.mjs";
 import { CACHE, OUT, readJson, REPORT, RUN, STATE, writeJson } from "./lib.mjs";
-import { today, validate, validateVenue } from "./validate.mjs";
+import { existingAction, MISSED_RUNS_TO_FLAG, planMerge, same } from "./import-rules.mjs";
+import { validate, validateVenue } from "./validate.mjs";
 import { linkVenues } from "./venue-link.mjs";
 
 const WEB = path.dirname(path.dirname(path.dirname(new URL(import.meta.url).pathname)));
@@ -43,8 +44,6 @@ if (!url) {
 }
 const sql = neon(url);
 const now = new Date().toISOString();
-const PRICE_TOLERANCE = 0.25;
-const MISSED_RUNS_TO_FLAG = 2;
 
 // ---------- photos: stored by src/lib/photo-store.mjs, the same as /admin's "Add photos" ----------
 async function storePhotos(slug, images) {
@@ -58,48 +57,6 @@ async function storePhotos(slug, images) {
     }
   }
   return paths;
-}
-
-// ---------- comparing a new reading with what's in the database ----------
-const FIELDS = {
-  title: "title", organizer: "organizer", description: "description", booking_url: "booking_url", category: "category",
-  sports: "sports", level: "level", country: "country", city_region: "city_region", venue_name: "venue_name",
-  schedule_notes: "schedule_notes", currency: "currency", price_unit: "price_unit", price_notes: "price_notes",
-  inclusions: "inclusions", court_surfaces: "court_surfaces", coaching_hours_total: "coaching_hours_total",
-  player_to_coach_ratio: "player_to_coach_ratio", capacity: "capacity", accommodation_type: "accommodation_type",
-  coaches: "coaches", languages: "languages", price_min: "price_min", price_max: "price_max",
-};
-const NUMERIC = new Set(["price_min", "price_max", "coaching_hours_total"]);
-// filled only when empty: a person's value always wins
-const FILL_ONLY = ["lat", "lng", "contact_email", "contact_phone", "theme", "gender", "ratings", "data_quality_score"];
-
-const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
-const near = (a, b) => a != null && b != null && b > 0 && Math.abs(a - b) / b <= PRICE_TOLERANCE;
-
-function sessionsDiff(existing, next) {
-  const upcoming = existing.filter((s) => s.start_date >= today());
-  const byStart = new Map(upcoming.map((s) => [s.start_date, s]));
-  const nextStarts = new Set(next.map((s) => s.start_date));
-  const removed = upcoming.filter((s) => !nextStarts.has(s.start_date));
-  let safe = removed.length === 0;
-  let changed = removed.length > 0;
-  for (const s of next) {
-    const old = byStart.get(s.start_date);
-    if (!old) {
-      changed = true; // a new date: safe
-      continue;
-    }
-    if (old.end_date !== s.end_date) {
-      changed = true;
-      safe = false;
-    }
-    if (old.status !== s.status || old.booking_url !== s.booking_url) changed = true;
-    if (!same(old.price_override, s.price_override)) {
-      changed = true;
-      if (!(old.price_override == null || near(s.price_override, old.price_override))) safe = false;
-    }
-  }
-  return { changed, safe, upcoming };
 }
 
 // ---------- operators and marketplaces (organizations) ----------
@@ -248,15 +205,12 @@ for (const f of files) {
     continue;
   }
 
-  if (existing.status === "archived") {
+  const action = existingAction(existing);
+  if (action === "archived") {
     summary.archivedSkipped.push(label);
     continue;
   }
 
-  const live = ["active", "sold_out"].includes(existing.status) && !existing.needs_review;
-  // the import stamps updated_at and last_seen_at together, so a later updated_at means a person saved it
-  const lastHarvest = new Date(existing.last_seen_at ?? existing.scraped_at ?? 0).getTime();
-  const editedByHand = new Date(existing.updated_at).getTime() > lastHarvest + 2000;
   // links a person set stay; the harvest only fills them in
   const seen = {
     last_seen_at: now, updated_at: now, missed_runs: 0, listing_url: existing.listing_url ?? r.listing_url,
@@ -264,7 +218,7 @@ for (const f of files) {
   };
   const photos = Number(existing.photo_count) === 0 && r.images.length ? r.images : [];
 
-  if (!live && !editedByHand) {
+  if (action === "replace") {
     if (!dryRun) {
       await sql.transaction([
         // an untouched draft takes the new reading whole, its operator link included
@@ -278,30 +232,12 @@ for (const f of files) {
   }
 
   // live or hand-edited: apply what's safe, propose the rest
-  const safe = {};
-  const fields = {};
-  for (const [key, col] of Object.entries(FIELDS)) {
-    // numeric columns come back from Postgres as text ("22.5"); compare them as numbers
-    if (NUMERIC.has(col) && existing[col] != null) existing[col] = Number(existing[col]);
-    if (same(existing[col], r[key])) continue;
-    if ((key === "price_min" || key === "price_max") && (existing[col] == null || near(r[key], Number(existing[col])))) safe[col] = r[key];
-    else fields[col] = { from: existing[col], to: r[key] };
-  }
-  const empty = (v) => v == null || same(v, {}) || same(v, []);
-  for (const col of FILL_ONLY) if (empty(existing[col]) && !empty(r[col])) safe[col] = r[col];
-  const diff = sessionsDiff(existing.sessions_json, r.sessions);
-  const pending = {
-    foundAt: now,
-    ...(Object.keys(fields).length && { fields }),
-    ...(diff.changed && !diff.safe && { sessions: { from: diff.upcoming, to: r.sessions } }),
-  };
-  const proposes = Boolean(pending.fields || pending.sessions);
+  const { safe, fields, diff, pending, proposes, applied } = planMerge(existing, r, now);
   if (!dryRun)
     await sql.transaction([
       updateQuery(existing.id, safe, { ...seen, pending_changes: proposes ? pending : existing.pending_changes?.missing ? null : existing.pending_changes }),
       ...(diff.changed && diff.safe ? replaceUpcomingSessions(existing.id, r.sessions) : []),
     ]);
-  const applied = Object.keys(safe).length || (diff.changed && diff.safe);
   if (proposes) summary.proposed.push(`${label}: ${[...Object.keys(fields), ...(pending.sessions ? ["dates"] : [])].join(", ")}`);
   if (applied) summary.autoUpdated.push(`${label}: ${[...Object.keys(safe), ...(diff.changed && diff.safe ? ["dates"] : [])].join(", ")}`);
   if (!proposes && !applied) summary.unchanged.push(label);
@@ -398,6 +334,7 @@ for (const f of venueFiles) {
 const venueLinks = await linkVenues(sql, { write: !dryRun, create: true });
 summary.venuesLinked = venueLinks.linked;
 summary.venueDrafts = venueLinks.created;
+summary.venuesRenamed = venueLinks.renamed;
 
 // programs a page we read no longer shows
 for (const page of (report.pages ?? []).filter((p) => p.read)) {
@@ -468,6 +405,7 @@ const SECTIONS = [
   ["replaced", "Drafts refreshed"],
   ["venuesFilled", "Resorts & clubs: gaps filled in"],
   ["venueDrafts", "Venues named by a listing, made as drafts to fill in and review"],
+  ["venuesRenamed", "Venues given the fuller name a listing uses (the old one kept as another name)"],
   ["venuesLinked", "Trips linked to their venue"],
   ["unread", "Pages that couldn't be read"],
   ["photoProblems", "Photos that couldn't be used"],
