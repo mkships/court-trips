@@ -334,6 +334,7 @@ for (const f of venueFiles) {
 const venueLinks = await linkVenues(sql, { write: !dryRun, create: true });
 summary.venuesLinked = venueLinks.linked;
 summary.venueDrafts = venueLinks.created;
+summary.venuesRenamed = venueLinks.renamed;
 
 // programs a page we read no longer shows
 for (const page of (report.pages ?? []).filter((p) => p.read)) {
@@ -404,6 +405,7 @@ const SECTIONS = [
   ["replaced", "Drafts refreshed"],
   ["venuesFilled", "Resorts & clubs: gaps filled in"],
   ["venueDrafts", "Venues named by a listing, made as drafts to fill in and review"],
+  ["venuesRenamed", "Venues given the fuller name a listing uses (the old one kept as another name)"],
   ["venuesLinked", "Trips linked to their venue"],
   ["unread", "Pages that couldn't be read"],
   ["photoProblems", "Photos that couldn't be used"],

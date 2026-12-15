@@ -60,10 +60,21 @@ export function matchVenue(name, country, venues) {
 }
 
 /**
+ * When a listing names a venue more fully than we have it ("Sani Resort Halkidiki" for the venue
+ * "Sani Resort"), the fuller name becomes the venue's main name and the shorter one stays as
+ * another name (decided Dec 2026). Returns the fuller name, or null when the venue's own is as full.
+ */
+export function fullerName(venue, name) {
+  const mine = plain(venue.name).replace(/^the /, "");
+  const theirs = plain(name).replace(/^the /, "");
+  return theirs.length > mine.length && (theirs.startsWith(`${mine} `) || ` ${theirs} `.includes(` ${mine} `)) ? name.trim() : null;
+}
+
+/**
  * @param sql   a neon() client
  * @param write false: only report what would happen
  * @param create also make draft venues for names that match nothing
- * @returns { linked: string[], created: string[], unmatched: string[] } lines for a report
+ * @returns { linked: string[], created: string[], renamed: string[], unmatched: string[] } lines for a report
  */
 export async function linkVenues(sql, { write = false, create = false } = {}) {
   // a database that hasn't had the aliases migration yet (0006) can still be reported on, by name only
@@ -78,7 +89,9 @@ export async function linkVenues(sql, { write = false, create = false } = {}) {
     select id, slug, title, venue_name, country, city_region, sports, lat, lng from programs
     where venue_id is null and venue_name is not null and trim(venue_name) <> '' and status <> 'archived'
     order by slug`;
-  const result = { linked: [], created: [], unmatched: [] };
+  const result = { linked: [], created: [], renamed: [], unmatched: [] };
+  // without the aliases column the shorter name would be lost, so venues are only renamed with it
+  const hasAliases = all.length === 0 || "aliases" in all[0];
 
   for (const p of programs) {
     let venue = matchVenue(p.venue_name, p.country, venues);
@@ -99,6 +112,14 @@ export async function linkVenues(sql, { write = false, create = false } = {}) {
     if (!venue) {
       result.unmatched.push(`${p.slug}: "${p.venue_name}" (${p.country})`);
       continue;
+    }
+    const fuller = hasAliases && fullerName(venue, p.venue_name);
+    if (fuller) {
+      const aliases = [...new Set([...(venue.aliases ?? []).filter((a) => a.toLowerCase() !== fuller.toLowerCase()), venue.name])];
+      if (write) await sql`update venues set name = ${fuller}, aliases = ${aliases}, updated_at = now() where id = ${venue.id}`;
+      result.renamed.push(`${venue.name} → ${fuller} (/admin/venues/${venue.slug})`);
+      venue.name = fuller;
+      venue.aliases = aliases;
     }
     if (write) await sql`update programs set venue_id = ${venue.id}, updated_at = now() where id = ${p.id}`;
     result.linked.push(`${p.slug}: "${p.venue_name}" → ${venue.name}`);

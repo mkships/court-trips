@@ -24,8 +24,9 @@ const write = flag("--apply");
 const create = flag("--create");
 console.log(`link-venues: ${new URL(url).host}${write ? "" : " (report only; --apply to write)"}\n`);
 
-const { linked, created, unmatched } = await linkVenues(neon(url), { write, create });
+const { linked, created, renamed, unmatched } = await linkVenues(neon(url), { write, create });
 const section = (title, lines) => console.log(`${title} (${lines.length})\n${lines.map((l) => `  ${l}`).join("\n") || "  none"}\n`);
 section(write ? "Linked" : "Would link", linked);
 if (create) section(write ? "Draft venues made, to review in admin" : "Would make draft venues", created);
+section(write ? "Venues given a listing's fuller name" : "Would give venues a listing's fuller name", renamed);
 section(create ? "Left alone: not a place name" : "No venue with this name yet (add --create to make drafts)", unmatched);

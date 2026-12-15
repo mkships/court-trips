@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { existingAction, near, planMerge, same, sessionsDiff } from "../scripts/harvest/import-rules.mjs";
 import { validate } from "../scripts/harvest/validate.mjs";
-import { matchVenue, normalize } from "../scripts/harvest/venue-link.mjs";
+import { fullerName, linkVenues, matchVenue, normalize } from "../scripts/harvest/venue-link.mjs";
 
 const NOW = "2026-12-15T10:00:00.000Z";
 const LAST_RUN = "2026-12-01T10:00:00.000Z";
@@ -225,5 +225,60 @@ describe("venue matching", () => {
     expect(matchVenue("Sani Resort", "Portugal", venues)).toBeNull();
     expect(matchVenue("La", "Spain", venues)).toBeNull();
     expect(matchVenue("", "Spain", venues)).toBeNull();
+  });
+});
+
+describe("venue names: the fuller one becomes the main name", () => {
+  const sani = { name: "Sani Resort" };
+
+  it("picks a listing's longer form of the venue's name", () => {
+    expect(fullerName(sani, "Sani Resort Halkidiki")).toBe("Sani Resort Halkidiki");
+    expect(fullerName(sani, "The Sani Resort Halkidiki ")).toBe("The Sani Resort Halkidiki");
+    expect(fullerName({ name: "Vilamoura Tennis Centre" }, "Hyatt Regency Vilamoura Tennis Centre")).toBe("Hyatt Regency Vilamoura Tennis Centre");
+  });
+
+  it("keeps the venue's name when the listing's is the same or shorter", () => {
+    expect(fullerName(sani, "Sani Resort")).toBeNull();
+    expect(fullerName(sani, "sani resort")).toBeNull();
+    expect(fullerName({ name: "Sani Resort Halkidiki" }, "Sani Resort")).toBeNull();
+    expect(fullerName(sani, "Sanitas Resort Halkidiki")).toBeNull();
+  });
+
+  // a stand-in for the neon() client: answers the two selects, records every write
+  const fakeSql = (venues, programs) => {
+    const writes = [];
+    const sql = (strings, ...values) => {
+      const text = strings.join("?").trim();
+      if (text.startsWith("select") && text.includes("from venues")) return Promise.resolve(structuredClone(venues));
+      if (text.startsWith("select") && text.includes("from programs")) return Promise.resolve(programs);
+      writes.push({ text: text.replace(/\s+/g, " ").trim(), values });
+      return Promise.resolve([]);
+    };
+    return { sql, writes };
+  };
+  const venueRow = { id: "v1", slug: "sani-resort", name: "Sani Resort", aliases: [], country: "Greece", status: "active" };
+  const programRow = (slug, venue_name) => ({ id: slug, slug, title: slug, venue_name, country: "Greece", city_region: null, sports: ["tennis"], lat: null, lng: null });
+
+  it("renames the venue, keeps the old name as another name, and links the program", async () => {
+    const { sql, writes } = fakeSql([venueRow], [programRow("sani-week", "Sani Resort Halkidiki")]);
+    const result = await linkVenues(sql, { write: true });
+    expect(result.renamed).toEqual(["Sani Resort → Sani Resort Halkidiki (/admin/venues/sani-resort)"]);
+    expect(result.linked).toEqual(['sani-week: "Sani Resort Halkidiki" → Sani Resort Halkidiki']);
+    expect(writes[0].text).toMatch(/^update venues set name =/);
+    expect(writes[0].values.slice(0, 2)).toEqual(["Sani Resort Halkidiki", ["Sani Resort"]]);
+    expect(writes[1].text).toMatch(/^update programs set venue_id =/);
+  });
+
+  it("doesn't flip between two longer names", async () => {
+    const { sql } = fakeSql([venueRow], [programRow("a", "Sani Resort Halkidiki"), programRow("b", "Sani Resort Greece"), programRow("c", "Sani Resort")]);
+    const result = await linkVenues(sql, { write: false });
+    expect(result.renamed).toHaveLength(1);
+    expect(result.linked).toHaveLength(3);
+  });
+
+  it("changes nothing in a report-only run", async () => {
+    const { sql, writes } = fakeSql([venueRow], [programRow("sani-week", "Sani Resort Halkidiki")]);
+    expect((await linkVenues(sql, { write: false })).renamed).toHaveLength(1);
+    expect(writes).toEqual([]);
   });
 });
