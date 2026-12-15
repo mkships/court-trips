@@ -7,6 +7,8 @@
     "build": "node --env-file-if-exists=.env.local scripts/migrate.mjs && node --env-file-if-exists=.env.local scripts/db-seed.mjs --if-empty && next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "photos:upload": "node scripts/photo-variants.mjs && node --env-file-if-exists=.env.local scripts/upload-photos.mjs",
     "photos:prepare": "node scripts/photo-variants.mjs",
     "smoke": "node scripts/smoke.mjs",
@@ -44,6 +46,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

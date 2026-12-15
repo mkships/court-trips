@@ -165,6 +165,10 @@ npm --prefix web run harvest:import -- --email
 
 Then review the drafts in `/admin`.
 
+## Tests
+
+`npm --prefix web test` runs the unit tests in `web/tests/` (Vitest, no database or network): the harvest import rules (`web/scripts/harvest/validate.mjs`, and what an import applies or proposes for a program it has seen before, `web/scripts/harvest/import-rules.mjs`), venue matching, and the checks that decide whether a listing can be published (`web/src/lib/admin/checks.ts`). `npm --prefix web run test:watch` re-runs them as files change.
+
 ## Post-deploy check
 
 `.github/workflows/post-deploy-check.yml` runs `web/scripts/smoke.mjs` against every deployment Vercel finishes: key pages, every program page linked from search (so whatever is in that deployment's database), every photo, the `/go` hand-off, the 404 page, and that `/admin` is locked. Run it yourself with `npm run smoke -- https://courttrips.vercel.app`.
