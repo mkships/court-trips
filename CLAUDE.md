@@ -8,7 +8,9 @@ decision changes, and date the change.
 
 - A **directory** of adult tennis, pickleball and padel trips (camps, clinics, getaways) and the places
   that host them. It lists and links out; it never takes a booking or a payment. The player pays the
-  operator. Live at https://courttrips.vercel.app (repo `mkships/court-trips`).
+  operator. Live at https://www.courttrips.com (courttrips.com redirects there; repo
+  `mkships/court-trips`). That is the live URL; `courttrips.vercel.app` is only for preview
+  deployments and the preview sign-in (Dec 2026).
 - On the site, say what that means for the player rather than using the label: "you book directly
   with the operators who run them". "Directory" is fine for operators and partners (/for-operators,
   /list-your-program).

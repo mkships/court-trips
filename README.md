@@ -2,7 +2,7 @@
 
 Find a tennis, pickleball or padel trip, and book it directly with the people who run it.
 
-**Live at [courttrips.vercel.app](https://courttrips.vercel.app)**
+**Live at [courttrips.com](https://www.courttrips.com)**
 
 ## The problem
 
