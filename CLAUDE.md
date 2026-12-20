@@ -89,7 +89,7 @@ the admin tab is "Marketplaces & directories".
   come from the First Light kit in `brand/first-light/`.
 - **Open a PR only when asked; merge only when told.** Branch per piece of work. Full PR links, never
   a bare `#8`.
-- Commits and PRs carry no model names. Never ask for secrets in chat: they go in Vercel or
+- Commits and PRs carry no model names (confirmed by the owner, Dec 2026). Never ask for secrets in chat: they go in Vercel or
   `web/.env.local`.
 - Admin sign-in is GitHub OAuth for one account. It works on production and on `*.vercel.app` preview
   links (updated Dec 2026: GitHub accepts any subdomain of the callback's host). Locally, "Continue
