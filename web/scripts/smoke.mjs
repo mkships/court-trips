@@ -7,7 +7,7 @@
  *   - the booking hand-off (/go) redirects, and unknown pages return 404
  *   - /admin is locked: it sends visitors without a session to the sign-in page
  *
- * Usage: node scripts/smoke.mjs https://courttrips.vercel.app
+ * Usage: node scripts/smoke.mjs https://www.courttrips.com
  * Protected preview deployments: set VERCEL_AUTOMATION_BYPASS_SECRET.
  * Runs in CI from .github/workflows/post-deploy-check.yml after every Vercel deployment.
  */

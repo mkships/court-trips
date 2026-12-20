@@ -436,7 +436,13 @@ if (email && !dryRun) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-      body: JSON.stringify({ from: process.env.RESEND_FROM || "Court Trips <onboarding@resend.dev>", to, subject, text }),
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM || "Court Trips <onboarding@resend.dev>",
+        to,
+        ...(process.env.RESEND_REPLY_TO?.trim() ? { reply_to: process.env.RESEND_REPLY_TO.trim() } : {}),
+        subject,
+        text,
+      }),
     });
     console.log(res.ok ? `summary emailed to ${to.join(", ")}` : `email failed: ${res.status} ${await res.text()}`);
   }
