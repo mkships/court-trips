@@ -16,7 +16,7 @@ on:
       url:
         description: Deployment URL to check
         required: true
-        default: https://courttrips.vercel.app
+        default: https://www.courttrips.com
 
 permissions:
   contents: read

@@ -46,12 +46,15 @@ export async function sendConfirmEmail(email: string, token: string) {
 <p>Confirm your email address and we'll send you new tennis, pickleball and padel trips and dates, about once a month.</p>
 <p><a href="${link}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#16233a;color:#ffffff;font-weight:600;text-decoration:none">Confirm my email</a></p>
 <p style="color:#55627a">If you didn't sign up, ignore this email and you won't hear from us again.</p>`;
+  const replyTo = process.env.RESEND_REPLY_TO?.trim();
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
     body: JSON.stringify({
       from: process.env.RESEND_FROM?.trim() || "Court Trips <onboarding@resend.dev>",
       to: [email],
+      // RESEND_FROM is usually on a send-only subdomain; replies need an inbox that exists
+      ...(replyTo ? { reply_to: replyTo } : {}),
       subject: "Confirm your Court Trips sign-up",
       text,
       html,

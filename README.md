@@ -43,7 +43,7 @@ The Vercel project's root directory is `web`. Photos are served from Vercel Blob
 
 1. In Vercel, create a **Blob** store (Storage → Create Database → Blob, Public access) connected to this project, and put its `BLOB_READ_WRITE_TOKEN` in `web/.env.local` (see `web/.env.example`).
 2. Run `npm run photos:upload` in `web`. It makes any missing sizes, uploads what Blob doesn't have yet, checks every photo the site uses is there, and prints `NEXT_PUBLIC_PHOTO_BASE_URL`.
-3. Add `NEXT_PUBLIC_PHOTO_BASE_URL` (and, once you have a domain, `NEXT_PUBLIC_SITE_URL`) to the project's environment variables, then redeploy.
+3. Add `NEXT_PUBLIC_PHOTO_BASE_URL` and `NEXT_PUBLIC_SITE_URL` (`https://www.courttrips.com`, Production only) to the project's environment variables, then redeploy. The site is served at www.courttrips.com; courttrips.com redirects to it.
 
 Files are named by content hash, so they're cached for a year and never go stale. After re-running `seed.py`, run `npm run db:seed` and `npm run photos:upload` again; add `-- --prune` to delete photos neither `data/photos.json` nor the database uses (it needs `DATABASE_URL`). A Vercel build without `NEXT_PUBLIC_PHOTO_BASE_URL` fails on purpose, rather than deploying broken images.
 
@@ -86,7 +86,8 @@ Setup (Vercel → Settings → Environment Variables, Production; a production b
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare → Turnstile → add a widget for the site's domain |
 | `RESEND_API_KEY` | Resend → API Keys (sending access) |
 | `SUBMISSIONS_NOTIFY_TO` | Where the notification goes; comma-separate several |
-| `RESEND_FROM` | Optional: a sender on a domain verified in Resend. Until then, `onboarding@resend.dev` only delivers to the Resend account's own address |
+| `RESEND_FROM` | Optional: a sender on a domain verified in Resend, such as `Court Trips <hello@mail.courttrips.com>`. Until then, `onboarding@resend.dev` only delivers to the Resend account's own address |
+| `RESEND_REPLY_TO` | Optional: where replies to confirmation emails and the harvest summary go, such as `hello@courttrips.com`. Needed when `RESEND_FROM` is on a send-only subdomain |
 
 Previews and local builds use Cloudflare's always-pass test keys and log the email instead of sending it. `BLOB_READ_WRITE_TOKEN` comes with the Blob store already connected to the project; locally without it, photos are skipped with a warning.
 
@@ -115,7 +116,7 @@ Setup (Vercel → Settings → Environment Variables, Production and Preview). W
 
 | Variable | Where it comes from |
 |---|---|
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub → Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL: the site; callback URL: `https://courttrips.vercel.app/admin/auth/callback`. GitHub accepts any subdomain of the callback's host, so previews on `*.vercel.app` work too. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub → Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL: the site; callback URL: `https://www.courttrips.com/admin/auth/callback` for Production. Sign-in returns to whichever host the visitor used, and GitHub only accepts the callback's own host and its subdomains, so previews need a second OAuth app with callback `https://courttrips.vercel.app/admin/auth/callback`, its values set for Preview. |
 | `ADMIN_GITHUB_LOGIN` | Your GitHub username |
 | `ADMIN_SESSION_SECRET` | Any random string of 32+ characters, e.g. `openssl rand -base64 32`. Changing it signs you out everywhere. |
 
@@ -167,7 +168,7 @@ Then review the drafts in `/admin`.
 
 ## Post-deploy check
 
-`.github/workflows/post-deploy-check.yml` runs `web/scripts/smoke.mjs` against every deployment Vercel finishes: key pages, every program page linked from search (so whatever is in that deployment's database), every photo, the `/go` hand-off, the 404 page, and that `/admin` is locked. Run it yourself with `npm run smoke -- https://courttrips.vercel.app`.
+`.github/workflows/post-deploy-check.yml` runs `web/scripts/smoke.mjs` against every deployment Vercel finishes: key pages, every program page linked from search (so whatever is in that deployment's database), every photo, the `/go` hand-off, the 404 page, and that `/admin` is locked. Run it yourself with `npm run smoke -- https://www.courttrips.com`.
 
 - Vercel starts it through a `repository_dispatch` event (Vercel → Settings → Git → repository_dispatch Events, on).
 - Deployment URLs are protected by Vercel, so the check needs `VERCEL_AUTOMATION_BYPASS_SECRET` as a GitHub Actions secret (Vercel → Settings → Deployment Protection → Protection Bypass for Automation). Set.
