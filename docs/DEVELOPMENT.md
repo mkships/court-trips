@@ -116,7 +116,7 @@ Setup (Vercel → Settings → Environment Variables, Production and Preview). W
 
 | Variable | Where it comes from |
 |---|---|
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub → Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL: the site; callback URL: `https://www.courttrips.com/admin/auth/callback` for Production. Sign-in returns to whichever host the visitor used, and GitHub only accepts the callback's own host and its subdomains, so previews need a second OAuth app with callback `https://courttrips.vercel.app/admin/auth/callback`, its values set for Preview. |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub → Settings → Developer settings → OAuth Apps → New OAuth App. Homepage URL: the site; callback URL: `https://www.courttrips.com/admin/auth/callback` for Production. Sign-in returns to whichever host the visitor used, and GitHub only accepts the callback's own host and its subdomains, so previews need a second OAuth app whose callback is on `vercel.app`, its values set for Preview. Its callback is still `https://courttrips.vercel.app/admin/auth/callback`: that domain was removed from the Vercel project in Dec 2026, but GitHub only compares the address and never visits it, so the setting still works. |
 | `ADMIN_GITHUB_LOGIN` | Your GitHub username |
 | `ADMIN_SESSION_SECRET` | Any random string of 32+ characters, e.g. `openssl rand -base64 32`. Changing it signs you out everywhere. |
 
