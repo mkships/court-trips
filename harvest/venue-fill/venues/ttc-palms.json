@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "slug": "ttc-palms",
+    "source_url": "https://ttcpalms.com/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "TTC Palms",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "A tennis, pickleball and padel club at Shadow Mountain in Palm Desert, established in 1946, with the Bollettieri Pool.",
+    "website": "https://ttcpalms.com/"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "Palm Desert, California",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "pickleball",
+      "padel"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "pickleball",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "pool"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://ttcpalms.com/og-image.jpg",
+    "images": [
+      "https://ttcpalms.com/og-image.jpg"
+    ]
+  }
+}

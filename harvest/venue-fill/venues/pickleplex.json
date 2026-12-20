@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "slug": "pickleplex",
+    "source_url": "https://www.pickleplex.org/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "PicklePlex",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "A 24-court pickleball centre on the Florida SouthWestern State College campus in Punta Gorda, open daily from 7am to 10pm.",
+    "website": "https://www.pickleplex.org/"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "Punta Gorda, Florida",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "pickleball",
+        "count": 24,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "pro shop"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://static.wixstatic.com/media/c2a050_fed3d48e93874c6db7dd036db1799dd4~mv2.jpg",
+    "images": [
+      "https://static.wixstatic.com/media/c2a050_fed3d48e93874c6db7dd036db1799dd4~mv2.jpg",
+      "https://static.wixstatic.com/media/c2a050_aa610318700b4fcead470b1104fe76e4~mv2.jpg",
+      "https://static.wixstatic.com/media/c2a050_44292952a9c34556a175ded61102b618~mv2.jpg"
+    ]
+  }
+}

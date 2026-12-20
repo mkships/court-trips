@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "slug": "grand-palladium-palace-resort-spa-and-casino",
+    "source_url": "https://www.palladiumhotelgroup.com/en/hotels/republicadominicana/puntacana/grand-palladium-palace-resort-spa/experiences/activities-entertainment",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Grand Palladium Palace Resort Spa & Casino",
+    "kind": "resort",
+    "stars": null,
+    "adults_only": false,
+    "description": "An all-inclusive beach resort in Punta Cana with tennis and padel courts, eight pickleball courts, five pools and a gym.",
+    "website": "https://www.palladiumhotelgroup.com/en/hotels/republicadominicana/puntacana/grand-palladium-palace-resort-spa"
+  },
+  "location": {
+    "country": "Dominican Republic",
+    "city_region": "Punta Cana",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "padel",
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "pickleball",
+        "count": 8,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "gym",
+      "spa",
+      "casino"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://www.palladiumhotelgroup.com/content/dam/palladium/images/hoteles/republica-dominicana/punta-cana/experiencias/instalaciones-deportivas/grand-palladium-punta-cana-resort-spa-pista-tenis_02.jpg",
+    "images": [
+      "https://www.palladiumhotelgroup.com/content/dam/palladium/images/hoteles/republica-dominicana/punta-cana/experiencias/instalaciones-deportivas/grand-palladium-punta-cana-resort-spa-pista-tenis_02.jpg",
+      "https://www.palladiumhotelgroup.com/content/dam/palladium/images/hoteles/republica-dominicana/punta-cana/experiencias/instalaciones-deportivas/Grand-Palladium-Punta-Cana-resort-Spa-padel.jpg"
+    ]
+  }
+}

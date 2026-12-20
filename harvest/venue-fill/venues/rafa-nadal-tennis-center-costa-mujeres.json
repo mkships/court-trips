@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "slug": "rafa-nadal-tennis-center-costa-mujeres",
+    "source_url": "https://camps.rafanadalacademy.com/en/rafa-nadal-tennis-centre/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Rafa Nadal Tennis Centre Costa Mujeres",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "A tennis centre at the Palladium resorts in Costa Mujeres, north of Cancún, with eight clay courts, a padel court and a Rafa Nadal museum. Guests of TRS Coral and Grand Palladium Costa Mujeres use it.",
+    "website": "https://camps.rafanadalacademy.com/en/rafa-nadal-tennis-centre/"
+  },
+  "location": {
+    "country": "Mexico",
+    "city_region": "Costa Mujeres, Cancún",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "padel"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 8,
+        "surface": "Clay",
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": 1,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "football pitch",
+      "shop",
+      "café",
+      "museum"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://camps.rafanadalacademy.com/wp-content/uploads/2024/11/01072024-DIP00078-scaled-e1737469894644.jpg",
+    "images": [
+      "https://camps.rafanadalacademy.com/wp-content/uploads/2024/11/01072024-DIP00078-scaled-e1737469894644.jpg",
+      "https://camps.rafanadalacademy.com/wp-content/uploads/2024/11/01072024-DIP00097-scaled.jpg",
+      "https://camps.rafanadalacademy.com/wp-content/uploads/2024/11/01072024-DIP00169-scaled.jpg",
+      "https://camps.rafanadalacademy.com/wp-content/uploads/2025/01/01072024-DIP00030-Mejorado-NR-scaled.jpg"
+    ]
+  }
+}

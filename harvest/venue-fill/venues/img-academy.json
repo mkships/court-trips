@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "slug": "img-academy",
+    "source_url": "https://www.imgacademy.com/news/swing-things-img-academys-adult-tennis-camps",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "IMG Academy",
+    "kind": "academy",
+    "stars": null,
+    "adults_only": false,
+    "description": "A sports academy in Bradenton, Florida, with 55 tennis courts: 34 hard, 17 clay and 4 indoor. Adult camp packages include a stay at the academy's Legacy Hotel.",
+    "website": "https://www.imgacademy.com/"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "Bradenton, Florida",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 34,
+        "surface": "Hard",
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": 17,
+        "surface": "Clay",
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": 4,
+        "surface": null,
+        "indoor": true
+      }
+    ],
+    "amenities": [
+      "hotel",
+      "gym"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://www.imgacademy.com/sites/default/files/img-tennis-basketball-complex01.jpg",
+    "images": [
+      "https://www.imgacademy.com/sites/default/files/img-tennis-basketball-complex01.jpg",
+      "https://www.imgacademy.com/sites/default/files/img-tennis-basketball-complex02.jpg",
+      "https://www.imgacademy.com/sites/default/files/img-tennis-basketball-complex03.jpg"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "slug": "emilio-sanchez-academy",
+    "source_url": "https://emiliosanchezacademy.com/barcelona/campus-life",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Emilio Sánchez Academy Barcelona",
+    "kind": "academy",
+    "stars": null,
+    "adults_only": false,
+    "description": "A tennis and padel academy in El Prat de Llobregat, five minutes from Barcelona airport, with 27 clay and hard tennis courts, 8 padel courts, a gym, an outdoor pool and on-campus rooms.",
+    "website": "https://emiliosanchezacademy.com/barcelona"
+  },
+  "location": {
+    "country": "Spain",
+    "city_region": "El Prat de Llobregat, Barcelona",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "padel"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 27,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": 8,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "gym",
+      "pool",
+      "residence",
+      "apartments"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "slug": "tomaz-pickleball-club",
+    "source_url": "https://tomazpickleball.com/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Tomaz Pickleball Club",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "An indoor, air-conditioned pickleball club in Subang Jaya, near Kuala Lumpur, with a restaurant and a pro shop.",
+    "website": "https://tomazpickleball.com/"
+  },
+  "location": {
+    "country": "Malaysia",
+    "city_region": "Subang Jaya, Selangor",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "pickleball",
+        "count": null,
+        "surface": "Hard",
+        "indoor": true
+      }
+    ],
+    "amenities": [
+      "restaurant",
+      "pro shop"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}
