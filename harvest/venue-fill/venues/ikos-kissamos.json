@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "slug": "ikos-kissamos",
+    "source_url": "https://ikosresorts.com/resorts/ikos-kissamos/activities/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Ikos Kissamos",
+    "kind": "resort",
+    "stars": null,
+    "adults_only": false,
+    "description": "An all-inclusive beach resort west of Chania with four floodlit artificial clay tennis courts, three outdoor padel courts, eight pools and six à la carte restaurants.",
+    "website": "https://ikosresorts.com/resorts/ikos-kissamos/"
+  },
+  "location": {
+    "country": "Greece",
+    "city_region": "Kissamos, Crete",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "padel"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 4,
+        "surface": "Clay",
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": 3,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "restaurants",
+      "gym"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://ikosresorts.com/wp-content/uploads/2025/05/Padel-Courts.jpeg",
+    "images": [
+      "https://ikosresorts.com/wp-content/uploads/2025/05/Padel-Courts.jpeg"
+    ]
+  }
+}
