@@ -48,7 +48,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-ink-soft">See &ldquo;Admin&rdquo; in the README.</p>
+            <p className="mt-2 text-ink-soft">See &ldquo;Admin&rdquo; in docs/DEVELOPMENT.md.</p>
           </div>
         )}
         {dev && (

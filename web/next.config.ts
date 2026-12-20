@@ -19,7 +19,7 @@ if (process.env.VERCEL_ENV === "production") {
     (name) => !process.env[name]?.trim(),
   );
   if (missing.length)
-    throw new Error(`${missing.join(", ")} not set. See "Operator submissions" in the README, add them to Vercel (Production) and redeploy.`);
+    throw new Error(`${missing.join(", ")} not set. See "Operator submissions" in docs/DEVELOPMENT.md, add them to Vercel (Production) and redeploy.`);
 }
 
 const nextConfig: NextConfig = {

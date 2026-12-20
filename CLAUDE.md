@@ -1,6 +1,6 @@
 # Court Trips: decisions and working notes
 
-Claude Code reads this at the start of every session. The README explains how things work; this file
+Claude Code reads this at the start of every session. The README tells the product story and `docs/DEVELOPMENT.md` explains how things work; this file
 records what was decided and why, so later sessions don't re-open settled questions. Add to it when a
 decision changes, and date the change.
 
@@ -58,7 +58,7 @@ the admin tab is "Marketplaces & directories".
 
 ## Harvest
 
-- Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for
+- Mechanics are in `docs/DEVELOPMENT.md` (fetch → `/harvest` in Claude Code → check → import) and the rules for
   writing listings in `.claude/commands/harvest.md`.
 - **No Anthropic API key**: the AI step runs in Claude Code on the owner's Mac, not through the API.
   The refresh is a local launchd job every 3 days (`harvest/install-mac.sh`), planned once the first

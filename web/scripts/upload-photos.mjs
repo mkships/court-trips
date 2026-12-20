@@ -22,7 +22,7 @@ const CONCURRENCY = 6;
 const YEAR = 60 * 60 * 24 * 365;
 
 if (!process.env.BLOB_READ_WRITE_TOKEN) {
-  console.error("BLOB_READ_WRITE_TOKEN is not set. Add it to web/.env.local (see README) and try again.");
+  console.error("BLOB_READ_WRITE_TOKEN is not set. Add it to web/.env.local (see docs/DEVELOPMENT.md) and try again.");
   process.exit(1);
 }
 
