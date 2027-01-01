@@ -35,6 +35,9 @@ export function CurrencyProvider({ rates, children }: { rates: Rates | null; chi
   return <CurrencyContext.Provider value={{ currency, rates, choose }}>{children}</CurrencyContext.Provider>;
 }
 
+// The currency the visitor chose to see prices in, or null for each listing's own.
+export const useCurrency = () => useContext(CurrencyContext).currency;
+
 // The amount in the visitor's currency, or as listed when they haven't chosen one or there's no rate.
 function useShown(amount: number, listed: string) {
   const { currency, rates } = useContext(CurrencyContext);
