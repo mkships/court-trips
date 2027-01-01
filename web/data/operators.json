@@ -444,7 +444,12 @@
     "logoSource": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030",
     "email": "info@tysonmcguffin.com",
     "contactSource": "https://tysonmcguffin.com/pages/learn-more-about-camps",
-    "markSource": "none"
+    "markCrop": [
+      0,
+      0,
+      92,
+      98
+    ]
   },
   "van-der-meer-tennis": {
     "website": "https://vandermeertennis.com/",
