@@ -11,9 +11,17 @@
 //   and panels, rounded-3xl for large surfaces (hero, search bar, booking card).
 
 // The page column every public page lines up on. From laptop widths up the side margins are 5% of
-// the browser (72px at most), so the content fills about 90% of a laptop screen and never runs
-// edge to edge; past 1648px the column stops growing (1504px of content) and is centred.
-export const PAGE = "mx-auto max-w-[1648px] px-4 sm:px-8 lg:px-[min(5vw,4.5rem)]";
+// the browser (72px at most), so the content never runs edge to edge; past 1464px the column stops
+// growing (1320px of content) and is centred.
+export const PAGE = "mx-auto max-w-[1464px] px-4 sm:px-8 lg:px-[min(5vw,4.5rem)]";
+
+// The space above every section of a page: 56px on phones, 72px from laptops up. One gap everywhere,
+// so a page keeps one rhythm; sections inside a column (a trip's details) use the smaller one.
+export const SECTION = "mt-14 lg:mt-18";
+export const SUBSECTION = "mt-10 lg:mt-12";
+
+// A section's heading, the same size above cards, pills, a table or the questions.
+export const H2 = "text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em]";
 
 const DISABLED = "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50";
 const BORDER_HOVER = "border border-rule bg-white transition-colors hover:border-ink hover:bg-mist";

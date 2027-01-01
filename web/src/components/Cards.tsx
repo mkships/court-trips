@@ -5,7 +5,7 @@ import { CategoryIcon } from "@/components/icons";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
 import { CompareBox, SaveHeart } from "@/components/Shortlist";
-import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
+import { ALL_LEVELS, CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
 import { tripAlt, venueAlt } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Listing, type Operator, type Sport, type Trip, type TripDate, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
@@ -15,9 +15,9 @@ import { CHIP, LINK_QUIET, PILL } from "@/lib/ui";
 // The three cards of the directory: a trip, a resort or club, an operator. They share one shape
 // (photo, then one line each for where, what and detail) so any mix of them lines up in a row.
 
-// ~230px tiles from tablet up: 3, 4 then 5 columns
-export const TILE_GRID = "grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6";
-const SIZES = "(min-width: 1536px) 17vw, (min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw";
+// 210 to 250px tiles from tablet up: 3, 4 then 5 columns
+export const TILE_GRID = "grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
+const SIZES = "(min-width: 1280px) 250px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw";
 // the card's name: its underline fades in when the card is pointed at
 const NAME = "underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors group-hover:decoration-current";
 // how many dates fit on a card's rail before "+N"
@@ -25,7 +25,10 @@ const RAIL = 3;
 
 // One card per trip, however many dates it runs on. The dates sit on a rail under it: each opens
 // the trip with that date chosen.
-export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
+// `showFormat` is off in a list whose heading already names the format ("Tennis camps"). The level
+// shows only when it narrows who the trip is for; the trip page always gives it.
+export function TripCard({ trip, sport, showFormat = true }: { trip: Trip; sport: Sport; showFormat?: boolean }) {
+  const level = levelLabel(trip.level);
   const soldOut = trip.dates.length > 0 && trip.dates.every((d) => d.status === "sold_out");
   const waitlist = !soldOut && trip.dates.length > 0 && trip.dates.every((d) => d.status !== "available");
 
@@ -42,11 +45,13 @@ export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
             )
           }
         >
-          <span className={`inline-flex items-center gap-1.5 pl-2 ${CHIP}`}>
-            <CategoryIcon category={trip.category} className="size-4" />
-            {CATEGORY_NAMES[trip.category]}
-          </span>
-          <span className="rounded-full bg-white/85 px-3 py-1 text-[0.8125rem] backdrop-blur-sm">{levelLabel(trip.level)}</span>
+          {showFormat && (
+            <span className={`inline-flex items-center gap-1.5 pl-2 ${CHIP}`}>
+              <CategoryIcon category={trip.category} className="size-4" />
+              {CATEGORY_NAMES[trip.category]}
+            </span>
+          )}
+          {level !== ALL_LEVELS && <span className="rounded-full bg-white/85 px-3 py-1 text-[0.8125rem] backdrop-blur-sm">{level}</span>}
         </Photo>
         {/* one line each, so cards in a row line up */}
         <p className="mt-3 truncate text-[0.9375rem] font-bold" title={placeLabel(trip)}>

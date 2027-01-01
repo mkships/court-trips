@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CONTAINER, CountryChips, Empty, FORMAT_NOUNS, FilterChips, H1_RESULTS, SportPills, inCountry, monthLabel, resolveWhere } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
+import { PageHeader } from "@/components/PageHeader";
 import { RefineBar } from "@/components/RefineBar";
 import { SearchBar } from "@/components/SearchBar";
 import { countLine, tripCounts } from "@/lib/counts";
@@ -74,9 +75,15 @@ export default async function TripsPage({ searchParams }: Props) {
   return (
     <main className={CONTAINER}>
       <SearchBar key={JSON.stringify([sport, values])} mode="programs" sport={sport} tiles={forSport} venues={[]} initial={values} placement="page" />
-      <SportPills sport={sport} mode="programs" values={values} />
-      <h1 className={H1_RESULTS}>{heading(trips.length, sport, values)}</h1>
-      {trips.length > 0 && <p className="mt-2 text-ink-soft">{countLine(counts)}</p>}
+      <PageHeader
+        className="mt-8"
+        title={heading(trips.length, sport, values)}
+        titleClass={H1_RESULTS}
+        intro={trips.length > 0 && countLine(counts)}
+        introClass="mt-2 text-ink-soft"
+        aside={<SportPills sport={sport} mode="programs" values={values} />}
+        asideFirst
+      />
       <CountryChips sport={sport} values={values} tiles={forSport.filter((t) => matchesTile(t, values, "where"))} />
       <RefineBar sport={sport} values={values} operators={operators} />
       <FilterChips sport={sport} mode="programs" values={values} active={active} />
@@ -91,7 +98,7 @@ export default async function TripsPage({ searchParams }: Props) {
         <ul className={`mt-8 ${TILE_GRID}`}>
           {trips.map((trip) => (
             <li key={trip.programSlug}>
-              <TripCard trip={trip} sport={sport} />
+              <TripCard trip={trip} sport={sport} showFormat={!values.format} />
             </li>
           ))}
         </ul>
