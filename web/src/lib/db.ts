@@ -256,3 +256,27 @@ const best = (o: Operator) => Math.max(0, ...o.ratings.map((r) => r.rating));
 export const getOperators = unstable_cache(() => queryOperators(), ["operators"], CACHE);
 
 export const getOperator = unstable_cache(async (slug: string) => (await queryOperators(slug))[0] ?? null, ["operator"], CACHE);
+
+// When each public page's record was last saved (by the admin or a harvest), as ISO times by slug, for
+// the sitemap. A resort's or an operator's page shows its trips, so the newest of those counts too.
+export const getLastUpdated = unstable_cache(
+  async () => {
+    const d = database();
+    const [programRows, venueRows, operatorRows] = await Promise.all([
+      d
+        .select({ slug: programs.slug, at: programs.updatedAt, venueId: programs.venueId, operatorId: programs.operatorId })
+        .from(programs)
+        .where(programIsPublic),
+      d.select({ id: venues.id, slug: venues.slug, at: venues.updatedAt }).from(venues).where(venueIsPublic),
+      d.select({ id: organizations.id, slug: organizations.slug, at: organizations.updatedAt }).from(organizations),
+    ]);
+    const newest = (own: Date, trips: { at: Date }[]) => new Date(Math.max(own.getTime(), ...trips.map((t) => t.at.getTime()))).toISOString();
+    return {
+      programs: Object.fromEntries(programRows.map((p) => [p.slug, p.at.toISOString()])),
+      venues: Object.fromEntries(venueRows.map((v) => [v.slug, newest(v.at, programRows.filter((p) => p.venueId === v.id))])),
+      operators: Object.fromEntries(operatorRows.map((o) => [o.slug, newest(o.at, programRows.filter((p) => p.operatorId === o.id))])),
+    };
+  },
+  ["last-updated"],
+  CACHE,
+);
