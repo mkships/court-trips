@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TripCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
@@ -27,7 +28,7 @@ import { RatingBadges } from "@/components/Ratings";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { BTN_OUTLINE, PILL } from "@/lib/ui";
+import { PILL } from "@/lib/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -205,9 +206,9 @@ export default async function ProgramPage({ params, searchParams }: Props) {
           <Carousel
             title="Similar trips"
             action={
-              <Link href={`/${sport}`} className={`px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
+              <PillLink href={`/${sport}`}>
                 All {SPORT_NAMES[sport].toLowerCase()} trips
-              </Link>
+              </PillLink>
             }
           >
             {similar.map((trip) => (

@@ -7,7 +7,7 @@ import { money } from "@/lib/format";
 import { SPORTS, SPORT_NAMES, type Listing, type Mode, type Sport } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
 import { programCount } from "@/lib/tiles";
-import { BTN_OUTLINE, LINK, PAGE, PILL } from "@/lib/ui";
+import { BTN_GHOST, BTN_OUTLINE, PAGE, PILL } from "@/lib/ui";
 
 // Shared pieces of the two listing pages (/trips and /resorts): sport pills, the removable
 // filter chips, and what to show when nothing matches.
@@ -113,7 +113,7 @@ export function FilterChips({ sport, mode, values, active }: Common & { active: 
       ))}
       {active.length > 1 && (
         <li>
-          <Link href={searchHref(sport, mode, {})} className={`inline-block px-1 py-1.5 text-[0.9375rem] ${LINK}`}>
+          <Link href={searchHref(sport, mode, {})} className={`px-3.5 py-1.5 text-[0.9375rem] ${BTN_GHOST}`}>
             Clear all
           </Link>
         </li>

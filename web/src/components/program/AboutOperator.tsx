@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { ExternalIcon } from "@/components/icons";
 import { OperatorLogo } from "@/components/OperatorLogo";
 import { operatorProfile } from "@/lib/operators";
@@ -21,11 +21,11 @@ export function AboutOperator({ operator, sports }: { operator: Operator; sports
       </div>
       {profile.bio && <p className="mt-4 text-[1rem] leading-relaxed">{profile.bio}</p>}
       <p className="mt-5 flex flex-wrap gap-2.5 text-[0.9375rem]">
-        <Link href={`/operators/${operator.slug}`} className={`px-4 py-2 ${BTN_OUTLINE}`}>
+        <PillLink href={`/operators/${operator.slug}`}>
           {n === 1 ? `More about ${operator.name}` : `All ${n} trips from ${operator.name}`}
-        </Link>
+        </PillLink>
         {profile.website && (
-          <a href={profile.website} target="_blank" rel="noopener noreferrer" className={`px-4 py-2 ${BTN_OUTLINE}`}>
+          <a href={profile.website} target="_blank" rel="noopener noreferrer" className={`min-h-10 px-4 py-2 ${BTN_OUTLINE}`}>
             Visit their website
             <ExternalIcon className="size-4" />
           </a>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { H1 } from "@/components/Browse";
-import { LINK } from "@/lib/ui";
+
 import { ListingForm } from "@/components/submit/ListingForm";
 import { TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
 
@@ -19,11 +19,11 @@ export default function ListYourProgramPage() {
         </h1>
         <p className="mt-4 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
           Tennis, pickleball or padel camps, clinics and getaways. It&apos;s free: players book with you directly and we
-          never take a cut. We check every listing before it goes live.{" "}
-          <Link href="/for-operators" className={`text-ink ${LINK}`}>
-            How listing works
-          </Link>
+          never take a cut. We check every listing before it goes live.
         </p>
+        <PillLink href="/for-operators" className="mt-5">
+          How listing works
+        </PillLink>
         <ListingForm siteKey={turnstileSiteKey()} turnstileAction={TURNSTILE_ACTION} />
       </main>
   );

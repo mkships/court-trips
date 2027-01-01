@@ -39,7 +39,7 @@ export function Carousel({ title, intro, action, children }: { title: string; in
 
   return (
     <section aria-labelledby={id} className="mt-14">
-      <div className="flex items-end justify-between gap-4">
+      <div className={`flex justify-between gap-4 ${intro ? "items-end" : "items-center"}`}>
         <div className="min-w-0">
           <h2 id={id} className="text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em]">
             {title}

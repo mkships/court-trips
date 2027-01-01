@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { OPERATOR_GRID, OperatorCard } from "@/components/Cards";
 import { getHomeData, getOperators } from "@/lib/db";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
 import { coverPhoto } from "@/lib/tiles";
-import { LINK, PILL } from "@/lib/ui";
+import { PILL } from "@/lib/ui";
 
 type Props = { searchParams: Promise<{ sport?: string }> };
 
@@ -43,23 +44,26 @@ export default async function OperatorsPage({ searchParams }: Props) {
       <main className={CONTAINER}>
         <h1 className={`mt-6 ${H1}`}>Operators</h1>
         <p className="mt-3 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-          The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.{" "}
-          <Link href="/for-operators" className={`text-ink ${LINK}`}>
-            Run trips yourself?
-          </Link>
+          The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.
         </p>
-        <nav aria-label="Sport" className="mt-6 flex flex-wrap gap-2">
-          {[undefined, ...SPORTS].map((s) => (
-            <Link
-              key={s ?? "all"}
-              href={s ? `/operators?sport=${s}` : "/operators"}
-              aria-current={s === sport ? "page" : undefined}
-              className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}
-            >
-              {s ? SPORT_NAMES[s as Sport] : "All sports"}
-            </Link>
-          ))}
-        </nav>
+        {/* for operators, so it's apart from the visitor's filters: across from them, or above them on a phone */}
+        <div className="mt-6 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+          <PillLink href="/for-operators" ask="Run trips yourself?" className="md:order-last">
+            List them free
+          </PillLink>
+          <nav aria-label="Sport" className="flex flex-wrap gap-2">
+            {[undefined, ...SPORTS].map((s) => (
+              <Link
+                key={s ?? "all"}
+                href={s ? `/operators?sport=${s}` : "/operators"}
+                aria-current={s === sport ? "page" : undefined}
+                className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}
+              >
+                {s ? SPORT_NAMES[s as Sport] : "All sports"}
+              </Link>
+            ))}
+          </nav>
+        </div>
         {shown.length === 0 ? (
           <p className="mt-10 text-ink-soft">No operators here yet.</p>
         ) : (

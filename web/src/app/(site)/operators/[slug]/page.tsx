@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { CompareIcon, ExternalIcon, FlagIcon, MailIcon, PhoneIcon, SuitcaseIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
@@ -173,9 +174,7 @@ export default async function OperatorPage({ params }: Props) {
 
         <p className="mt-14 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-6 text-[0.9375rem] text-ink-soft">
           Run {operator.name}?
-          <Link href="/list-your-program" className={`px-3.5 py-1.5 text-[0.875rem] text-ink ${BTN_OUTLINE}`}>
-            Suggest an update
-          </Link>
+          <PillLink href="/list-your-program">Suggest an update</PillLink>
         </p>
       </main>
   );

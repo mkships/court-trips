@@ -85,8 +85,9 @@ the admin tab is "Marketplaces & directories".
   fight. In a line of text or a pill use `OperatorMark`, the square icon, never a shrunken wordmark. The moving row of
   white logos sits in the footer, above the line over the small print. Active Away's two logos are files the owner
   sent (`web/scripts/operators/supplied`).
-- On trip and operator pages an action is a labelled pill, not an underlined link (owner, 1 Jan 2027); a link inside a
-  sentence stays underlined.
+- An action is a labelled pill, not an underlined link (owner, 1 Jan 2027: underlined links look too basic). A link that
+  stands on its own ("Show all 12", "List them free") is a `PillLink`, a pill with an arrow; a link inside a sentence
+  stays underlined. Trip counts on cards sit top left.
 - An operator's meta description still comes from admin only, so the sourced bios changed no search listing.
 
 ## Harvest

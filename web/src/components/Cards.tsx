@@ -142,7 +142,7 @@ function namedCountries(countries: string[]) {
 // Operators' cards are wider than the photo tiles: a logo needs the room
 export const OPERATOR_GRID = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 // the same widths in a carousel, with the next card peeking in on phones
-export const OPERATOR_ITEM = "w-[80%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]";
+export const OPERATOR_ITEM = "w-[max(85%,300px)] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]";
 
 // An operator: their logo on its own colour, how many trips they run, what they coach and where.
 // No photo, because its colours fight with the logo's.
@@ -160,7 +160,7 @@ export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: L
     >
       <span className="relative block border-b border-rule">
         <OperatorPanel slug={operator.slug} name={operator.name} className="aspect-[16/9]" />
-        <span className={`absolute top-3 right-3 ring-1 ring-ink/10 ${CHIP}`}>
+        <span className={`absolute top-3 left-3 ring-1 ring-ink/10 ${CHIP}`}>
           {n} {n === 1 ? "trip" : "trips"}
         </span>
       </span>

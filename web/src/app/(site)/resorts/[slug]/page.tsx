@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { CheckIcon, ExternalIcon, PinIcon } from "@/components/icons";
@@ -14,7 +15,7 @@ import { placedTitle, venueAlt } from "@/lib/seo";
 import { SPORT_NAMES, type Sport, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
 import { coverPhoto, groupTrips } from "@/lib/tiles";
-import { BTN_PRIMARY, LINK, LINK_QUIET } from "@/lib/ui";
+import { BTN_PRIMARY, LINK_QUIET } from "@/lib/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -155,14 +156,14 @@ export default async function VenuePage({ params }: Props) {
             ))}
           </ul>
         ) : (
-          <p className="mt-3 max-w-[60ch] text-ink-soft">
-            No coached trips are listed here yet.{" "}
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3 text-ink-soft">
+            <p>No coached trips are listed here yet.</p>
             {venue.country && (
-              <Link href={`/trips?sport=${sport}&where=${encodeURIComponent(venue.country)}`} className={`text-ink ${LINK}`}>
+              <PillLink href={`/trips?sport=${sport}&where=${encodeURIComponent(venue.country)}`}>
                 See {SPORT_NAMES[sport].toLowerCase()} trips in {venue.country}
-              </Link>
+              </PillLink>
             )}
-          </p>
+          </div>
         )}
       </section>
     </main>

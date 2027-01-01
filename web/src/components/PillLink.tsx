@@ -1,0 +1,46 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { BTN_OUTLINE } from "@/lib/ui";
+
+// A link that stands on its own (show all, how it works, tell us): an outlined pill as wide as its label, with an
+// arrow that moves on hover to say it goes somewhere. `ask` is a quiet lead-in inside the pill ("Run trips
+// yourself?"). As tall as the carousel's round arrows, so the two line up. `dark` is for court-coloured panels.
+type Props = { href: string; children: ReactNode; ask?: string; dark?: boolean; className?: string; "aria-label"?: string };
+
+const DARK =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-white/35 font-semibold text-white transition-colors hover:border-white hover:bg-white/10";
+
+export function PillLink({ href, children, ask, dark = false, className = "", ...rest }: Props) {
+  const onPage = href.startsWith("#"); // its arrow points down the page
+  const inside = (
+    <>
+      <span>
+        {ask && <span className={`font-normal ${dark ? "text-white/75" : "text-ink-soft"}`}>{ask} </span>}
+        {children}
+      </span>
+      <svg
+        viewBox="0 0 16 16"
+        aria-hidden="true"
+        className={`size-3.5 shrink-0 transition-transform motion-reduce:transition-none ${onPage ? "rotate-90 group-hover/pill:translate-y-0.5" : "group-hover/pill:translate-x-0.5"}`}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
+      </svg>
+    </>
+  );
+  const style = `group/pill min-h-10 px-4 py-2 text-left text-[0.9375rem] leading-tight ${dark ? DARK : BTN_OUTLINE} ${className}`;
+  // an email or a place on this page isn't a route
+  return onPage || href.startsWith("mailto:") ? (
+    <a href={href} className={style} {...rest}>
+      {inside}
+    </a>
+  ) : (
+    <Link href={href} className={style} {...rest}>
+      {inside}
+    </Link>
+  );
+}

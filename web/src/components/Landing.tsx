@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, CountryChips, H1 } from "@/components/Browse";
 import { OPERATOR_ITEM, OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
@@ -36,7 +37,7 @@ import {
 import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type Listing, type Operator, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
-import { LINK, LINK_QUIET, PILL } from "@/lib/ui";
+import { LINK_QUIET, PILL } from "@/lib/ui";
 
 // The landing pages (src/lib/landing.ts): what a visitor from a search sees for "padel holidays in
 // Spain" or "pickleball camps". One template for all four kinds, so each has the same parts in the
@@ -180,7 +181,7 @@ function Pills({ title, links }: { title: string; links: PillLink[] }) {
 
 function SectionTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="mt-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+    <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{children}</h2>
       {action}
     </div>
@@ -286,9 +287,9 @@ export async function LandingPage({ page }: { page: Landing }) {
           title={`Resorts and clubs ${inCountry(country)}`}
           intro="Places with courts on site, and the trips that run there."
           action={
-            <Link href="/resorts" className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href="/resorts">
               All resorts and clubs
-            </Link>
+            </PillLink>
           }
         >
           {stays.slice(0, ROW_MAX).map((venue) => (
@@ -308,9 +309,9 @@ export async function LandingPage({ page }: { page: Landing }) {
           title="Who runs them"
           intro="The operators behind these trips. You book with them directly."
           action={
-            <Link href="/operators" className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href="/operators">
               All operators
-            </Link>
+            </PillLink>
           }
         >
           {runners.slice(0, ROW_MAX).map((operator) => {
@@ -360,9 +361,9 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
             key={category}
             title={`${name} ${FORMAT_LABELS[category].toLowerCase()}`}
             action={
-              <Link href={href} className={`text-[0.9375rem] ${LINK}`}>
+              <PillLink href={href}>
                 Show all {trips.length}
-              </Link>
+              </PillLink>
             }
           >
             {trips.slice(0, ROW_MAX).map((trip) => (
@@ -374,9 +375,9 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
         );
       })}
       <p className="mt-10">
-        <Link href={searchHref(sport, "programs", {})} className={`text-[0.9375rem] ${LINK}`}>
+        <PillLink href={searchHref(sport, "programs", {})}>
           Search all {name.toLowerCase()} trips by month and level
-        </Link>
+        </PillLink>
       </p>
     </>
   );
@@ -399,9 +400,9 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
       <Pills title={`More ${name.toLowerCase()} trips`} links={[...others, { href: `/${sport}`, label: `All ${name.toLowerCase()}`, sport }]} />
       <SectionTitle
         action={
-          <Link href={searchHref(sport, "programs", { format: page.format })} className={`text-[0.9375rem] ${LINK}`}>
+          <PillLink href={searchHref(sport, "programs", { format: page.format })}>
             Filter by country, price and month
-          </Link>
+          </PillLink>
         }
       >
         {plural(trips.length, `${name.toLowerCase()} ${FORMAT_LABELS[page.format].toLowerCase().replace(/s$/, "")}`)}, soonest first
@@ -426,9 +427,9 @@ function PlacePage({ page, listings, trips, pages, operators }: PlacePageProps) 
     <>
       <SectionTitle
         action={
-          <Link href={searchHref(sport, "programs", { where: country })} className={`text-[0.9375rem] ${LINK}`}>
+          <PillLink href={searchHref(sport, "programs", { where: country })}>
             Filter by price, month and level
-          </Link>
+          </PillLink>
         }
       >
         {plural(trips.length, `${name.toLowerCase()} trip`)} {inCountry(country)}, soonest first
@@ -460,9 +461,9 @@ function DestinationPage({ page, tiles, pages, exists }: { page: Extract<Landing
           <section key={sport}>
             <SectionTitle
               action={
-                <Link href={exists(place) ? landingHref(place) : searchHref(sport, "programs", { where: country })} className={`text-[0.9375rem] ${LINK}`}>
+                <PillLink href={exists(place) ? landingHref(place) : searchHref(sport, "programs", { where: country })}>
                   {exists(place) ? `More on ${SPORT_NAMES[sport].toLowerCase()} ${inCountry(country)}` : "Filter by month and level"}
-                </Link>
+                </PillLink>
               }
             >
               {plural(trips.length, `${SPORT_NAMES[sport].toLowerCase()} trip`)} {inCountry(country)}

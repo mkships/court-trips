@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { SafeImage } from "@/components/SafeImage";
 import type { ProgramDetail, Sport, Venue } from "@/lib/sports";
 import { placeLabel } from "@/lib/format";
 import { venueAlt } from "@/lib/seo";
-import { BTN_OUTLINE } from "@/lib/ui";
 
 export function VenueBlock({ program, venue, sport }: { program: ProgramDetail; venue: Venue | null; sport: Sport }) {
   if (!venue) {
@@ -33,9 +33,7 @@ export function VenueBlock({ program, venue, sport }: { program: ProgramDetail; 
         </p>
         {courts.length > 0 && <p className="mt-1 text-ink-soft first-letter:uppercase">{courts.join(", ")}</p>}
         <p className="mt-3">
-          <Link href={`/resorts/${venue.slug}`} className={`px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
-            Courts, facilities and trips here
-          </Link>
+          <PillLink href={`/resorts/${venue.slug}`}>Courts, facilities and trips here</PillLink>
         </p>
       </div>
     </div>

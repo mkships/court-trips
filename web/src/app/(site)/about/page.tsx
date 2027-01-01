@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,7 +11,7 @@ import { getHomeData, getOperators } from "@/lib/db";
 import { breadcrumbs, organization } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
-import { BTN_OUTLINE, LINK } from "@/lib/ui";
+import { BTN_OUTLINE } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About Court Trips: how listings are chosen",
@@ -117,20 +118,11 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="start" className="mt-16 flex flex-col gap-x-12 gap-y-6 border-t border-rule pt-10 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <h2 id="start" className={H2}>
-            Where will you play next?
-          </h2>
-          <p className="mt-3 max-w-[56ch] leading-relaxed text-ink-soft">
-            Run a trip yourself?{" "}
-            <Link href="/list-your-program" className={`text-ink ${LINK}`}>
-              Add it, correct it or have it removed
-            </Link>
-            .
-          </p>
-        </div>
-        <ul className="flex flex-wrap gap-3">
+      <section aria-labelledby="start" className="mt-16 grid justify-items-start gap-x-12 gap-y-5 border-t border-rule pt-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <h2 id="start" className={H2}>
+          Where will you play next?
+        </h2>
+        <ul className="flex flex-wrap gap-3 lg:row-span-2">
           {SPORTS.map((sport) => (
             <li key={sport}>
               <Link href={`/${sport}`} className={`h-12 px-6 ${BTN_OUTLINE}`}>
@@ -139,6 +131,9 @@ export default async function AboutPage() {
             </li>
           ))}
         </ul>
+        <PillLink href="/list-your-program" ask="Run a trip yourself?">
+          Add it or correct it
+        </PillLink>
       </section>
     </main>
   );
