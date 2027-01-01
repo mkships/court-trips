@@ -11,9 +11,10 @@ import { INTROS } from "@/content/landing";
 import { countryLabel, inCountry } from "@/lib/country-info";
 import { getRates } from "@/lib/currency";
 import { getHomeData, getOperators } from "@/lib/db";
+import { faqsFor, shortMonth, type Faq } from "@/lib/faq";
 import { searchHref } from "@/lib/filters";
 import { PRICE_UNIT_NAMES } from "@/lib/format";
-import { breadcrumbs, itemList, type Crumb } from "@/lib/jsonld";
+import { breadcrumbs, faqPage, itemList, type Crumb } from "@/lib/jsonld";
 import {
   FORMATS,
   FORMAT_LABELS,
@@ -21,7 +22,6 @@ import {
   landingAt,
   landingHeading,
   landingHref,
-  landingNoun,
   landingPages,
   some,
   sportsIn,
@@ -42,11 +42,6 @@ import { LINK, LINK_QUIET, PILL } from "@/lib/ui";
 // a row of cards stops before it becomes a list; the page it links to has the rest
 const ROW_MAX = 12;
 
-const shortMonth = (ym: string) => {
-  const [y, m] = ym.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
-};
-const monthName = (mm: string) => new Date(Date.UTC(2000, Number(mm) - 1, 1)).toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 // Home > Padel > Spain. The last one is the page itself.
@@ -191,45 +186,22 @@ function TripGrid({ trips, sport }: { trips: Trip[]; sport?: Sport }) {
   );
 }
 
-// The questions people ask before booking, answered from what's listed. A question the listings
-// can't answer (no prices, no dates) is left out.
-function GoodToKnow({ page, facts }: { page: Landing; facts: Facts }) {
-  const noun = landingNoun(page);
-  const { cheapest, firstMonth, lastMonth, busiest, beginners, trips } = facts;
+const FAQ_ICONS: Record<Faq["topic"], IconType> = { price: TicketIcon, dates: CompareIcon, level: PeopleIcon, booking: BookDirectIcon };
+
+// The questions people ask before booking (src/lib/faq.ts), on the page and as structured data.
+function GoodToKnow({ faqs }: { faqs: Faq[] }) {
   return (
     <section aria-labelledby="good-to-know" className="mt-14 max-w-[70ch]">
+      <JsonLd data={faqPage(faqs)} />
       <h2 id="good-to-know" className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
         Good to know
       </h2>
       <dl className="mt-5 divide-y divide-rule border-y border-rule">
-        {cheapest && (
-          <Question icon={TicketIcon} q={`How much does a ${noun} cost?`}>
-            The {trips === 1 ? "trip" : `${trips} trips`} listed here start from <Money amount={cheapest.amount} currency={cheapest.currency} />
-            {cheapest.unit ? ` ${PRICE_UNIT_NAMES[cheapest.unit]}` : ""}. What a price covers varies: some include the hotel and meals, others are
-            coaching only, so check what&apos;s included on each trip.
+        {faqs.map(({ topic, question, answer }) => (
+          <Question key={topic} icon={FAQ_ICONS[topic]} q={question}>
+            {answer.map((part, i) => (typeof part === "string" ? part : <Money key={i} {...part} />))}
           </Question>
-        )}
-        {firstMonth && lastMonth && (
-          <Question icon={CompareIcon} q="When do they run?">
-            {firstMonth === lastMonth
-              ? `The dates listed are in ${shortMonth(firstMonth)}.`
-              : `The dates listed run from ${shortMonth(firstMonth)} to ${shortMonth(lastMonth)}.`}
-            {busiest.length === 2 && ` Most trips start in ${monthName(busiest[0])} and ${monthName(busiest[1])}.`} New dates are added as
-            operators publish them.
-          </Question>
-        )}
-        <Question icon={PeopleIcon} q="How good do I need to be?">
-          {beginners === trips
-            ? `Every trip listed here takes beginners or all levels.`
-            : beginners === 0
-              ? `The trips listed here are for intermediate and advanced players.`
-              : `${beginners} of the ${trips} trips take beginners or all levels; the rest are for intermediate or advanced players.`}{" "}
-          Each trip shows its level, and its page has the rating range where the operator gives one.
-        </Question>
-        <Question icon={BookDirectIcon} q="How do I book?">
-          With the operator. Every trip links to the operator&apos;s own booking page, where you book and pay. Court Trips charges nothing and
-          takes no commission.
-        </Question>
+        ))}
       </dl>
     </section>
   );
@@ -339,7 +311,7 @@ export async function LandingPage({ page }: { page: Landing }) {
         </Carousel>
       )}
 
-      <GoodToKnow page={page} facts={facts} />
+      <GoodToKnow faqs={faqsFor(page, facts)} />
     </main>
   );
 }

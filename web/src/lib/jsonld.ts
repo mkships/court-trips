@@ -1,4 +1,5 @@
 import { countryCode } from "@/lib/country-info";
+import { answerText, type Faq } from "@/lib/faq";
 import { siteUrl } from "@/lib/site";
 import { SPORT_NAMES, type Operator, type ProgramDetail, type Sport, type Venue } from "@/lib/sports";
 
@@ -22,6 +23,12 @@ export const itemList = (name: string, items: { name: string; href: string }[]) 
   name,
   numberOfItems: items.length,
   itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, url: abs(item.href) })),
+});
+
+export const faqPage = (faqs: Faq[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: answerText(faq) } })),
 });
 
 export const organization = () => ({
