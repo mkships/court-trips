@@ -47,10 +47,13 @@ export function resolveWhere(values: SearchValues, known: (string | null)[]) {
 
 type Common = { sport: Sport; mode: Mode; values: SearchValues };
 
+// The sport pills sit in the page header's right-hand column and share its width from laptops up.
+export const SPORT_NAV = "flex flex-wrap gap-2 lg:*:flex-1";
+
 export function SportPills({ sport, mode, values }: Common) {
   return (
     // an operator often runs one sport only, so its filter isn't carried to the next
-    <nav aria-label="Sport" className="mt-8 flex flex-wrap gap-2">
+    <nav aria-label="Sport" className={SPORT_NAV}>
       {SPORTS.map((s) => (
         <Link key={s} href={searchHref(s, mode, values, "operator")} aria-current={s === sport ? "page" : undefined} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
           {SPORT_NAMES[s]}
@@ -151,6 +154,7 @@ export function Empty({ sport, mode, values, active }: Common & { active: [Searc
   );
 }
 
-export const H1 = "text-[2.25rem] leading-[1] font-black tracking-[-0.035em] text-balance sm:text-[3rem]";
-export const H1_RESULTS = "mt-6 max-w-[30ch] text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance sm:text-[2.25rem]";
+// balanced lines on a phone; from laptops up a heading fills its column before it wraps
+export const H1 = "text-[2.25rem] leading-[1] font-black tracking-[-0.035em] text-balance sm:text-[3rem] lg:text-pretty";
+export const H1_RESULTS = "max-lg:mt-6 text-[1.875rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance sm:text-[2.25rem] lg:text-pretty";
 export const CONTAINER = PAGE;

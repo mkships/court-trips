@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER, SPORT_NAV } from "@/components/Browse";
 import { OperatorCard, TILE_GRID } from "@/components/Cards";
+import { INTRO, PageHeader } from "@/components/PageHeader";
 import { getHomeData, getOperators } from "@/lib/db";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
@@ -41,25 +42,33 @@ export default async function OperatorsPage({ searchParams }: Props) {
 
   return (
       <main className={CONTAINER}>
-        <h1 className={`mt-6 ${H1}`}>Operators</h1>
-        <p className="mt-3 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-          The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.{" "}
-          <Link href="/for-operators" className={`text-ink ${LINK}`}>
-            Run trips yourself?
-          </Link>
-        </p>
-        <nav aria-label="Sport" className="mt-6 flex flex-wrap gap-2">
-          {[undefined, ...SPORTS].map((s) => (
-            <Link
-              key={s ?? "all"}
-              href={s ? `/operators?sport=${s}` : "/operators"}
-              aria-current={s === sport ? "page" : undefined}
-              className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}
-            >
-              {s ? SPORT_NAMES[s as Sport] : "All sports"}
-            </Link>
-          ))}
-        </nav>
+        <PageHeader
+          className="mt-6"
+          title="Operators"
+          introClass={`mt-3 text-ink-soft ${INTRO}`}
+          intro={
+            <>
+              The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.{" "}
+              <Link href="/for-operators" className={`text-ink ${LINK}`}>
+                Run trips yourself?
+              </Link>
+            </>
+          }
+          aside={
+            <nav aria-label="Sport" className={`max-lg:mt-6 ${SPORT_NAV}`}>
+              {[undefined, ...SPORTS].map((s) => (
+                <Link
+                  key={s ?? "all"}
+                  href={s ? `/operators?sport=${s}` : "/operators"}
+                  aria-current={s === sport ? "page" : undefined}
+                  className={`px-4 py-1.5 text-[0.9375rem] whitespace-nowrap lg:max-xl:px-2 ${PILL}`}
+                >
+                  {s ? SPORT_NAMES[s as Sport] : "All sports"}
+                </Link>
+              ))}
+            </nav>
+          }
+        />
         {shown.length === 0 ? (
           <p className="mt-10 text-ink-soft">No operators here yet.</p>
         ) : (

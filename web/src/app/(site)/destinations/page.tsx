@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER } from "@/components/Browse";
 import { CountryFlag } from "@/components/CountryFlag";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
+import { INTRO, PageHeader } from "@/components/PageHeader";
+import { Stats } from "@/components/Stats";
+import { CompareIcon, FlagIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf, countryLabel, type Continent } from "@/lib/country-info";
 import { countLine, tripCounts } from "@/lib/counts";
 import { getHomeData, getUnderway } from "@/lib/db";
@@ -12,6 +15,7 @@ import { breadcrumbs } from "@/lib/jsonld";
 import { landingAt, landingHref, sportsIn } from "@/lib/landing";
 import { SPORT_NAMES, type Listing } from "@/lib/sports";
 import { coverPhoto, programCount } from "@/lib/tiles";
+import { SECTION, H2 } from "@/lib/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Tennis, pickleball and padel trips by country | Court Trips";
@@ -61,19 +65,33 @@ export default async function DestinationsPage() {
   const continents = CONTINENT_ORDER.map((continent) => ({ continent, countries: countries.filter((c) => c.continent === continent) })).filter(
     (c) => c.countries.length > 0,
   );
+  const counts = tripCounts(listings, underway);
 
   return (
     <main className={CONTAINER}>
       <JsonLd data={breadcrumbs(CRUMBS)} />
       <Crumbs crumbs={CRUMBS} />
-      <h1 className={`mt-4 ${H1}`}>Destinations</h1>
-      <p className="mt-5 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-        Coached tennis, pickleball and padel trips by country. Pick a country to see what runs there.
-      </p>
-      <p className="mt-3 font-semibold tabular-nums">{countLine(tripCounts(listings, underway))}</p>
+      <PageHeader
+        title="Destinations"
+        introClass={`mt-5 text-ink-soft ${INTRO}`}
+        intro="Coached tennis, pickleball and padel trips by country. Pick a country to see what runs there."
+        aside={
+          <>
+            <p className="mt-3 font-semibold tabular-nums lg:hidden">{countLine(counts)}</p>
+            <Stats
+              className="max-lg:hidden lg:flex! lg:justify-between lg:gap-x-4! lg:max-xl:[&_svg]:hidden"
+              items={[
+                { icon: SuitcaseIcon, value: counts.trips, label: "trips" },
+                { icon: CompareIcon, value: counts.dates, label: "upcoming dates" },
+                { icon: FlagIcon, value: counts.countries, label: counts.countries === 1 ? "country" : "countries" },
+              ]}
+            />
+          </>
+        }
+      />
       {continents.map(({ continent, countries: list }) => (
-        <section key={continent} aria-labelledby={`in-${continent}`} className="mt-12">
-          <h2 id={`in-${continent}`} className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
+        <section key={continent} aria-labelledby={`in-${continent}`} className={SECTION}>
+          <h2 id={`in-${continent}`} className={H2}>
             {continent}
           </h2>
           <ul className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
