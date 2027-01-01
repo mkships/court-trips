@@ -20,6 +20,7 @@ const EXPLORE: Column = {
     ["/resorts", "Resorts & clubs"],
     ["/operators", "Operators"],
     ["/newsletter", "New trips by email"],
+    ["/about", "About Court Trips"],
   ],
 };
 const FOR_OPERATORS: Column = {

@@ -17,7 +17,16 @@ import { groupTrips, programCount } from "@/lib/tiles";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
 import { LINK } from "@/lib/ui";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The country count comes from the listings, so the description stays true as they change.
+export async function generateMetadata(): Promise<Metadata> {
+  const { listings } = await getHomeData();
+  const countries = new Set(listings.map((l) => l.country).filter(Boolean));
+  return {
+    title: "Tennis, Pickleball & Padel Holidays and Camps | Court Trips",
+    description: `Compare coached tennis, pickleball and padel camps, clinics and getaways in ${atLeast(countries.size)} countries. Book direct with the operator, with no booking fees.`,
+    alternates: { canonical: "/" },
+  };
+}
 
 export const revalidate = 3600;
 
@@ -100,8 +109,8 @@ export default async function Home() {
               Every coached racket trip, in one place
             </h2>
             <p className="mt-4 max-w-[48ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-              Court Trips is an independent directory of tennis, pickleball and padel holidays. We list them, you book
-              them with the operator.
+              Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
+              run them.
             </p>
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
               {[

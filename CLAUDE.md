@@ -8,10 +8,13 @@ decision changes, and date the change.
 
 - A **directory** of adult tennis, pickleball and padel trips (camps, clinics, getaways) and the places
   that host them. It lists and links out; it never takes a booking or a payment. The player pays the
-  operator. Live at https://courttrips.vercel.app (repo `mkships/court-trips`).
-- On the site, say what that means for the player rather than using the label: "you book directly
-  with the operators who run them". "Directory" is fine for operators and partners (/for-operators,
-  /list-your-program).
+  operator. Live at https://www.courttrips.com (repo `mkships/court-trips`).
+- **"Directory" is our internal word only** (owner, Jan 2027): it reads as a software-maker's term, and our
+  visitors are sports lovers and travellers. On the pages themselves, give Court Trips no label; say what
+  it does: "Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the
+  people who run them." "An independent **guide** to coached tennis, pickleball and padel trips" is only for
+  text that search engines and AI assistants read (meta descriptions, structured data, llms.txt), which
+  need a plain noun.
 - Even with affiliate commissions later it stays a directory, as Kayak stays metasearch: the booking
   happens on the other side.
 
@@ -56,6 +59,15 @@ the admin tab is "Marketplaces & directories".
 - **Bot checks:** never work around one. Record the page as unread; the Mac refresh retries it with
   Claude's web tool, or someone adds the listing by hand.
 
+## SEO decisions (Jan 2027)
+
+- A sport in a country gets its own page from **two** trips; formats and country hubs still need three.
+- Trips without dates are described as a TouristTrip, not an Event (Google needs a start date). Unknown
+  prices are left out of structured data. Google and Tripadvisor ratings stay out of it too.
+- Titles stay within 60 characters and say a place once; the "| Court Trips" is dropped before the town.
+- Photo alt text names the trip or venue, not what's in the frame, because nobody has captioned the photos.
+- Landing and operator pages share a real trip photo in link previews; the illustration is the fallback.
+
 ## Harvest
 
 - Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for
@@ -81,6 +93,8 @@ the admin tab is "Marketplaces & directories".
 
 ## Owner preferences and how to work here
 
+- On the site, Court Trips speaks as a team, "we" (owner, Jan 2027), never as one person ("someone reads every trip").
+  Don't invent team members or a team size.
 - The owner reviews on a phone or in a browser, often from the Claude app. Give commands as
   copy-paste blocks, one per command, and say what output to expect.
 - Copy should be concise and on-brand, and UI should feel considered rather than generic. The owner

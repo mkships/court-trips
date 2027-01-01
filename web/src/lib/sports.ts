@@ -92,6 +92,7 @@ export type ProgramDetail = {
   // the operator's page (/operators/slug); null when it has none
   operatorSlug: string | null;
   operatorRatings: Rating[];
+  operatorWebsite: string | null;
   // the marketplace it's booked through, when it can't be booked with the operator directly
   soldThrough: string | null;
   description: string;
@@ -123,7 +124,9 @@ export type ProgramDetail = {
   photos: string[];
   bookingUrl: string;
   sourceUrl: string;
-  checkedAt: string;
+  // the day the operator's page was last read (YYYY-MM-DD); null when unknown, or when it has since said
+  // something different about the price or dates
+  checkedAt: string | null;
 };
 
 // An operator with at least one public listing (src/lib/db.ts getOperators)

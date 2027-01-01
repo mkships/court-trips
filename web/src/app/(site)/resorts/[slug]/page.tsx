@@ -4,13 +4,16 @@ import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { CheckIcon, ExternalIcon, PinIcon } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
 import { Gallery } from "@/components/program/Gallery";
 import { RatingBadges } from "@/components/Ratings";
 import { getHomeData, getVenue } from "@/lib/db";
 import { hostOf, placeLabel } from "@/lib/format";
+import { venueData } from "@/lib/jsonld";
+import { placedTitle, venueAlt } from "@/lib/seo";
 import { SPORT_NAMES, type Sport, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
-import { groupTrips } from "@/lib/tiles";
+import { coverPhoto, groupTrips } from "@/lib/tiles";
 import { BTN_PRIMARY, LINK, LINK_QUIET } from "@/lib/ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,14 +28,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const venue = await getVenue(slug);
   if (!venue) return {};
-  const title = `${venue.name}, ${placeLabel(venue)} | Court Trips`;
+  const title = placedTitle(venue.name, venue);
   const description = venue.description ?? `${venue.name}: courts, facilities and the coached trips that run there.`;
+  // a venue without photos of its own borrows one from a trip that runs there
+  const photo = venue.photos[0] ?? coverPhoto((await getHomeData()).listings.filter((t) => t.venueSlug === slug));
   return {
     title,
     description,
     alternates: { canonical: `/resorts/${slug}` },
-    // as on trip pages: without a photo, name the site-wide image or the preview has none
-    openGraph: { title, description, images: [venue.photos[0] ?? "/opengraph-image"] },
+    // as on trip pages: with no photo at all, name the site-wide image or the preview has none
+    openGraph: { title, description, images: [photo ?? "/opengraph-image"] },
   };
 }
 
@@ -52,6 +57,7 @@ export default async function VenuePage({ params }: Props) {
 
   return (
     <main className={CONTAINER}>
+      <JsonLd data={venueData(venue)} />
       <Link href="/resorts" className={`inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK_QUIET}`}>
         <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
           <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -67,7 +73,7 @@ export default async function VenuePage({ params }: Props) {
         </li>
       </ul>
 
-      <Gallery photos={venue.photos} sport={sport} title={venue.name} />
+      <Gallery photos={venue.photos} sport={sport} title={venue.name} alt={venueAlt(venue)} />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0">

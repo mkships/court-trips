@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, gte, inArray, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db as maybeDb } from "@/db";
-import { organizations, photos, programs, ratings, sessions, venues } from "@/db/schema";
+import { organizations, photos, programs, ratings, sessions, venues, type PendingChanges } from "@/db/schema";
 import { photoUrl } from "@/lib/photos";
 import { SPORTS, type Listing, type Operator, type ProgramDetail, type Rating, type Sport, type SportStats, type Venue } from "@/lib/sports";
 
@@ -27,7 +27,11 @@ const venueIsPublic = and(eq(venues.status, "active"), eq(venues.needsReview, fa
 const upcoming = gte(sessions.startDate, sql`current_date`);
 
 const placeOf = (r: { cityRegion: string | null; country: string }) => r.cityRegion || r.country;
-const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : "");
+const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
+
+const PRICE_FIELDS = ["price_min", "price_max", "currency", "price_unit", "price_notes"];
+const unconfirmed = (pending: PendingChanges | null) =>
+  !!pending && (!!pending.missing || !!pending.sessions || PRICE_FIELDS.some((f) => pending.fields && f in pending.fields));
 
 // A record's photo paths in display order, resolved to where photos are served from.
 const photoPaths = (owner: typeof photos.programId | typeof photos.venueId, id: typeof programs.id | typeof venues.id) =>
@@ -133,21 +137,23 @@ async function queryProgram(slug: string): Promise<ProgramDetail | null> {
     where: and(programIsPublic, eq(programs.slug, slug)),
     with: {
       venue: { columns: { slug: true, status: true, needsReview: true } },
-      operator: { columns: { slug: true, kind: true, status: true }, with: { ratings: { orderBy: (r, { asc }) => asc(r.source) } } },
+      operator: { columns: { slug: true, kind: true, status: true, website: true }, with: { ratings: { orderBy: (r, { asc }) => asc(r.source) } } },
       soldThrough: { columns: { name: true } },
       sessions: { where: upcoming, orderBy: (s, { asc }) => asc(s.startDate) },
       photos: { orderBy: (ph, { asc }) => asc(ph.position) },
     },
   });
   if (!p) return null;
+  // a public listing makes its operator's page public too
+  const operator = p.operator?.kind === "operator" && p.operator.status === "active" ? p.operator : null;
   const venueShown = p.venue && p.venue.status === "active" && !p.venue.needsReview;
   return {
     slug: p.slug,
     title: p.title,
     organizer: p.organizer,
-    // a public listing makes its operator's page public too
-    operatorSlug: p.operator?.kind === "operator" && p.operator.status === "active" ? p.operator.slug : null,
-    operatorRatings: p.operator?.kind === "operator" && p.operator.status === "active" ? p.operator.ratings.map(ratingOf) : [],
+    operatorSlug: operator?.slug ?? null,
+    operatorRatings: operator?.ratings.map(ratingOf) ?? [],
+    operatorWebsite: operator?.website || null,
     soldThrough: p.soldThrough?.name ?? null,
     description: p.description ?? "",
     coaches: p.coaches,
@@ -184,7 +190,8 @@ async function queryProgram(slug: string): Promise<ProgramDetail | null> {
     photos: p.photos.map((ph) => photoUrl(ph.path)),
     bookingUrl: p.bookingUrl,
     sourceUrl: p.sourceUrl ?? p.bookingUrl,
-    checkedAt: day(p.lastSeenAt ?? p.scrapedAt),
+    // a harvest that found a different price or date we haven't applied yet means the ones shown aren't confirmed
+    checkedAt: unconfirmed(p.pendingChanges) ? null : day(p.lastSeenAt ?? p.scrapedAt),
   };
 }
 
@@ -256,3 +263,27 @@ const best = (o: Operator) => Math.max(0, ...o.ratings.map((r) => r.rating));
 export const getOperators = unstable_cache(() => queryOperators(), ["operators"], CACHE);
 
 export const getOperator = unstable_cache(async (slug: string) => (await queryOperators(slug))[0] ?? null, ["operator"], CACHE);
+
+// When each public page's record was last saved (by the admin or a harvest), as ISO times by slug, for
+// the sitemap. A resort's or an operator's page shows its trips, so the newest of those counts too.
+export const getLastUpdated = unstable_cache(
+  async () => {
+    const d = database();
+    const [programRows, venueRows, operatorRows] = await Promise.all([
+      d
+        .select({ slug: programs.slug, at: programs.updatedAt, venueId: programs.venueId, operatorId: programs.operatorId })
+        .from(programs)
+        .where(programIsPublic),
+      d.select({ id: venues.id, slug: venues.slug, at: venues.updatedAt }).from(venues).where(venueIsPublic),
+      d.select({ id: organizations.id, slug: organizations.slug, at: organizations.updatedAt }).from(organizations),
+    ]);
+    const newest = (own: Date, trips: { at: Date }[]) => new Date(Math.max(own.getTime(), ...trips.map((t) => t.at.getTime()))).toISOString();
+    return {
+      programs: Object.fromEntries(programRows.map((p) => [p.slug, p.at.toISOString()])),
+      venues: Object.fromEntries(venueRows.map((v) => [v.slug, newest(v.at, programRows.filter((p) => p.venueId === v.id))])),
+      operators: Object.fromEntries(operatorRows.map((o) => [o.slug, newest(o.at, programRows.filter((p) => p.operatorId === o.id))])),
+    };
+  },
+  ["last-updated"],
+  CACHE,
+);

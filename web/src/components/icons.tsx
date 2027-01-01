@@ -179,6 +179,16 @@ export function PeopleIcon(props: IconProps) {
   );
 }
 
+// What doesn't belong: the check's quiet opposite, so it has no ball colour.
+export function CrossIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8.5" strokeOpacity={0.35} />
+      <path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6" />
+    </Icon>
+  );
+}
+
 export function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>

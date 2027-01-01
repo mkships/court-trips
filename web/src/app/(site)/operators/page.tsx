@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { OperatorCard, TILE_GRID } from "@/components/Cards";
 import { getHomeData, getOperators } from "@/lib/db";
+import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
 import { LINK, PILL } from "@/lib/ui";
 
@@ -12,7 +13,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { sport: raw } = await searchParams;
   const sport = SPORTS.find((s) => s === raw);
   return {
-    title: `${sport ? `${SPORT_NAMES[sport]} trip` : "Tennis, pickleball and padel trip"} operators | Court Trips`,
+    title: withBrand(`${sport ? `${SPORT_NAMES[sport]} trip` : "Tennis, pickleball and padel trip"} operators`),
     description: "The academies, coaches, resorts and tour operators behind the tennis, pickleball and padel trips on Court Trips.",
     alternates: { canonical: sport ? `/operators?sport=${sport}` : "/operators" },
   };

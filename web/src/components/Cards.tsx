@@ -5,6 +5,7 @@ import { CategoryIcon } from "@/components/icons";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
 import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
+import { tripAlt, venueAlt } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Listing, type Operator, type Sport, type Trip, type TripDate, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
 import { tileHref } from "@/lib/tiles";
@@ -32,6 +33,7 @@ export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
       <Link href={tileHref(trip)} className="group block">
         <Photo
           src={trip.photos[0]}
+          alt={tripAlt(trip)}
           sport={sport}
           badge={
             (soldOut || waitlist) && (
@@ -105,7 +107,7 @@ export function VenueCard({ venue, sport, trips }: { venue: Venue; sport?: Sport
   const shown = sport ?? ((venue.sports[0] ?? "tennis") as Sport);
   return (
     <Link href={`/resorts/${venue.slug}`} className="group block">
-      <Photo src={venue.photos[0]} sport={shown}>
+      <Photo src={venue.photos[0]} alt={venueAlt(venue)} sport={shown}>
         <span className={`capitalize ${CHIP}`}>{venue.kind}</span>
         {venue.stars && <span className="rounded-full bg-white/85 px-3 py-1 text-[0.8125rem] backdrop-blur-sm">{venue.stars}-star</span>}
       </Photo>
@@ -126,11 +128,12 @@ export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: L
   const sport = (tiles[0]?.sports[0] ?? "tennis") as Sport;
   const countries = [...new Set(tiles.map((t) => t.country).filter(Boolean))];
   const sports = SPORTS.filter((s) => tiles.some((t) => t.sports.includes(s)));
+  const pictured = tiles.find((t) => t.photos[0]);
   const n = operator.programSlugs.length;
   const rating = topRating(operator.ratings);
   return (
     <Link href={`/operators/${operator.slug}`} className="group block">
-      <Photo src={tiles.find((t) => t.photos[0])?.photos[0]} sport={sport}>
+      <Photo src={pictured?.photos[0]} alt={pictured && tripAlt(pictured)} sport={sport}>
         <span className={CHIP}>
           {n} {n === 1 ? "trip" : "trips"}
         </span>
@@ -163,7 +166,7 @@ export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: L
 
 // Card image; listings without usable photos get their sport's court instead.
 // `badge` (sold out, waitlist) sits bottom-left so the top chips stay on one line.
-function Photo({ src, sport, badge, children }: { src?: string; sport: Sport; badge?: React.ReactNode; children: React.ReactNode }) {
+function Photo({ src, alt = "", sport, badge, children }: { src?: string; alt?: string; sport: Sport; badge?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div
       className="relative aspect-[20/19] overflow-hidden rounded-2xl"
@@ -173,7 +176,7 @@ function Photo({ src, sport, badge, children }: { src?: string; sport: Sport; ba
         <SafeImage
           sport={sport}
           src={src}
-          alt=""
+          alt={alt}
           fill
           sizes={SIZES}
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"

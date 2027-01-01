@@ -8,8 +8,10 @@ import { programCount } from "@/lib/tiles";
 // ("/destinations/spain"). Which ones exist is worked out from the live listings, so a page appears
 // when there are enough trips for it and goes when there aren't. /trips stays the search.
 
-// A sport-and-country page or a country hub with fewer trips than this would be a near-empty page.
+// A format's page or a country hub with fewer trips than this would be a near-empty page.
 export const MIN_TRIPS = 3;
+// A sport in a country answers one search ("pickleball in Costa Rica"), so two trips to compare are enough.
+export const MIN_PLACE_TRIPS = 2;
 
 export const FORMATS = [
   { slug: "camps", category: "camp" },
@@ -85,6 +87,13 @@ export function landingNoun(page: Landing) {
   return `racket trip ${inCountry(page.country)}`;
 }
 
+// The introduction of a sport-and-country page nobody has written one for (src/content/landing.ts):
+// "Coached pickleball camps and getaways for adults in Costa Rica. ..."
+export function placeIntro(page: Extract<Landing, { kind: "place" }>, tiles: Listing[]) {
+  const formats = FORMATS.filter((f) => tiles.some((t) => t.category === f.category)).map((f) => f.slug);
+  return `Coached ${page.sport} ${listed(formats)} for adults ${inCountry(page.country)}. Every trip shows its dates, price and playing level, and you book with the operator who runs it.`;
+}
+
 export function tilesFor(page: Landing, listings: Listing[]) {
   return listings.filter((t) => {
     if (page.kind !== "destination" && !t.sports.includes(page.sport)) return false;
@@ -96,7 +105,7 @@ export function tilesFor(page: Landing, listings: Listing[]) {
 
 // Every landing page the listings support, hubs first.
 export function landingPages(listings: Listing[]): Landing[] {
-  const enough = (page: Landing) => programCount(tilesFor(page, listings)) >= MIN_TRIPS;
+  const enough = (page: Landing) => programCount(tilesFor(page, listings)) >= (page.kind === "place" ? MIN_PLACE_TRIPS : MIN_TRIPS);
   const countries = [...new Set(listings.map((t) => t.country).filter((c): c is string => !!c))].sort();
   const sports = sportsIn(listings);
   return [

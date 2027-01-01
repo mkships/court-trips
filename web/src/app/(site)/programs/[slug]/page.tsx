@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
+import { TripCard } from "@/components/Cards";
+import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { BookingCard, MobileBookingBar } from "@/components/program/BookingCard";
 import { CourtFacts } from "@/components/program/CourtFacts";
 import { DateTable } from "@/components/program/DateTable";
@@ -11,11 +13,14 @@ import { CategoryIcon, InclusionIcon, LevelIcon, PinIcon } from "@/components/ic
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
-import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, placeLabel } from "@/lib/format";
+import { getRates } from "@/lib/currency";
+import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, longDay, placeLabel } from "@/lib/format";
 import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
-import { breadcrumbs, tripEvents, type Crumb } from "@/lib/jsonld";
+import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { RatingBadges } from "@/components/Ratings";
+import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
+import { similarTrips } from "@/lib/similar";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { LINK } from "@/lib/ui";
 
@@ -35,15 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const program = await getProgram(slug);
   if (!program) return {};
-  const title = `${program.title}, ${placeLabel(program)} | Court Trips`;
+  const title = placedTitle(program.title, program);
+  const description = tripDescription(program);
   return {
     title,
-    description: program.description,
+    description,
     // one address per trip, whichever date a tile linked to
     alternates: { canonical: `/programs/${slug}` },
     // A page's own openGraph replaces the site-wide one, image included, so programs without photos
     // name the site-wide court image themselves.
-    openGraph: { title, description: program.description, images: [program.photos[0] ?? "/opengraph-image"] },
+    openGraph: { title, description, images: [program.photos[0] ?? "/opengraph-image"] },
   };
 }
 
@@ -62,7 +68,10 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   if (!program) notFound();
   const session = pickSession(program, (await searchParams).date);
   const sport = program.sports[0] as Sport;
-  const [venue, { listings }] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData()]);
+  const [venue, { listings }, rates] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData(), getRates()]);
+  const similar = similarTrips(program, listings, rates);
+
+  const priced = program.priceMin != null || program.sessions.some((s) => s.price != null);
 
   // the way back up: the sport, then the sport in this country when that has a page of its own
   const place = program.country ? landingAt(landingHref({ kind: "place", sport, country: program.country }), listings) : null;
@@ -76,7 +85,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
     <>
       <main className={CONTAINER}>
         <JsonLd data={breadcrumbs([...trail, { name: program.title, href: `/programs/${program.slug}` }])} />
-        {program.sessions.length > 0 && <JsonLd data={tripEvents(program)} />}
+        <JsonLd data={tripData(program)} />
         <Crumbs crumbs={trail} trail />
         <h1 className={`mt-3 max-w-[22ch] ${H1}`}>
           {program.title}
@@ -107,7 +116,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
           </li>
         </ul>
 
-        <Gallery photos={program.photos} sport={sport} title={program.title} />
+        <Gallery photos={program.photos} sport={sport} title={program.title} alt={tripAlt(program)} />
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
@@ -144,6 +153,12 @@ export default async function ProgramPage({ params, searchParams }: Props) {
                 </p>
               )}
               <DateTable program={program} selected={session?.start ?? null} />
+              {program.checkedAt && (
+                <p className="mt-3 text-[0.9375rem] text-ink-soft">
+                  {priced ? "Prices checked" : "Details checked"} on <time dateTime={program.checkedAt}>{longDay(program.checkedAt)}</time>, on the
+                  operator&apos;s own page.
+                </p>
+              )}
             </Section>
 
             {program.operatorRatings.length > 0 && (
@@ -165,6 +180,23 @@ export default async function ProgramPage({ params, searchParams }: Props) {
             </div>
           </aside>
         </div>
+
+        {similar.length > 0 && (
+          <Carousel
+            title="Similar trips"
+            action={
+              <Link href={`/${sport}`} className={`text-[0.9375rem] ${LINK}`}>
+                All {SPORT_NAMES[sport].toLowerCase()} trips
+              </Link>
+            }
+          >
+            {similar.map((trip) => (
+              <li key={trip.programSlug} className={CAROUSEL_ITEM}>
+                <TripCard trip={trip} sport={sport} />
+              </li>
+            ))}
+          </Carousel>
+        )}
       </main>
       <MobileBookingBar program={program} session={session} />
     </>

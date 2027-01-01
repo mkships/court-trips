@@ -4,10 +4,13 @@ import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { ExternalIcon } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
 import { RatingBadges } from "@/components/Ratings";
 import { getHomeData, getOperator, getOperators } from "@/lib/db";
+import { operatorData } from "@/lib/jsonld";
+import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
-import { groupTrips } from "@/lib/tiles";
+import { coverPhoto, groupTrips } from "@/lib/tiles";
 import { LINK, LINK_QUIET } from "@/lib/ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,11 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const operator = await getOperator(slug);
   if (!operator) return {};
-  const title = `${operator.name}: trips and camps | Court Trips`;
+  const title = withBrand(`${operator.name}: trips and camps`);
+  const description = operator.description ?? `Tennis, pickleball and padel trips run by ${operator.name}.`;
+  const mine = new Set(operator.programSlugs);
+  const photo = coverPhoto((await getHomeData()).listings.filter((t) => mine.has(t.programSlug)));
   return {
     title,
-    description: operator.description ?? `Tennis, pickleball and padel trips run by ${operator.name}.`,
+    description,
     alternates: { canonical: `/operators/${slug}` },
+    // a photo from one of their trips, else the site-wide image
+    openGraph: { title, description, images: [photo ?? "/opengraph-image"] },
   };
 }
 
@@ -50,6 +58,7 @@ export default async function OperatorPage({ params }: Props) {
 
   return (
       <main className={CONTAINER}>
+        <JsonLd data={operatorData(operator, sports)} />
         <Link href="/operators" className={`inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK_QUIET}`}>
           <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
             <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

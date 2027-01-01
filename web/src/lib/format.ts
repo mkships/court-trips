@@ -43,6 +43,9 @@ export function dateRange({ start, end, scheduleNotes }: Pick<Listing, "start" |
   return `${day(start, sameYear ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" })} – ${to}`;
 }
 
+// "28 December 2026"
+export const longDay = (iso: string) => day(iso, { day: "numeric", month: "long", year: "numeric" });
+
 // "12 May": a date chip on a trip card (the full range is in its tooltip)
 export const shortDay = (iso: string) => day(iso, { day: "numeric", month: "short" });
 
