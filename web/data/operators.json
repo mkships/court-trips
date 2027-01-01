@@ -1,0 +1,483 @@
+{
+  "active-away": {
+    "website": "https://activeaway.com/",
+    "bio": "Active Away runs hosted tennis, padel and pickleball holidays for adults and families, and tennis clinics in the UK. It was founded in 2006.",
+    "bioSource": "https://activeaway.com/about-us",
+    "base": "London, United Kingdom",
+    "baseSource": "https://activeaway.com/about-us",
+    "phone": "+44 20 7965 7277",
+    "contactSource": "https://activeaway.com/",
+    "reviews": [
+      {
+        "site": "Trustpilot",
+        "url": "https://www.trustpilot.com/review/activeaway.com"
+      }
+    ],
+    "reviewsSource": "https://activeaway.com/",
+    "logoFile": "active-away-logo.png",
+    "markFile": "active-away-mark.png"
+  },
+  "aurora-anguilla-resort-golf-club": {
+    "website": "https://www.auroraanguilla.com/",
+    "bio": "Aurora Anguilla is a beachfront resort on Rendezvous Bay with tennis and pickleball courts, two golf courses and a spa.",
+    "bioSource": "https://www.auroraanguilla.com/about-us",
+    "base": "Rendezvous Bay, Anguilla",
+    "baseSource": "https://www.auroraanguilla.com/",
+    "phone": "844.668.5759",
+    "contactSource": "https://www.auroraanguilla.com/",
+    "reviews": [
+      {
+        "site": "Tripadvisor",
+        "url": "https://www.tripadvisor.com/Hotel_Review-g10622147-d147747-Reviews-Aurora_Anguilla_Resort_Golf_Club-Rendezvous_Bay_Anguilla.html"
+      }
+    ],
+    "reviewsSource": "https://www.auroraanguilla.com/",
+    "logoSource": "https://www.auroraanguilla.com/wp-content/uploads/2025/11/AURORA-ANGUILLA-wc.png"
+  },
+  "better-pickleball": {
+    "website": "https://betterpickleball.com/",
+    "bio": "Better Pickleball teaches pickleball through online courses, videos and in-person camps, mainly to players over 50. Its head coach is CJ Johnson.",
+    "bioSource": "https://betterpickleball.com/about/",
+    "logoSource": "https://betterpickleball.com/wp-content/uploads/2021/08/Better-Pickleball-Logo-2023.png",
+    "markCrop": [
+      0,
+      28,
+      140,
+      155
+    ]
+  },
+  "cape-columbia-pickleball": {
+    "website": "https://www.capecolumbiapickleball.com/",
+    "logoSource": "https://www.capecolumbiapickleball.com/cdn/shop/files/Cape_Columbia_PC_Logo.jpg?v=1763595550",
+    "bio": "Cape Columbia Pickleball runs pickleball camps, training, leagues and open play at the Lighthouse Oceanfront Resort. Roman Sada launched the club.",
+    "bioSource": [
+      "https://www.capecolumbiapickleball.com/",
+      "https://www.capecolumbiapickleball.com/pages/roman-sada-pickleball-pro"
+    ],
+    "base": "Long Beach, Washington, United States",
+    "baseSource": "https://www.capecolumbiapickleball.com/",
+    "email": "pickleball@lighthouseresort.net",
+    "phone": "360-642-3622",
+    "contactSource": "https://www.capecolumbiapickleball.com/pages/court-rental",
+    "markCrop": [
+      0,
+      0,
+      360,
+      305
+    ]
+  },
+  "curtain-bluff": {
+    "website": "https://curtainbluff.com/",
+    "bio": "Curtain Bluff is an all-inclusive resort on the south coast of Antigua, with two beaches and tennis courts. Howard Hulford opened it in 1962.",
+    "bioSource": "https://curtainbluff.com/about/",
+    "base": "Old Road, Antigua",
+    "baseSource": "https://curtainbluff.com/",
+    "email": "curtainbluff@curtainbluff.com",
+    "phone": "268/462-8400",
+    "contactSource": "https://curtainbluff.com/",
+    "logoSource": "https://curtainbluff.com/wp-content/uploads/2024/03/curtain-bluff-original.svg",
+    "markCrop": [
+      186,
+      0,
+      108,
+      68
+    ]
+  },
+  "emilio-sanchez-academy": {
+    "website": "https://emiliosanchezacademy.com/en/barcelona/",
+    "bio": "Emilio Sánchez Academy is a tennis and padel academy with a school near Barcelona, and a second site in Florida. Emilio Sánchez Vicario is its president.",
+    "bioSource": [
+      "https://emiliosanchezacademy.com/en/barcelona/",
+      "https://emiliosanchezacademy.com/en/barcelona/programs/padel"
+    ],
+    "base": "El Prat de Llobregat, Barcelona, Spain",
+    "baseSource": "https://emiliosanchezacademy.com/en/barcelona/",
+    "email": "info@emiliosanchezacademy.com",
+    "phone": "+34 93 479 16 16",
+    "contactSource": "https://emiliosanchezacademy.com/en/barcelona/",
+    "logoSource": "https://emiliosanchezacademy.com/images/esa-logo.svg"
+  },
+  "empowher-pickleball": {
+    "website": "https://empowherpickleball.com/",
+    "bio": "Empowher Pickleball runs pickleball retreats, camps and clinics for women. It was founded in 2023 and is led by KaSandra Gehrke, a professional player.",
+    "bioSource": "https://empowherpickleball.com/meet-kasandra-gehrke"
+  },
+  "engage-pickleball": {
+    "website": "https://engagepickleball.com/",
+    "bio": "Engage Pickleball makes pickleball paddles and runs two- and three-day training camps with 14 to 18 hours of coaching.",
+    "bioSource": [
+      "https://engagepickleball.com/pages/new-about-us",
+      "https://engagepickleball.com/pages/camp-clinic-details"
+    ],
+    "logoSource": "https://engagepickleball.com/cdn/shop/files/Large_Logo_Engage_P_P-Black.png?v=1788135920",
+    "base": "Atlanta, Georgia, United States",
+    "baseSource": "https://engagepickleball.com/pages/contact-us",
+    "email": "info@engagepickleball.com",
+    "phone": "+1 (407) 720-5749",
+    "contactSource": "https://engagepickleball.com/pages/contact-us",
+    "markCrop": [
+      0,
+      6,
+      104,
+      84
+    ]
+  },
+  "go-tennisurlaub": {
+    "website": "https://www.go-tennisurlaub.com/",
+    "bio": "GO Tennisurlaub runs tennis holidays and camps on Lake Garda in Italy, with coaching from beginner to advanced. Michal Broz has managed it since 2010.",
+    "bioSource": "https://www.go-tennisurlaub.com/",
+    "base": "Prague, Czech Republic",
+    "baseSource": "https://www.go-tennisurlaub.com/",
+    "email": "info@go-tennisurlaub.com",
+    "phone": "+49 (0)173 366 5791",
+    "contactSource": "https://www.go-tennisurlaub.com/",
+    "logoSource": "https://static.wixstatic.com/media/a10cd4_d89d8329bfa04ceeb63a88d0789d0221~mv2.png",
+    "markCrop": [
+      86,
+      0,
+      218,
+      78
+    ]
+  },
+  "goddess-retreats": {
+    "website": "https://www.goddessretreats.com/",
+    "bio": "Goddess Retreats runs women-only retreats in Bali, including wellness, yoga and surf. Chelsea Ross founded it in 2003.",
+    "bioSource": "https://www.goddessretreats.com/about-us/our-story/",
+    "phone": "+65 9612 5178",
+    "contactSource": "https://www.goddessretreats.com/",
+    "logoSource": "https://www.goddessretreats.com/wp-content/uploads/Logo-Main.svg"
+  },
+  "horseshoe-bay-resort": {
+    "website": "https://www.hsbresort.com/",
+    "bio": "Horseshoe Bay Resort is on Lake LBJ in the Texas Hill Country. Its Mouratoglou Tennis Center has red clay, hard and pickleball courts.",
+    "bioSource": "https://www.hsbresort.com/mouratoglou-tennis-center/",
+    "base": "Horseshoe Bay, Texas, United States",
+    "baseSource": "https://www.hsbresort.com/contact-hours/",
+    "phone": "877-611-0112",
+    "contactSource": "https://www.hsbresort.com/contact-hours/",
+    "logoSource": "https://www.hsbresort.com/content/themes/base/assets/img/icons/logo-header-desktop.svg?v=1686202173",
+    "markCrop": [
+      202,
+      0,
+      76,
+      64
+    ]
+  },
+  "img-academy": {
+    "website": "https://www.imgacademy.com/",
+    "bio": "IMG Academy is a sports academy and boarding school on a 600-acre campus in Bradenton, Florida. It also runs camps, including tennis camps for adults.",
+    "bioSource": "https://www.imgacademy.com/",
+    "base": "Bradenton, Florida, United States",
+    "baseSource": "https://www.imgacademy.com/",
+    "email": "info@imgacademy.com",
+    "phone": "+1 800-872-6425",
+    "contactSource": "https://www.imgacademy.com/",
+    "logoSource": "https://www.imgacademy.com/sites/default/files/IMGA+_Logo_Primary_2022_Blue.png"
+  },
+  "john-newcombe-tennis-ranch": {
+    "website": "https://newktennis.com/",
+    "bio": "John Newcombe Tennis Ranch is a tennis ranch in the Texas Hill Country, established in 1968 by the tennis player John Newcombe.",
+    "bioSource": "https://newktennis.com/",
+    "base": "New Braunfels, Texas, United States",
+    "baseSource": "https://newktennis.com/",
+    "email": "information@newktennis.com",
+    "phone": "830.625.9105",
+    "contactSource": "https://newktennis.com/",
+    "logoSource": "https://newktennis.com/wp-content/themes/tennis-ranch/images/logo-full.png"
+  },
+  "m3-padel-academy": {
+    "website": "https://m3padelacademy.com/en/",
+    "bio": "M3 Padel Academy coaches players from beginners to professionals. Jorge Martínez and David Morales founded it in Madrid in 2013.",
+    "bioSource": "https://m3padelacademy.com/en/",
+    "base": "Leganés, Madrid, Spain",
+    "baseSource": "https://m3padelacademy.com/en/",
+    "email": "info@m3padelacademy.com",
+    "contactSource": "https://m3padelacademy.com/en/",
+    "reviews": [
+      {
+        "site": "Google",
+        "url": "https://www.google.com/maps?cid=6249734304775303372"
+      }
+    ],
+    "reviewsSource": "https://m3padelacademy.com/en/",
+    "logoSource": "https://m3padelacademy.com/wp-content/uploads/2026/12/m3-padel-academy-logo-146.webp"
+  },
+  "mark-price-pickleball": {
+    "website": "https://www.markpricepickleball.com/",
+    "bio": "Mark Price is a pickleball coach and three-time Georgia State Champion who has coached since 2019. He runs camps and clinics across Georgia and the US.",
+    "bioSource": "https://www.markpricepickleball.com/about",
+    "base": "Rome, Georgia, United States",
+    "baseSource": "https://www.markpricepickleball.com/",
+    "email": "hello@markpricepickleball.com",
+    "contactSource": "https://www.markpricepickleball.com/",
+    "logoSource": "https://images.squarespace-cdn.com/content/v1/61c0b5ba0502384c32458717/85e28c9f-8e05-46df-9c86-78e58f78fb85/MPP+-+EMBLEM-61.png?format=1500w"
+  },
+  "mark-warner": {
+    "website": "https://www.markwarner.co.uk/",
+    "bio": "Mark Warner is an independent, British-run holiday company founded in 1974. It runs beach club holidays in Greece and Türkiye, with tennis and other sports, and ski holidays in France.",
+    "bioSource": "https://www.markwarner.co.uk/about-us/",
+    "email": "newbookings@markwarner.co.uk",
+    "phone": "0330 311 1503",
+    "contactSource": "https://www.markwarner.co.uk/about-us/",
+    "logoSource": "https://www.markwarner.co.uk/images/logo.svg"
+  },
+  "mickle-pickleball-trips": {
+    "website": "https://micklepickleballtrips.com/",
+    "bio": "Mickle Pickleball Trips has run small-group pickleball trips since 2014, mostly in Europe, combining play with local culture. It was founded by Mike Hess.",
+    "bioSource": "https://micklepickleballtrips.com/about-us/",
+    "phone": "949.732.0882",
+    "contactSource": "https://micklepickleballtrips.com/",
+    "reviews": [
+      {
+        "site": "Google",
+        "url": "https://share.google/Xm850tLrQdGPNAR6D"
+      }
+    ],
+    "reviewsSource": "https://micklepickleballtrips.com/",
+    "logoSource": "https://micklepickleballtrips.com/wp-content/uploads/2025/06/cropped-Mickle-Pickleball-Trips-logo-horizontal-2-290x94.png",
+    "markCrop": [
+      0,
+      0,
+      58,
+      60
+    ]
+  },
+  "mouratoglou-academy": {
+    "website": "https://www.mouratoglou.com/en/",
+    "bio": "Mouratoglou Academy is a tennis academy in Biot, on the French Riviera between Nice and Cannes. Patrick Mouratoglou founded it in 1996.",
+    "bioSource": "https://www.mouratoglou.com/en/",
+    "base": "Biot, France",
+    "baseSource": "https://www.mouratoglou.com/en/",
+    "phone": "+33 (0)4 83 88 14 30",
+    "contactSource": "https://www.mouratoglou.com/en/",
+    "logoSource": "https://www.mouratoglou.com/wp-content/uploads/2026/02/f09ba860-ded8-4975-a924-335b80978360-Logo-30Years-Lockup-Mouratoglou-Light-Black-cropped1.svg"
+  },
+  "mouratoglou-academy-malaysia": {
+    "website": "https://www.mouratoglou.epsomcollege.edu.my/",
+    "bio": "Mouratoglou Academy Malaysia runs tennis programmes and camps at the Mouratoglou Tennis Complex at Epsom College in Malaysia.",
+    "bioSource": "https://www.mouratoglou.epsomcollege.edu.my/",
+    "base": "Bandar Baru Enstek, Negeri Sembilan, Malaysia",
+    "baseSource": "https://www.mouratoglou.epsomcollege.edu.my/",
+    "email": "events@epsomschool.com",
+    "contactSource": "https://www.mouratoglou.epsomcollege.edu.my/",
+    "logoSource": "https://images.squarespace-cdn.com/content/v1/65b32c0c6f5820180eea2f84/be095c38-80cb-40ab-8daf-d7f410b3cf9b/Logo+MA+I+Malaysia+-+Horizontal+-+Black.png?format=1500w"
+  },
+  "mouratoglou-tennis-center-bali": {
+    "website": "https://www.mouratoglou.com/en/international/bali/",
+    "bio": "Mouratoglou Tennis Center Bali is at Kula Mani, with seven tennis courts, three padel courts and three pickleball courts. It offers lessons, camps and court hire.",
+    "bioSource": "https://www.mouratoglou.com/en/international/bali/",
+    "base": "Kula Mani, Bali, Indonesia",
+    "baseSource": "https://www.mouratoglou.com/en/international/bali/",
+    "logoSource": "https://www.mouratoglou.com/wp-content/uploads/2026/12/e22450c7-5888-4fb8-92a0-3438bf369c9d-Logo-MSIBali-Black-cropped.svg"
+  },
+  "nike-sports-camps": {
+    "website": "https://www.ussportscamps.com/",
+    "bio": "Nike Sports Camps are run by US Sports Camps, which has organised sports camps since 1975. Nike is the title sponsor.",
+    "bioSource": "https://www.ussportscamps.com/",
+    "base": "San Rafael, California, United States",
+    "baseSource": "https://www.ussportscamps.com/contact",
+    "phone": "1-800-645-3226",
+    "contactSource": "https://www.ussportscamps.com/contact",
+    "logoSource": "https://www.ussportscamps.com/favicon.png"
+  },
+  "pickleball-cabo": {
+    "website": "https://pickleballcabo.com/",
+    "bio": "Pickleball Cabo runs guided and self-guided pickleball holidays in Los Barriles, on Mexico's East Cape, with coaching, a beachfront hotel and airport transfers.",
+    "bioSource": "https://pickleballcabo.com/",
+    "base": "Los Barriles, Baja California Sur, Mexico",
+    "baseSource": "https://pickleballcabo.com/",
+    "email": "info@pickleballcabo.com",
+    "phone": "(760) 908-1961",
+    "contactSource": "https://pickleballcabo.com/",
+    "logoSource": "https://pickleballcabo.com/wp-content/uploads/2026/07/NewLogo-2026-1200x1200-1.png",
+    "markCrop": [
+      0,
+      0,
+      320,
+      320
+    ]
+  },
+  "pickleball-getaways": {
+    "website": "https://pickleballgetaways.com/",
+    "bio": "Pickleball Getaways runs pickleball trips abroad. It was founded by two professional players, Ben Johns and Dekel Bar.",
+    "bioSource": "https://pickleballgetaways.com/founders/",
+    "email": "pickleballgetaways@gmail.com",
+    "contactSource": "https://pickleballgetaways.com/",
+    "logoSource": "https://pickleballgetaways.com/wp-content/uploads/2023/08/pickleball-getaways-logo-wht.png",
+    "markCrop": [
+      0,
+      0,
+      106,
+      208
+    ]
+  },
+  "pickleball-in-paradise": {
+    "website": "https://pickleballinparadise.com/",
+    "bio": "Pickleball in Paradise runs group pickleball holidays at resorts and on cruises, with coaching or tournaments. It is a division of Straight Away Travel, which its founder Barb Strait started in 2019.",
+    "bioSource": "https://pickleballinparadise.com/about/",
+    "logoSource": "https://pickleballinparadise.com/wp-content/uploads/2024/07/pip-logo-color.png"
+  },
+  "pickleball-pro-retreats": {
+    "website": "https://pickleballproretreats.com/",
+    "bio": "Pickleball Pro Retreats runs pickleball holidays and retreats in Europe and Asia, with coaching and organised play. It was set up in 2024.",
+    "bioSource": "https://pickleballproretreats.com/",
+    "email": "pprdinks@gmail.com",
+    "phone": "+44 7486 656703",
+    "contactSource": "https://pickleballproretreats.com/",
+    "logoSource": "https://pickleballproretreats.com/airo-assets/images/logo/horizontal",
+    "markCrop": [
+      0,
+      0,
+      212,
+      217
+    ]
+  },
+  "pickleball-trips": {
+    "website": "https://pickleballtrips.com/",
+    "bio": "Pickleball Trips has planned small-group pickleball holidays since 2016, with coaching, hotels and guided days out. It is run by the Moore family.",
+    "bioSource": "https://pickleballtrips.com/",
+    "phone": "(214) 702-9260",
+    "contactSource": "https://pickleballtrips.com/",
+    "logoSource": "https://pickleballtrips.com/wp-content/uploads/2023/04/Pickleball-Trips-Dark-Logo.png"
+  },
+  "ppa-tour-pickleball-vacations": {
+    "website": "https://www.ppatour.com/vacations/",
+    "bio": "PPA Tour Pickleball Vacations are all-inclusive trips where guests play with professionals from the PPA Tour, a professional pickleball circuit.",
+    "bioSource": "https://www.ppatour.com/vacations/",
+    "logoSource": "https://www.ppatour.com/vacations/brand/PBVacations_White.svg"
+  },
+  "premier-padel-academy": {
+    "website": "https://www.premierpadel.academy/en",
+    "bio": "Premier Padel Academy is the official academy of Premier Padel. It runs padel camps, clinics and trips with professional coaches.",
+    "bioSource": "https://www.premierpadel.academy/en",
+    "email": "info@premierpadel.academy",
+    "phone": "+34 641 17 43 80",
+    "contactSource": "https://www.premierpadel.academy/en",
+    "logoSource": "https://www.premierpadel.academy/logo-horizontal-white.png"
+  },
+  "rafa-nadal-academy": {
+    "website": "https://www.rafanadalacademy.com/en/",
+    "bio": "Rafa Nadal Academy is a tennis and padel training centre in Manacor, Mallorca, which opened in 2016. Its training system was developed by Rafa Nadal and his technical team.",
+    "bioSource": "https://www.rafanadalacademy.com/en/about-us/",
+    "base": "Manacor, Mallorca, Spain",
+    "baseSource": "https://www.rafanadalacademy.com/en/about-us/",
+    "email": "info@rafanadalacademy.com",
+    "phone": "+34 971 84 50 22",
+    "contactSource": "https://www.rafanadalacademy.com/en/",
+    "logoSource": "https://www.rafanadalacademy.com/wp-content/uploads/2026/10/RNA-1YEARS-WhiteBlue_WEB-scaled.png"
+  },
+  "rancho-la-puerta": {
+    "website": "https://rancholapuerta.com/",
+    "bio": "Rancho La Puerta is a family-owned fitness resort and spa in the mountains of Baja California. Edmond and Deborah Szekely opened it in 1940.",
+    "bioSource": "https://rancholapuerta.com/legacy-mission/founders-story/",
+    "base": "Baja California, Mexico",
+    "baseSource": "https://rancholapuerta.com/legacy-mission/founders-story/",
+    "email": "reservations@rancholapuerta.com",
+    "phone": "800-443-7565",
+    "contactSource": "https://rancholapuerta.com/",
+    "reviews": [
+      {
+        "site": "Tripadvisor",
+        "url": "https://www.tripadvisor.com/Hotel_Review-g499402-d125344-Reviews-Rancho_La_Puerta_Spa-Tecate_Baja_California.html"
+      }
+    ],
+    "reviewsSource": "https://rancholapuerta.com/",
+    "logoSource": "https://i0.wp.com/rancholapuerta.com/wp-content/uploads/cropped-rancho.png?fit=270%2C270&quality=100&ssl=1",
+    "emailSource": "https://rancholapuerta.com/contact/"
+  },
+  "rise-pickleball-camps": {
+    "website": "https://www.risepickleball.com/",
+    "bio": "RISE Pickleball Camps runs pickleball camps and clinics for players of all levels. It is owned and run by Rob Davidson, a US Open gold medallist.",
+    "bioSource": "https://www.risepickleball.com/",
+    "base": "Surprise, Arizona, United States",
+    "baseSource": "https://www.risepickleball.com/",
+    "email": "info@risepickleball.com",
+    "contactSource": "https://www.risepickleball.com/",
+    "logoSource": "https://www.risepickleball.com/img/logo-white.svg"
+  },
+  "spain-padel-experiences": {
+    "website": "https://www.spainpadelexperiences.com/",
+    "bio": "Spain Padel Experiences is a travel agency that runs padel camps, coaching and team events at clubs across Spain. It grew out of Barcelona Padel Experience.",
+    "bioSource": "https://www.spainpadelexperiences.com/about-us",
+    "base": "Barcelona, Spain",
+    "baseSource": "https://www.spainpadelexperiences.com/",
+    "email": "contact@spainpadelexperiences.com",
+    "phone": "+34 614 82 05 85",
+    "contactSource": "https://www.spainpadelexperiences.com/",
+    "logoSource": "https://static.wixstatic.com/media/50af51_58ccd625fe6e4bc7bd050e1a7c1103fe~mv2.png"
+  },
+  "suncoast-pickleball-association": {
+    "website": "https://suncoastpickleball.com/",
+    "bio": "Suncoast Pickleball Association has run pickleball camps, clinics and private lessons since 2016. It is owned by Scott Tingley, Mindy Yoder and John Sperling.",
+    "bioSource": "https://suncoastpickleball.com/",
+    "email": "team@suncoastpickleball.com",
+    "phone": "(260) 615-7982",
+    "contactSource": "https://suncoastpickleball.com/",
+    "logoSource": "https://suncoastpickleball.com/wp-content/uploads/2021/11/suncoast-logo-for-print-2-color-g-200x200-website-logo-2.jpg"
+  },
+  "taylored-pickleball-academy": {
+    "website": "https://www.tayloredpickleballacademy.ca/",
+    "bio": "Taylored Pickleball Academy runs pickleball camps, clinics, leagues and trips. It was co-founded by Cameron Taylor and Colleen Taylor.",
+    "bioSource": "https://www.tayloredpickleballacademy.ca/about-tpa",
+    "email": "info@tayloredpickleballacademy.ca",
+    "contactSource": "https://www.tayloredpickleballacademy.ca/",
+    "logoSource": "https://static.wixstatic.com/media/187cec_168bdb2c8e0c429695b7f56cb12bacb8~mv2.png"
+  },
+  "templeton-tennis-ranch": {
+    "website": "https://www.ttrtennis.com/",
+    "bio": "Templeton Tennis Ranch is a racquet sports and wellness club that opened in 2015. It has five tennis courts and eight pickleball courts.",
+    "bioSource": "https://www.ttrtennis.com/about/",
+    "base": "Templeton, California, United States",
+    "baseSource": "https://www.ttrtennis.com/about/",
+    "email": "frontdesk@ttrtennis.com",
+    "phone": "805-434-9605",
+    "contactSource": "https://www.ttrtennis.com/about/",
+    "logoSource": "https://www.ttrtennis.com/images/templeton-tennis-ranch-gem.png"
+  },
+  "tyson-mcguffin-pickleball": {
+    "website": "https://tysonmcguffin.com/",
+    "bio": "Tyson McGuffin is a professional pickleball player who runs his own camps, doubles labs and festivals.",
+    "bioSource": [
+      "https://tysonmcguffin.com/pages/about",
+      "https://tysonmcguffin.com/pages/learn-more-about-camps"
+    ],
+    "logoSource": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030",
+    "email": "info@tysonmcguffin.com",
+    "contactSource": "https://tysonmcguffin.com/pages/learn-more-about-camps",
+    "markSource": "none"
+  },
+  "van-der-meer-tennis": {
+    "website": "https://vandermeertennis.com/",
+    "bio": "Van der Meer Tennis runs clinics, camps and lessons for adults and juniors on Hilton Head Island. It was founded by Dennis Van der Meer.",
+    "bioSource": "https://vandermeertennis.com/about-vandermeer-tennis/",
+    "base": "Hilton Head Island, South Carolina, United States",
+    "baseSource": "https://vandermeertennis.com/",
+    "email": "customerservice@vdmtennis.com",
+    "phone": "843-785-8388",
+    "contactSource": "https://vandermeertennis.com/",
+    "reviews": [
+      {
+        "site": "Tripadvisor",
+        "url": "https://www.tripadvisor.com/Attraction_Review-g54273-d207527-Reviews-Van_Der_Meer_Tennis_Center-Hilton_Head_South_Carolina.html"
+      },
+      {
+        "site": "Yelp",
+        "url": "https://www.yelp.com/biz/van-der-meer-shipyard-hilton-head-island"
+      }
+    ],
+    "reviewsSource": "https://vandermeertennis.com/",
+    "logoSource": "https://vandermeertennis.com/wp-content/uploads/2017/05/logo-new-medium.jpg",
+    "markCrop": [
+      4,
+      4,
+      84,
+      86
+    ]
+  },
+  "wanderlands": {
+    "website": "https://wanderlands.travel/",
+    "bio": "Wanderlands is a tour operator for travellers aged 18 to 30, with tours in Bali, Lombok, the Gili Islands and the Philippines.",
+    "bioSource": "https://wanderlands.travel/award-winning-tours/",
+    "logoSource": "https://wanderlands.travel/wp-content/uploads/2023/10/wanderlands-black-logo.png"
+  }
+}

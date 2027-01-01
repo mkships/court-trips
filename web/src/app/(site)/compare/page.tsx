@@ -4,6 +4,7 @@ import { CONTAINER, H1 } from "@/components/Browse";
 import { AddMore, CompareStart, ForgetUnlisted, RemoveFromCompare } from "@/components/CompareControls";
 import { Court } from "@/components/Court";
 import { Money } from "@/components/Currency";
+import { OperatorMark } from "@/components/OperatorMark";
 import { SafeImage } from "@/components/SafeImage";
 import { MAX_COMPARE, comparedSlugs, lengths, priceFrom } from "@/lib/compare";
 import { getProgram, programSlugs } from "@/lib/db";
@@ -103,7 +104,8 @@ const ROWS: [label: string, value: (p: ProgramDetail) => React.ReactNode, tall?:
     "Operator",
     (p) =>
       p.operatorSlug ? (
-        <Link href={`/operators/${p.operatorSlug}`} className={`px-3 py-1.5 text-[0.875rem] ${PILL}`}>
+        <Link href={`/operators/${p.operatorSlug}`} className={`py-1 pr-3 pl-1 text-[0.875rem] ${PILL}`}>
+          <OperatorMark slug={p.operatorSlug} name={p.organizer} size={24} round />
           {p.organizer}
         </Link>
       ) : (
