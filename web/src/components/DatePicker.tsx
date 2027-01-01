@@ -18,7 +18,7 @@ export function DatePicker({
   selected = null,
   path = "",
   title,
-  className = `px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`,
+  className = `min-h-10 px-4 py-2 text-[0.9375rem] ${BTN_OUTLINE}`,
   children,
 }: {
   dates: PickerDate[];
@@ -26,7 +26,7 @@ export function DatePicker({
   // the trip's page when the picker is somewhere else; without it, a pick changes the date on this page
   path?: string;
   title: string;
-  // the button's whole style; a small outline button by default
+  // the button's whole style; an outline button the size of a PillLink by default
   className?: string;
   children: React.ReactNode;
 }) {
@@ -102,8 +102,9 @@ export function DatePicker({
         <div data-dates className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
           {months.map((month) => (
             <section key={month} aria-label={monthName(month)}>
-              <h3 className="sticky top-0 bg-paper pt-4 pb-2 text-[0.8125rem] font-extrabold">{monthName(month)}</h3>
-              <ul className="grid grid-cols-2 gap-2">
+              <h3 className="sticky top-0 bg-paper pt-4 pb-1.5 text-[0.8125rem] font-extrabold">{monthName(month)}</h3>
+              {/* a hair of space, or the sticky month covers the pills' top border */}
+              <ul className="grid grid-cols-2 gap-2 pt-0.5">
                 {dates
                   .filter((d) => d.start.startsWith(month))
                   .map((d) => (

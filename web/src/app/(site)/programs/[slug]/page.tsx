@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER } from "@/components/Browse";
 import { TripCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
+import { OperatorMark } from "@/components/OperatorMark";
+import { AboutOperator } from "@/components/program/AboutOperator";
 import { BookingCard, MobileBookingBar } from "@/components/program/BookingCard";
 import { CourtFacts } from "@/components/program/CourtFacts";
 import { DateTable } from "@/components/program/DateTable";
@@ -17,7 +20,7 @@ import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
 import { getRates } from "@/lib/currency";
 import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, longDay, placeLabel } from "@/lib/format";
-import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
+import { getHomeData, getOperator, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { PageHeader } from "@/components/PageHeader";
@@ -26,8 +29,8 @@ import { RatingBadges } from "@/components/Ratings";
 import { TripActions } from "@/components/Shortlist";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
-import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { LINK, SUBSECTION } from "@/lib/ui";
+import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
+import { PILL, SUBSECTION } from "@/lib/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -73,7 +76,12 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   if (!program) notFound();
   const session = pickSession(program, (await searchParams).date);
   const sport = program.sports[0] as Sport;
-  const [venue, { listings }, rates] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData(), getRates()]);
+  const [venue, { listings }, rates, operator] = await Promise.all([
+    program.venueSlug ? getVenue(program.venueSlug) : null,
+    getHomeData(),
+    getRates(),
+    program.operatorSlug ? getOperator(program.operatorSlug) : null,
+  ]);
   const similar = similarTrips(program, listings, rates);
 
   const excluded = notIncluded(program);
@@ -111,16 +119,21 @@ export default async function ProgramPage({ params, searchParams }: Props) {
                   <PinIcon className="size-5 text-ink-soft" />
                   {placeLabel(program)}
                 </li>
-                <li className="text-ink-soft">
-                  Run by{" "}
+                <li className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-soft">
                   {program.operatorSlug ? (
-                    <Link href={`/operators/${program.operatorSlug}`} className={`text-ink ${LINK}`}>
-                      {program.organizer}
+                    // the whole badge goes to the operator's page
+                    <Link href={`/operators/${program.operatorSlug}`} className={`py-1 pr-3.5 pl-1 text-ink ${PILL}`}>
+                      <OperatorMark slug={program.operatorSlug} name={program.organizer} round />
+                      <span>
+                        <span className="font-normal text-ink-soft">Run by</span> {program.organizer}
+                      </span>
                     </Link>
                   ) : (
-                    <span className="font-semibold text-ink">{program.organizer}</span>
+                    <span>
+                      Run by <span className="font-semibold text-ink">{program.organizer}</span>
+                    </span>
                   )}
-                  {program.soldThrough && <>, sold through {program.soldThrough}</>}
+                  {program.soldThrough && <span>Sold through {program.soldThrough}</span>}
                 </li>
               </ul>
               <TripActions slug={program.slug} title={program.title} className="mt-5" />
@@ -178,6 +191,15 @@ export default async function ProgramPage({ params, searchParams }: Props) {
               </Section>
             )}
 
+            {operator && (
+              <Section title="About the operator">
+                <AboutOperator
+                  operator={operator}
+                  sports={SPORTS.filter((s) => listings.some((t) => operator.programSlugs.includes(t.programSlug) && t.sports.includes(s)))}
+                />
+              </Section>
+            )}
+
             <ReportListing title={program.title} slug={program.slug} />
           </div>
 
@@ -192,9 +214,9 @@ export default async function ProgramPage({ params, searchParams }: Props) {
           <Carousel
             title="Similar trips"
             action={
-              <Link href={`/${sport}`} className={`text-[0.9375rem] ${LINK}`}>
+              <PillLink href={`/${sport}`}>
                 All {SPORT_NAMES[sport].toLowerCase()} trips
-              </Link>
+              </PillLink>
             }
           >
             {similar.map((trip) => (

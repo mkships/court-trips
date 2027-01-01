@@ -5,6 +5,7 @@ import { AddMore, CompareStart, ForgetUnlisted, RemoveFromCompare } from "@/comp
 import { Court } from "@/components/Court";
 import { Money } from "@/components/Currency";
 import { OperatorMark } from "@/components/OperatorMark";
+import { PillLink } from "@/components/PillLink";
 import { SafeImage } from "@/components/SafeImage";
 import { MAX_COMPARE, comparedSlugs, lengths, priceFrom } from "@/lib/compare";
 import { getProgram, programSlugs } from "@/lib/db";
@@ -13,7 +14,7 @@ import { notIncluded } from "@/lib/not-included";
 import { tripAlt, withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
-import { BTN_GHOST, BTN_OUTLINE, PILL } from "@/lib/ui";
+import { BTN_GHOST, PILL } from "@/lib/ui";
 
 type Props = { searchParams: Promise<{ t?: string | string[] }> };
 
@@ -195,9 +196,9 @@ export default async function ComparePage({ searchParams }: Props) {
                   <td className={`${LABEL} border-t border-rule`} />
                   {programs.map((p) => (
                     <td key={p.slug} className={`${CELL} border-t border-rule py-5`}>
-                      <Link href={`/programs/${p.slug}`} aria-label={`View ${p.title}`} className={`px-5 py-2.5 ${BTN_OUTLINE}`}>
+                      <PillLink href={`/programs/${p.slug}`} label={`View trip: ${p.title}`}>
                         View trip
-                      </Link>
+                      </PillLink>
                     </td>
                   ))}
                 </tr>
