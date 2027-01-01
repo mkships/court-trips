@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { CompareIcon } from "@/components/icons";
 import { MAX_COMPARE, compareHref } from "@/lib/compare";
 import { comparedTrips, useShortlist } from "@/lib/shortlist";
-import { BTN_PRIMARY, LINK } from "@/lib/ui";
+import { BTN_OUTLINE, BTN_PRIMARY } from "@/lib/ui";
 
 // /compare without any trips in its address: on to the visitor's own pick if there is one, else how to
 // make one. `asked` is for a link whose trips have all gone: that stays put and says so.
@@ -58,8 +58,11 @@ export function RemoveFromCompare({ slug, title, slugs }: { slug: string; title:
 // that came from a shared link is added to rather than started over.
 export function AddMore({ slugs }: { slugs: string[] }) {
   return (
-    <Link href="/trips" onClick={() => comparedTrips.set(slugs)} className={LINK}>
-      Browse trips
+    <Link href="/trips" onClick={() => comparedTrips.set(slugs)} className={`px-4 py-2 text-[0.9375rem] ${BTN_OUTLINE}`}>
+      <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
+        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+      Add a trip
     </Link>
   );
 }

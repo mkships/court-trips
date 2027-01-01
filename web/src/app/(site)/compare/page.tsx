@@ -7,12 +7,12 @@ import { Money } from "@/components/Currency";
 import { SafeImage } from "@/components/SafeImage";
 import { MAX_COMPARE, comparedSlugs, lengths, priceFrom } from "@/lib/compare";
 import { getProgram, programSlugs } from "@/lib/db";
-import { CATEGORY_NAMES, PRICE_UNIT_NAMES, SESSION_STATUS, dateRange, levelLabel, placeLabel, ratioLabel } from "@/lib/format";
+import { CATEGORY_NAMES, PRICE_UNIT_NAMES, dateRange, levelLabel, placeLabel, ratioLabel } from "@/lib/format";
 import { notIncluded } from "@/lib/not-included";
 import { tripAlt, withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
-import { BTN_OUTLINE, LINK } from "@/lib/ui";
+import { BTN_GHOST, BTN_OUTLINE, PILL } from "@/lib/ui";
 
 type Props = { searchParams: Promise<{ t?: string | string[] }> };
 
@@ -40,26 +40,39 @@ const list = (items: string[]) =>
     </ul>
   );
 
+// Each date is a pill that opens the trip on it, with its availability as a tinted label at the end.
+const STATUS_LABEL = {
+  available: { text: "Available", tint: "bg-ok-soft text-ok-ink" },
+  waitlist: { text: "Waitlist", tint: "bg-warn-soft text-warn-ink" },
+  sold_out: { text: "Sold out", tint: "bg-rule text-ink-soft" },
+} as const;
+
 function Dates({ program }: { program: ProgramDetail }) {
   const more = program.sessions.length - SHOWN_DATES;
   if (program.sessions.length === 0) return program.scheduleNotes ?? <NotStated />;
+  const thisYear = new Date().getUTCFullYear();
   return (
-    <ul className="space-y-1.5">
-      {program.sessions.slice(0, SHOWN_DATES).map((s) => (
-        <li key={s.start}>
-          <Link href={`/programs/${program.slug}?date=${s.start}`} className={LINK}>
-            {dateRange({ start: s.start, end: s.end, scheduleNotes: null })}
-          </Link>
-          <span className="mt-0.5 flex items-center gap-1.5 text-[0.8125rem] text-ink-soft">
-            <span aria-hidden="true" className={`size-2 rounded-full ${SESSION_STATUS[s.status].dot}`} />
-            {SESSION_STATUS[s.status].label}
-          </span>
-        </li>
-      ))}
+    <ul className="-my-1 flex flex-col items-start gap-2">
+      {program.sessions.slice(0, SHOWN_DATES).map((s) => {
+        // this year goes without saying, which keeps a pill inside its column on a phone
+        const range = dateRange({ start: s.start, end: s.end, scheduleNotes: null }).replaceAll(` ${thisYear}`, "");
+        const { text, tint } = STATUS_LABEL[s.status];
+        return (
+          <li key={s.start}>
+            <Link
+              href={`/programs/${program.slug}?date=${s.start}`}
+              className={`py-1 pr-1 pl-3 text-[0.875rem] ${PILL} ${s.status === "sold_out" ? "text-ink-soft" : ""}`}
+            >
+              {range}
+              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.75rem] ${tint}`}>{text}</span>
+            </Link>
+          </li>
+        );
+      })}
       {more > 0 && (
         <li>
-          <Link href={`/programs/${program.slug}#dates`} className={LINK}>
-            {more} more {more === 1 ? "date" : "dates"}
+          <Link href={`/programs/${program.slug}#dates`} className={`px-3 py-1.5 text-[0.875rem] ${BTN_GHOST}`}>
+            +{more} more {more === 1 ? "date" : "dates"}
           </Link>
         </li>
       )}
@@ -81,35 +94,36 @@ function Price({ program }: { program: ProgramDetail }) {
 }
 
 // The rows, in the order people decide: what and where, when, how much, then the coaching. A row that
-// comes back empty reads "Not stated".
-const ROWS: [label: string, value: (p: ProgramDetail) => React.ReactNode][] = [
+// comes back empty reads "Not stated". A row of lists lines up at the top; the rest are centred, so a place
+// that runs to two lines doesn't leave its neighbours hanging.
+const ROWS: [label: string, value: (p: ProgramDetail) => React.ReactNode, tall?: true][] = [
   ["Sport", (p) => p.sports.map((s) => SPORT_NAMES[s as Sport] ?? s).join(", ")],
   ["Where", (p) => placeLabel(p)],
   [
     "Operator",
     (p) =>
       p.operatorSlug ? (
-        <Link href={`/operators/${p.operatorSlug}`} className={LINK}>
+        <Link href={`/operators/${p.operatorSlug}`} className={`px-3 py-1.5 text-[0.875rem] ${PILL}`}>
           {p.organizer}
         </Link>
       ) : (
         p.organizer
       ),
   ],
-  ["Next dates", (p) => <Dates program={p} />],
+  ["Next dates", (p) => <Dates program={p} />, true],
   ["Length", (p) => lengths(p).join(", ")],
   ["Price from", (p) => <Price program={p} />],
   ["Level", (p) => p.level.length > 0 && levelLabel(p.level)],
   ["Format", (p) => CATEGORY_NAMES[p.category]],
   ["Coaching", (p) => p.coachingHours && `${p.coachingHours} ${p.coachingHours === 1 ? "hour" : "hours"}`],
   ["Group size", (p) => list([p.ratio && ratioLabel(p.ratio), p.capacity && `Up to ${p.capacity} players`].filter((v): v is string => !!v))],
-  ["Included", (p) => list(p.inclusions)],
-  ["Not included", (p) => list(notIncluded(p))],
+  ["Included", (p) => list(p.inclusions), true],
+  ["Not included", (p) => list(notIncluded(p)), true],
 ];
 
 // The label column stays put while the trips scroll under it on a phone.
-const LABEL = "sticky left-0 z-10 w-[6.5rem] min-w-[6.5rem] bg-white pr-3 text-left align-top sm:w-[10rem] sm:min-w-[10rem]";
-const CELL = "min-w-[13rem] px-3 align-top sm:px-4";
+const LABEL = "sticky left-0 z-10 w-[6.5rem] min-w-[6.5rem] bg-white pr-3 text-left sm:w-[10rem] sm:min-w-[10rem]";
+const CELL = "min-w-[13rem] px-3 sm:px-4";
 
 export default async function ComparePage({ searchParams }: Props) {
   const asked = comparedSlugs((await searchParams).t);
@@ -131,16 +145,10 @@ export default async function ComparePage({ searchParams }: Props) {
         <CompareStart asked={asked.length > 0} />
       ) : (
         <>
-          <p className="mt-3 text-ink-soft">
-            {programs.length < MAX_COMPARE ? (
-              <>
-                You can compare up to {MAX_COMPARE}.{" "}
-                <AddMore slugs={slugs} /> to add more.
-              </>
-            ) : (
-              "Dates and prices come from each operator and can change."
-            )}
-          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p className="text-ink-soft">Dates and prices come from each operator and can change.</p>
+            {programs.length < MAX_COMPARE && <AddMore slugs={slugs} />}
+          </div>
           {/* focusable, so the keyboard can scroll it too */}
           <div role="region" aria-label="Trips side by side" tabIndex={0} className="relative mt-8 -mr-4 overflow-x-auto pr-4 sm:mr-0 sm:pr-0">
             <table className="w-full table-fixed border-separate border-spacing-0 text-[0.9375rem]" style={{ maxWidth: `${10 + programs.length * 24}rem` }}>
@@ -151,7 +159,7 @@ export default async function ComparePage({ searchParams }: Props) {
                   {programs.map((p) => {
                     const sport = (p.sports[0] ?? "tennis") as Sport;
                     return (
-                      <th key={p.slug} scope="col" className={`${CELL} w-[14rem] pb-5 text-left font-normal`}>
+                      <th key={p.slug} scope="col" className={`${CELL} w-[14rem] pb-5 text-left align-top font-normal`}>
                         <div className="relative aspect-[3/2] overflow-hidden rounded-2xl" style={{ backgroundColor: SURFACES[sport].surround }}>
                           {p.photos[0] ? (
                             <SafeImage sport={sport} src={p.photos[0]} alt={tripAlt(p)} fill sizes="(min-width: 640px) 25vw, 60vw" className="object-cover" />
@@ -169,8 +177,8 @@ export default async function ComparePage({ searchParams }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {ROWS.map(([label, value]) => (
-                  <tr key={label}>
+                {ROWS.map(([label, value, tall]) => (
+                  <tr key={label} className={tall ? "align-top" : "align-middle"}>
                     <th scope="row" className={`${LABEL} border-t border-rule py-3.5 font-extrabold`}>
                       {label}
                     </th>

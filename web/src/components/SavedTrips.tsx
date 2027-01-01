@@ -7,7 +7,7 @@ import { TILE_GRID, TripCard } from "@/components/Cards";
 import { HeartIcon } from "@/components/icons";
 import { savedTrips, useShortlist } from "@/lib/shortlist";
 import type { Sport, Trip } from "@/lib/sports";
-import { BTN_OUTLINE, BTN_PRIMARY, LINK } from "@/lib/ui";
+import { BTN_OUTLINE, BTN_PRIMARY } from "@/lib/ui";
 
 // The saved trips as the usual cards, last saved first. The browser knows which ones; their details
 // come from /api/trips, so prices and dates are today's.
@@ -56,9 +56,9 @@ export function SavedTrips() {
       )}
 
       {gone.length > 0 && (
-        <p className="mt-5 text-[0.9375rem]">
-          {gone.length === 1 ? "1 of them is" : `${gone.length} of them are`} no longer listed.{" "}
-          <button type="button" onClick={() => savedTrips.set(savedTrips.get().filter((slug) => !gone.includes(slug)))} className={LINK}>
+        <p className="mt-5 flex flex-wrap items-center gap-3 text-[0.9375rem]">
+          {gone.length === 1 ? "1 of them is" : `${gone.length} of them are`} no longer listed.
+          <button type="button" onClick={() => savedTrips.set(savedTrips.get().filter((slug) => !gone.includes(slug)))} className={`px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
             Remove {gone.length === 1 ? "it" : "them"}
           </button>
         </p>
