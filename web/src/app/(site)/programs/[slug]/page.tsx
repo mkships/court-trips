@@ -23,6 +23,7 @@ import { landingAt, landingHref } from "@/lib/landing";
 import { PageHeader } from "@/components/PageHeader";
 import { notIncluded } from "@/lib/not-included";
 import { RatingBadges } from "@/components/Ratings";
+import { TripActions } from "@/components/Shortlist";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
@@ -96,31 +97,34 @@ export default async function ProgramPage({ params, searchParams }: Props) {
           className="mt-3"
           title={program.title}
           aside={
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] lg:grid lg:grid-cols-[auto_auto] lg:justify-between lg:gap-y-3 max-lg:mt-4">
-              <li className="flex items-center gap-2 font-semibold">
-                <CategoryIcon category={program.category} />
-                {CATEGORY_NAMES[program.category]}
-              </li>
-              <li className="flex items-center gap-2">
-                <LevelIcon level={program.level} />
-                {levelLabel(program.level)}
-              </li>
-              <li className="flex items-center gap-2">
-                <PinIcon className="size-5 text-ink-soft" />
-                {placeLabel(program)}
-              </li>
-              <li className="text-ink-soft">
-                Run by{" "}
-                {program.operatorSlug ? (
-                  <Link href={`/operators/${program.operatorSlug}`} className={`text-ink ${LINK}`}>
-                    {program.organizer}
-                  </Link>
-                ) : (
-                  <span className="font-semibold text-ink">{program.organizer}</span>
-                )}
-                {program.soldThrough && <>, sold through {program.soldThrough}</>}
-              </li>
-            </ul>
+            <>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] lg:grid lg:grid-cols-[auto_auto] lg:justify-between lg:gap-y-3 max-lg:mt-4">
+                <li className="flex items-center gap-2 font-semibold">
+                  <CategoryIcon category={program.category} />
+                  {CATEGORY_NAMES[program.category]}
+                </li>
+                <li className="flex items-center gap-2">
+                  <LevelIcon level={program.level} />
+                  {levelLabel(program.level)}
+                </li>
+                <li className="flex items-center gap-2">
+                  <PinIcon className="size-5 text-ink-soft" />
+                  {placeLabel(program)}
+                </li>
+                <li className="text-ink-soft">
+                  Run by{" "}
+                  {program.operatorSlug ? (
+                    <Link href={`/operators/${program.operatorSlug}`} className={`text-ink ${LINK}`}>
+                      {program.organizer}
+                    </Link>
+                  ) : (
+                    <span className="font-semibold text-ink">{program.organizer}</span>
+                  )}
+                  {program.soldThrough && <>, sold through {program.soldThrough}</>}
+                </li>
+              </ul>
+              <TripActions slug={program.slug} title={program.title} className="mt-5" />
+            </>
           }
         />
 
