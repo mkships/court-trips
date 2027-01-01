@@ -5,7 +5,7 @@ import { TILE_GRID, TripCard } from "@/components/Cards";
 import { convert, type Rates } from "@/lib/currency";
 import type { Listing, Sport } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
-import { PILL } from "@/lib/ui";
+import { H2, PILL, SECTION } from "@/lib/ui";
 
 // with fewer trips than this, everything is already in view
 const MIN_TO_SORT = 4;
@@ -35,9 +35,9 @@ export function OperatorTrips({ tiles, rates }: { tiles: Listing[]; rates: Rates
   const sortable = groupTrips(tiles).length >= MIN_TO_SORT;
 
   return (
-    <section aria-labelledby={`${id}-title`} className="mt-12">
+    <section aria-labelledby={`${id}-title`} className={SECTION}>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-        <h2 id={`${id}-title`} className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
+        <h2 id={`${id}-title`} className={H2}>
           Their trips
         </h2>
         {sortable && (

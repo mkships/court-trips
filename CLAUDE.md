@@ -92,6 +92,20 @@ the admin tab is "Marketplaces & directories".
   Trip counts on cards sit top left.
 - An operator's meta description still comes from admin only, so the sourced bios changed no search listing.
 
+## Page layout (Jan 2027)
+
+- One container for everything on a public page: `PAGE` in `web/src/lib/ui.ts`, 1320px of content, 1464px with its side padding (owner, 1 Jan 2027).
+  Don't give a page or section a narrower one of its own (the newsletter's two confirmation pages are the exception).
+- Page headers use `web/src/components/PageHeader.tsx`: heading and introduction on the left (60%), a photo, facts
+  or the sport pills on the right (40%), one stack below 1024px. Headings get no `max-w-[..ch]` cap; introductions stop at 70ch.
+  One pill under the introduction goes in `action`.
+- Every section starts with `SECTION` (56px above it on phones, 72px from laptops up) and uses `H2` for its heading, both in
+  `ui.ts`; sections inside a column use `SUBSECTION`. The gaps had drifted to 40, 48, 56 and 64px (owner, 1 Jan 2027).
+- Trip cards carry as few labels as they can: the format only where the list mixes formats (`showFormat`), and the level
+  only when it isn't "All levels" (owner, 1 Jan 2027).
+- Fact bars run the full width from 1024px up. Country and format pills are as wide as their labels and wrap at the
+  full width; even-width columns were tried and dropped (owner, 1 Jan 2027).
+
 ## Saving and comparing (Jan 2027)
 
 - Hearts save the **trip**, not a date, and need no account: both lists are in the visitor's browser only.

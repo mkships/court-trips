@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PillLink } from "@/components/PillLink";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER } from "@/components/Browse";
 import { TripCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { OperatorMark } from "@/components/OperatorMark";
@@ -23,13 +23,14 @@ import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, longDay, placeLabel } fro
 import { getHomeData, getOperator, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
+import { PageHeader } from "@/components/PageHeader";
 import { notIncluded } from "@/lib/not-included";
 import { RatingBadges } from "@/components/Ratings";
 import { TripActions } from "@/components/Shortlist";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { PILL } from "@/lib/ui";
+import { PILL, SUBSECTION } from "@/lib/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -100,40 +101,45 @@ export default async function ProgramPage({ params, searchParams }: Props) {
         <JsonLd data={breadcrumbs([...trail, { name: program.title, href: `/programs/${program.slug}` }])} />
         <JsonLd data={tripData(program)} />
         <Crumbs crumbs={trail} trail />
-        <h1 className={`mt-3 max-w-[22ch] ${H1}`}>
-          {program.title}
-        </h1>
-        <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem]">
-          <li className="flex items-center gap-2 font-semibold">
-            <CategoryIcon category={program.category} />
-            {CATEGORY_NAMES[program.category]}
-          </li>
-          <li className="flex items-center gap-2">
-            <LevelIcon level={program.level} />
-            {levelLabel(program.level)}
-          </li>
-          <li className="flex items-center gap-2">
-            <PinIcon className="size-5 text-ink-soft" />
-            {placeLabel(program)}
-          </li>
-          <li className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-soft">
-            {program.operatorSlug ? (
-              // the whole badge goes to the operator's page
-              <Link href={`/operators/${program.operatorSlug}`} className={`py-1 pr-3.5 pl-1 text-ink ${PILL}`}>
-                <OperatorMark slug={program.operatorSlug} name={program.organizer} round />
-                <span>
-                  <span className="font-normal text-ink-soft">Run by</span> {program.organizer}
-                </span>
-              </Link>
-            ) : (
-              <span>
-                Run by <span className="font-semibold text-ink">{program.organizer}</span>
-              </span>
-            )}
-            {program.soldThrough && <span>Sold through {program.soldThrough}</span>}
-          </li>
-        </ul>
-        <TripActions slug={program.slug} title={program.title} className="mt-5" />
+        <PageHeader
+          className="mt-3"
+          title={program.title}
+          aside={
+            <>
+              <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] lg:grid lg:grid-cols-[auto_auto] lg:justify-between lg:gap-y-3 max-lg:mt-4">
+                <li className="flex items-center gap-2 font-semibold">
+                  <CategoryIcon category={program.category} />
+                  {CATEGORY_NAMES[program.category]}
+                </li>
+                <li className="flex items-center gap-2">
+                  <LevelIcon level={program.level} />
+                  {levelLabel(program.level)}
+                </li>
+                <li className="flex items-center gap-2">
+                  <PinIcon className="size-5 text-ink-soft" />
+                  {placeLabel(program)}
+                </li>
+                <li className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-soft">
+                  {program.operatorSlug ? (
+                    // the whole badge goes to the operator's page
+                    <Link href={`/operators/${program.operatorSlug}`} className={`py-1 pr-3.5 pl-1 text-ink ${PILL}`}>
+                      <OperatorMark slug={program.operatorSlug} name={program.organizer} round />
+                      <span>
+                        <span className="font-normal text-ink-soft">Run by</span> {program.organizer}
+                      </span>
+                    </Link>
+                  ) : (
+                    <span>
+                      Run by <span className="font-semibold text-ink">{program.organizer}</span>
+                    </span>
+                  )}
+                  {program.soldThrough && <span>Sold through {program.soldThrough}</span>}
+                </li>
+              </ul>
+              <TripActions slug={program.slug} title={program.title} className="mt-5" />
+            </>
+          }
+        />
 
         <Gallery photos={program.photos} sport={sport} title={program.title} alt={tripAlt(program)} />
 
@@ -228,7 +234,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
 
 function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mt-10 scroll-mt-6">
+    <section id={id} className={`${SUBSECTION} scroll-mt-6`}>
       <h2 className="mb-4 text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
       {children}
     </section>

@@ -12,7 +12,7 @@ import { getHomeData, getOperators } from "@/lib/db";
 import { breadcrumbs, organization } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
-import { BTN_OUTLINE } from "@/lib/ui";
+import { BTN_OUTLINE, SECTION } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About Court Trips: how listings are chosen",
@@ -64,19 +64,19 @@ export default async function AboutPage() {
       <JsonLd data={[breadcrumbs(CRUMBS), organization()]} />
       <Crumbs crumbs={CRUMBS} />
 
-      <div className="mt-5 grid items-center gap-8 rounded-3xl bg-warm px-6 py-9 sm:px-10 sm:py-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="mt-5 grid items-center gap-8 rounded-3xl bg-warm px-6 py-9 sm:px-10 sm:py-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
-          <h1 className={`max-w-[18ch] ${H1} xl:text-[4.5rem]`}>For people who travel to play</h1>
-          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-pretty text-ink-soft xl:mt-6 xl:text-[1.25rem]">
+          <h1 className={`${H1} xl:text-[4.5rem]`}>For people who travel to play</h1>
+          <p className="mt-5 max-w-[70ch] text-[1.0625rem] leading-relaxed text-pretty text-ink-soft xl:mt-6 xl:text-[1.25rem]">
             Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
             run them.
           </p>
-          <Stats items={facts} className="mt-7 xl:mt-9" />
         </div>
-        <Illustration eager className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[440px]" />
+        <Stats items={facts} className="max-md:-mt-1 md:order-last md:col-span-2 md:border-t md:border-ink/10 md:pt-8" />
+        <Illustration eager className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[400px]" />
       </div>
 
-      <section aria-labelledby="how" className="mt-16">
+      <section aria-labelledby="how" className={SECTION}>
         <h2 id="how" className={H2}>
           How it works
         </h2>
@@ -91,7 +91,7 @@ export default async function AboutPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="chosen" className="mt-16">
+      <section aria-labelledby="chosen" className={SECTION}>
         <h2 id="chosen" className={H2}>
           How trips are chosen
         </h2>
@@ -104,7 +104,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="promises" className="mt-16 rounded-3xl bg-mist px-6 py-9 sm:px-10 sm:py-12">
+      <section aria-labelledby="promises" className={`${SECTION} rounded-3xl bg-mist px-6 py-9 sm:px-10 sm:py-12`}>
         <h2 id="promises" className={H2}>
           What you can count on
         </h2>
@@ -119,7 +119,7 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="start" className="mt-16 grid justify-items-start gap-x-12 gap-y-5 border-t border-rule pt-10 lg:grid-cols-[1fr_auto] lg:items-center">
+      <section aria-labelledby="start" className={`${SECTION} grid justify-items-start gap-x-12 gap-y-5 border-t border-rule pt-10 lg:grid-cols-[1fr_auto] lg:items-center`}>
         <h2 id="start" className={H2}>
           Where will you play next?
         </h2>

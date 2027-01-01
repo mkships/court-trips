@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LinkIcon } from "@/components/LinkIcon";
-import { PillLink } from "@/components/PillLink";
-import { PlusIcon } from "@/components/icons";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER, SPORT_NAV } from "@/components/Browse";
 import { OPERATOR_GRID, OperatorCard } from "@/components/Cards";
+import { PlusIcon } from "@/components/icons";
+import { LinkIcon } from "@/components/LinkIcon";
+import { INTRO, PageHeader } from "@/components/PageHeader";
+import { PillLink } from "@/components/PillLink";
 import { getHomeData, getOperators } from "@/lib/db";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
@@ -44,29 +45,39 @@ export default async function OperatorsPage({ searchParams }: Props) {
 
   return (
       <main className={CONTAINER}>
-        <h1 className={`mt-6 ${H1}`}>Operators</h1>
-        <p className="mt-3 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-          The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.
-        </p>
-        {/* for operators, so it's apart from the visitor's filters: across from them, or above them on a phone */}
-        <div className="mt-6 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
-          <PillLink href="/for-operators" ask="Run trips yourself?" icon={PlusIcon} className="md:order-last">
-            List them free
-          </PillLink>
-          <nav aria-label="Sport" className="flex flex-wrap gap-2">
-            {[undefined, ...SPORTS].map((s) => (
-              <Link
-                key={s ?? "all"}
-                href={s ? `/operators?sport=${s}` : "/operators"}
-                aria-current={s === sport ? "page" : undefined}
-                className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}
-              >
-                <LinkIcon sport={s} />
-                {s ? SPORT_NAMES[s as Sport] : "All sports"}
-              </Link>
-            ))}
-          </nav>
-        </div>
+        <PageHeader
+          className="mt-6"
+          title="Operators"
+          introClass={`mt-3 text-ink-soft ${INTRO}`}
+          intro={
+            <>
+              The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.
+            </>
+          }
+          action={
+            <PillLink href="/for-operators" ask="Run trips yourself?" icon={PlusIcon}>
+              List them free
+            </PillLink>
+          }
+          aside={
+            <nav aria-label="Sport" className={`max-lg:mt-6 ${SPORT_NAV}`}>
+              {[undefined, ...SPORTS].map((s) => (
+                <Link
+                  key={s ?? "all"}
+                  href={s ? `/operators?sport=${s}` : "/operators"}
+                  aria-current={s === sport ? "page" : undefined}
+                  className={`px-4 py-1.5 text-[0.9375rem] whitespace-nowrap lg:max-xl:px-2 ${PILL}`}
+                >
+                  {/* no room for the courts beside four labels on a small laptop */}
+                  <span className="contents lg:max-xl:hidden">
+                    <LinkIcon sport={s} />
+                  </span>
+                  {s ? SPORT_NAMES[s as Sport] : "All sports"}
+                </Link>
+              ))}
+            </nav>
+          }
+        />
         {shown.length === 0 ? (
           <p className="mt-10 text-ink-soft">No operators here yet.</p>
         ) : (

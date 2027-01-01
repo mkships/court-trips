@@ -16,6 +16,7 @@ import { MIN_TRIPS, formatSlug } from "@/lib/landing";
 import { SPORTS, SPORT_NAMES, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
+import { SECTION } from "@/lib/ui";
 
 // The country count comes from the listings, so the description stays true as they change.
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,7 +48,8 @@ const ROW_MAX = 12;
 const featuredFirst = (trips: Trip[]) =>
   [...trips].sort((a, b) => (a.featuredRank ?? Infinity) - (b.featuredRank ?? Infinity));
 
-type Row = { key: string; title: string; href: string; sport: Sport; trips: Trip[] };
+// `mixed` is a row of more than one format, whose cards say which each trip is
+type Row = { key: string; mixed?: boolean; title: string; href: string; sport: Sport; trips: Trip[] };
 
 // One row per sport and format with enough trips ("Tennis camps", "Padel getaways"); a sport
 // without any such row still gets one row of everything it has.
@@ -62,7 +64,7 @@ function showcase(trips: Trip[]): Row[] {
       trips: featuredFirst(mine.filter((t) => t.category === format)),
     })).filter((row) => row.trips.length >= ROW_MIN);
     if (rows.length > 0 || mine.length === 0) return rows;
-    return [{ key: sport, title: `${SPORT_NAMES[sport]} trips`, href: `/${sport}`, sport, trips: featuredFirst(mine) }];
+    return [{ key: sport, mixed: true, title: `${SPORT_NAMES[sport]} trips`, href: `/${sport}`, sport, trips: featuredFirst(mine) }];
   });
 }
 
@@ -104,26 +106,26 @@ export default async function Home() {
       <HomeHero stats={stats} listings={listings} />
 
       {/* what Court Trips is, on the brand's warm paper with its illustration */}
-      <section aria-labelledby="about-heading" className="mt-16 rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10">
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <section aria-labelledby="about-heading" className={`${SECTION} rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10`}>
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div>
-            <h2 id="about-heading" className="max-w-[16ch] text-[2rem] leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-[2.5rem] xl:text-[3.75rem]">
+            <h2 id="about-heading" className="text-[2rem] leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-pretty xl:text-[3.5rem]">
               Every coached racket trip, in one place
             </h2>
-            <p className="mt-4 max-w-[48ch] text-[1.0625rem] leading-relaxed text-pretty text-ink-soft xl:mt-6 xl:text-[1.25rem]">
+            <p className="mt-4 max-w-[70ch] text-[1.0625rem] leading-relaxed text-pretty text-ink-soft xl:mt-6 xl:text-[1.25rem]">
               Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
               run them.
             </p>
-            <Stats
-              className="mt-6 xl:mt-9"
-              items={[
-                { icon: SuitcaseIcon, value: counts.trips, label: "trips" },
-                { icon: CompareIcon, value: counts.dates, label: "upcoming dates" },
-                { icon: BookDirectIcon, value: operators.length, label: "operators" },
-              ]}
-            />
           </div>
-          <Illustration className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[440px]" />
+          <Stats
+            className="max-md:-mt-2 md:order-last md:col-span-2"
+            items={[
+              { icon: SuitcaseIcon, value: counts.trips, label: "trips" },
+              { icon: CompareIcon, value: counts.dates, label: "upcoming dates" },
+              { icon: BookDirectIcon, value: operators.length, label: "operators" },
+            ]}
+          />
+          <Illustration className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[400px]" />
         </div>
         <ol className="mt-8 grid gap-x-10 gap-y-5 border-t border-ink/10 pt-7 md:grid-cols-3">
           {POINTS.map(({ icon: Icon, title, text }) => (
@@ -150,7 +152,7 @@ export default async function Home() {
         >
           {row.trips.slice(0, ROW_MAX).map((trip) => (
             <li key={trip.programSlug} className={CAROUSEL_ITEM}>
-              <TripCard trip={trip} sport={row.sport} />
+              <TripCard trip={trip} sport={row.sport} showFormat={row.mixed ?? false} />
             </li>
           ))}
         </Carousel>
@@ -158,7 +160,7 @@ export default async function Home() {
 
       <section
         aria-labelledby="newsletter-heading"
-        className="mt-16 grid gap-6 rounded-3xl bg-mist px-6 py-8 sm:px-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12"
+        className={`${SECTION} grid gap-6 rounded-3xl bg-mist px-6 py-8 sm:px-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12`}
       >
         <div>
           <h2 id="newsletter-heading" className="text-[1.625rem] leading-tight font-black tracking-[-0.03em] text-balance sm:text-[2rem]">

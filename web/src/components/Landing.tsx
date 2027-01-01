@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PillLink } from "@/components/PillLink";
-import { CONTAINER, CountryChips, H1 } from "@/components/Browse";
+import { CONTAINER, CountryChips } from "@/components/Browse";
 import { OPERATOR_ITEM, OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
+import { HeaderPhoto, PageHeader } from "@/components/PageHeader";
 import { BookDirectIcon, CompareIcon, FilterIcon, FindIcon, FlagIcon, PeopleIcon, SearchIcon, TicketIcon } from "@/components/icons";
 import { TripTable } from "@/components/TripTable";
 import { INTROS } from "@/content/landing";
@@ -37,7 +38,7 @@ import {
 import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type Listing, type Operator, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
-import { LINK_QUIET, PILL } from "@/lib/ui";
+import { H2, LINK_QUIET, PILL, SECTION } from "@/lib/ui";
 
 // The landing pages (src/lib/landing.ts): what a visitor from a search sees for "padel holidays in
 // Spain" or "pickleball camps". One template for all four kinds, so each has the same parts in the
@@ -98,13 +99,12 @@ function liveLine(page: Landing, facts: Facts) {
 type IconType = (props: { className?: string }) => React.ReactNode;
 type BarFact = { icon: IconType; label: string; value: React.ReactNode; wide?: boolean };
 
-// What's listed right now, as one bar that takes only the width its facts need: each fact has its
-// icon beside its number, the same padding all round, and a hairline before the next. The values run
-// from "3" to a range of months, and the lines and even padding are what make that look deliberate.
+// What's listed right now, as one bar across the page: each fact has its icon beside its number, the
+// same padding all round, and a hairline before the next. The values run from "3" to a range of
+// months, so from laptops up each cell takes the width its fact needs plus an even share of the rest.
 // It stays white so the icons keep their ink and yellow.
-// A tablet has no room for one row, so the bar is two by two, still only as wide as its facts. On a
-// phone it is full width: the counts sit two to a row, and the price and the dates (the long ones)
-// take a row each.
+// A tablet has no room for one row, so the bar is two by two. On a phone the counts share rows, and the
+// price and the dates (the long ones) take a row each.
 function FactBar({ facts, counts }: { facts: Facts; counts: TripCounts }) {
   const { cheapest, firstMonth, lastMonth } = facts;
   const items: BarFact[] = [
@@ -135,15 +135,15 @@ function FactBar({ facts, counts }: { facts: Facts; counts: TripCounts }) {
     // the hairlines are the gaps: one pixel of the rule colour showing between white cells
     <dl
       aria-label="What's listed"
-      className={`mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule sm:w-fit ${
+      className={`mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule lg:mt-9 ${
         // six facts need a wide screen for one row; until then, two rows of three
-        items.length === 6 ? "sm:grid-cols-[repeat(3,auto)] xl:flex" : "sm:grid-cols-[auto_auto] lg:flex"
+        items.length === 6 ? "sm:grid-cols-3 xl:flex" : "lg:flex"
       }`}
     >
       {items.map(({ icon: Icon, label, value, wide }, i) => (
         <div
           key={label}
-          className={`grid grid-cols-[auto_1fr] items-center gap-x-3 bg-white px-4 py-3.5 sm:px-5 ${wide || (numbers % 2 === 1 && i === numbers - 1) ? "max-sm:col-span-2" : ""} ${
+          className={`grid grid-cols-[auto_1fr] items-center gap-x-3 bg-white px-4 py-3.5 sm:px-5 lg:flex-auto ${wide || (numbers % 2 === 1 && i === numbers - 1) ? "max-sm:col-span-2" : ""} ${
             // an odd fact out fills its row, so the bar never shows an empty cell
             items.length % 2 === 1 && i === items.length - 1 ? "sm:max-lg:col-span-2" : ""
           }`}
@@ -157,12 +157,13 @@ function FactBar({ facts, counts }: { facts: Facts; counts: TripCounts }) {
   );
 }
 
+// Each pill is as wide as its label, and the row wraps at the full width of the page.
 function Pills({ title, links }: { title: string; links: MenuLink[] }) {
   if (links.length === 0) return null;
   return (
-    <nav aria-label={title} className="mt-8">
-      <h2 className="text-[0.8125rem] font-extrabold">{title}</h2>
-      <ul className="mt-2.5 flex flex-wrap gap-2">
+    <nav aria-label={title} className={SECTION}>
+      <h2 className={H2}>{title}</h2>
+      <ul className="mt-5 flex flex-wrap gap-2">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
@@ -179,19 +180,19 @@ function Pills({ title, links }: { title: string; links: MenuLink[] }) {
 
 function SectionTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-      <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{children}</h2>
+    <div className={`${SECTION} flex flex-wrap items-center justify-between gap-x-6 gap-y-3`}>
+      <h2 className={H2}>{children}</h2>
       {action}
     </div>
   );
 }
 
-function TripGrid({ trips, sport }: { trips: Trip[]; sport?: Sport }) {
+function TripGrid({ trips, sport, showFormat }: { trips: Trip[]; sport?: Sport; showFormat?: boolean }) {
   return (
     <ul className={`mt-6 ${TILE_GRID}`}>
       {trips.map((trip) => (
         <li key={trip.programSlug}>
-          <TripCard trip={trip} sport={sport ?? (trip.sports[0] as Sport)} />
+          <TripCard trip={trip} sport={sport ?? (trip.sports[0] as Sport)} showFormat={showFormat} />
         </li>
       ))}
     </ul>
@@ -203,9 +204,9 @@ const FAQ_ICONS: Record<Faq["topic"], IconType> = { price: TicketIcon, dates: Co
 // The questions people ask before booking (src/lib/faq.ts), on the page and as structured data.
 function GoodToKnow({ faqs }: { faqs: Faq[] }) {
   return (
-    <section aria-labelledby="good-to-know" className="mt-14 max-w-[70ch]">
+    <section aria-labelledby="good-to-know" className={`${SECTION} max-w-[70ch]`}>
       <JsonLd data={faqPage(faqs)} />
-      <h2 id="good-to-know" className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
+      <h2 id="good-to-know" className={H2}>
         Good to know
       </h2>
       <dl className="mt-5 divide-y divide-rule border-y border-rule">
@@ -268,11 +269,17 @@ export async function LandingPage({ page }: { page: Landing }) {
       <JsonLd data={breadcrumbs(crumbs)} />
       <JsonLd data={itemList(heading, trips.map((t) => ({ name: t.title, href: `/programs/${t.programSlug}` })))} />
       <Crumbs crumbs={crumbs} />
-      <h1 className={`mt-4 max-w-[24ch] ${H1}`}>{heading}</h1>
-      <p className="mt-5 max-w-[68ch] text-[1.0625rem] leading-relaxed">
-        {intro && `${intro} `}
-        {liveLine(page, facts)}
-      </p>
+      <PageHeader
+        title={heading}
+        intro={
+          <>
+            {intro && `${intro} `}
+            {liveLine(page, facts)}
+          </>
+        }
+        align="stretch"
+        aside={<HeaderPhoto tiles={tiles} />}
+      />
       <FactBar facts={facts} counts={tripCounts(tiles, underway)} />
 
       {page.kind === "sport" && <SportHub page={page} listings={listings} tiles={tiles} exists={exists} />}
@@ -366,7 +373,7 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
           >
             {trips.slice(0, ROW_MAX).map((trip) => (
               <li key={trip.programSlug} className={CAROUSEL_ITEM}>
-                <TripCard trip={trip} sport={sport} />
+                <TripCard trip={trip} sport={sport} showFormat={false} />
               </li>
             ))}
           </Carousel>
@@ -405,7 +412,7 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
       >
         {plural(trips.length, `${name.toLowerCase()} ${FORMAT_LABELS[page.format].toLowerCase().replace(/s$/, "")}`)}, soonest first
       </SectionTitle>
-      <TripGrid trips={trips} sport={sport} />
+      <TripGrid trips={trips} sport={sport} showFormat={false} />
       <Pills title={`${name} by country`} links={countryLinks(sport, listings, exists)} />
     </>
   );

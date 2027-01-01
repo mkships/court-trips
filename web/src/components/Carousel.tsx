@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { SECTION, H2 } from "@/lib/ui";
 
 // One horizontal row of cards with a heading: swipe or scroll it, or use the arrows. Cards snap
 // into place, and the arrows hide when everything already fits. Nothing moves by itself.
@@ -38,10 +39,10 @@ export function Carousel({ title, intro, action, children }: { title: string; in
   const fits = edge.start && edge.end;
 
   return (
-    <section aria-labelledby={id} className="mt-14">
+    <section aria-labelledby={id} className={SECTION}>
       <div className={`flex justify-between gap-4 ${intro ? "items-end" : "items-center"}`}>
         <div className="min-w-0">
-          <h2 id={id} className="text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em]">
+          <h2 id={id} className={H2}>
             {title}
           </h2>
           {intro && <p className="mt-1 text-[0.9375rem] text-ink-soft">{intro}</p>}
