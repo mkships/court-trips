@@ -7,7 +7,8 @@ import { HomeHero } from "@/components/HomeHero";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { BookDirectIcon, CompareIcon, FindIcon } from "@/components/icons";
+import { Stats } from "@/components/Stats";
+import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf } from "@/lib/country-info";
 import { getHomeData, getOperators } from "@/lib/db";
 import { organization, website } from "@/lib/jsonld";
@@ -103,29 +104,25 @@ export default async function Home() {
 
       {/* what Court Trips is, on the brand's warm paper with its illustration */}
       <section aria-labelledby="about-heading" className="mt-16 rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10">
-        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <div>
-            <h2 id="about-heading" className="max-w-[16ch] text-[2rem] leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-[2.5rem]">
+            <h2 id="about-heading" className="max-w-[16ch] text-[2rem] leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-[2.5rem] xl:text-[3.75rem]">
               Every coached racket trip, in one place
             </h2>
-            <p className="mt-4 max-w-[48ch] text-[1.0625rem] leading-relaxed text-ink-soft">
+            <p className="mt-4 max-w-[48ch] text-[1.0625rem] leading-relaxed text-pretty text-ink-soft xl:mt-6 xl:text-[1.25rem]">
               Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
               run them.
             </p>
-            <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-              {[
-                [atLeast(trips.length), "trips"],
-                [atLeast(countries.size), "countries"],
-                [continents, continents === 1 ? "continent" : "continents"],
-              ].map(([value, label]) => (
-                <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-[0.9375rem] text-ink-soft">{label}</dt>
-                  <dd className="text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <Stats
+              className="mt-6 xl:mt-9"
+              items={[
+                { icon: SuitcaseIcon, value: atLeast(trips.length), label: "trips" },
+                { icon: FlagIcon, value: atLeast(countries.size), label: "countries" },
+                { icon: GlobeIcon, value: continents, label: continents === 1 ? "continent" : "continents" },
+              ]}
+            />
           </div>
-          <Illustration className="mx-auto h-auto w-[220px] md:w-[320px]" />
+          <Illustration className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[440px]" />
         </div>
         <ol className="mt-8 grid gap-x-10 gap-y-5 border-t border-ink/10 pt-7 md:grid-cols-3">
           {POINTS.map(({ icon: Icon, title, text }) => (
