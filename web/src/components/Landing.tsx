@@ -152,9 +152,9 @@ type PillLink = MenuLink;
 function Pills({ title, links }: { title: string; links: PillLink[] }) {
   if (links.length === 0) return null;
   return (
-    <nav aria-label={title} className="mt-8">
-      <h2 className="text-[0.8125rem] font-extrabold">{title}</h2>
-      <ul className="mt-2.5 flex flex-wrap gap-2">
+    <nav aria-label={title} className="mt-10">
+      <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
+      <ul className="mt-4 flex flex-wrap gap-2">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
