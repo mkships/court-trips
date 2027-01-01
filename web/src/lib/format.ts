@@ -83,4 +83,11 @@ export function nights(start: string, end: string) {
   return Math.round((Date.parse(end) - Date.parse(start)) / 86_400_000);
 }
 
+// "3 nights" for a trip with a stay, "1 day" or "3 days" otherwise
+export function tripLength(stay: keyof typeof STAY_NAMES | null, { start, end }: { start: string; end: string }) {
+  const n = nights(start, end);
+  if (stay && stay !== "self_arranged" && stay !== "not_included" && n > 0) return `${n} ${n === 1 ? "night" : "nights"}`;
+  return `${n + 1} ${n === 0 ? "day" : "days"}`;
+}
+
 export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");

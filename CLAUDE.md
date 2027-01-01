@@ -73,6 +73,12 @@ the admin tab is "Marketplaces & directories".
 - `web/src/app/icon1.png` (192px, rendered from the kit's `favicon-light.svg`) is there for Google, which wants an icon
   over 48px and doesn't list SVG as supported.
 
+## Saving and comparing (Jan 2027)
+
+- Hearts save the **trip**, not a date, and need no account: both lists are in the visitor's browser only.
+- `/compare` says "Not stated" where a listing has no data, never a guess, and holds up to four trips.
+- A shared comparison doesn't replace the visitor's own pick unless they choose to add to it.
+
 ## Harvest
 
 - Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for
@@ -106,6 +112,8 @@ the admin tab is "Marketplaces & directories".
   gives detailed UI feedback from screenshots; fix what's asked and keep hover, focus and disabled
   states consistent (the shared rules in `web/src/lib/ui.ts`). The logo, colours and illustration
   come from the First Light kit in `brand/first-light/`.
+- **No rows of underlined links** (owner, Jan 2027: "super basic"). Something you pick or open, like a date, an operator
+  or an action, is a pill or a button, with its status as a tinted label inside. Keep underlines for links inside a sentence.
 - **Open a PR only when asked; merge only when told.** Branch per piece of work. Full PR links, never
   a bare `#8`.
 - Commits and PRs carry no model names (confirmed by the owner, Dec 2026). Never ask for secrets in chat: they go in Vercel or

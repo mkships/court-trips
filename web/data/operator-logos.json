@@ -1,0 +1,594 @@
+{
+  "active-away": {
+    "file": "/logos/active-away-d69582a3.webp",
+    "width": 480,
+    "height": 147,
+    "background": "#ad996b",
+    "source": "active-away-logo.png",
+    "white": {
+      "file": "/logos/active-away-white-2e7edeb1.webp",
+      "width": 480,
+      "height": 147
+    },
+    "mark": {
+      "file": "/logos/active-away-mark-fa7b424d.webp",
+      "source": "active-away-mark.png"
+    }
+  },
+  "aurora-anguilla-resort-golf-club": {
+    "file": "/logos/aurora-anguilla-resort-golf-club-27f1e157.webp",
+    "width": 480,
+    "height": 36,
+    "background": "#ffffff",
+    "source": "https://www.auroraanguilla.com/wp-content/uploads/2025/11/AURORA-ANGUILLA-wc.png",
+    "white": {
+      "file": "/logos/aurora-anguilla-resort-golf-club-white-9ac4edda.webp",
+      "width": 480,
+      "height": 36
+    },
+    "mark": {
+      "file": "/logos/aurora-anguilla-resort-golf-club-mark-d1344eea.webp",
+      "source": "https://www.auroraanguilla.com/wp-content/uploads/2023/11/cropped-aurora-fav-2-180x180.png"
+    }
+  },
+  "better-pickleball": {
+    "file": "/logos/better-pickleball-5ec504e6.webp",
+    "width": 480,
+    "height": 183,
+    "background": "#ffffff",
+    "source": "https://betterpickleball.com/wp-content/uploads/2021/08/Better-Pickleball-Logo-2023.png",
+    "white": {
+      "file": "/logos/better-pickleball-white-eb072266.webp",
+      "width": 480,
+      "height": 183
+    },
+    "mark": {
+      "file": "/logos/better-pickleball-mark-2d7bf1aa.webp",
+      "source": "https://betterpickleball.com/wp-content/uploads/2021/08/Better-Pickleball-Logo-2023.png"
+    }
+  },
+  "cape-columbia-pickleball": {
+    "file": "/logos/cape-columbia-pickleball-9210de94.webp",
+    "width": 360,
+    "height": 305,
+    "background": "#ffffff",
+    "source": "https://www.capecolumbiapickleball.com/cdn/shop/files/Cape_Columbia_PC_Logo.jpg?v=1763595550",
+    "white": {
+      "file": "/logos/cape-columbia-pickleball-white-3b6370c3.webp",
+      "width": 360,
+      "height": 305
+    },
+    "mark": {
+      "file": "/logos/cape-columbia-pickleball-mark-5d759595.webp",
+      "source": "https://www.capecolumbiapickleball.com/cdn/shop/files/Cape_Columbia_PC_Logo.jpg?v=1763595550"
+    }
+  },
+  "curtain-bluff": {
+    "file": "/logos/curtain-bluff-d73ccc05.webp",
+    "width": 480,
+    "height": 188,
+    "background": "#16233a",
+    "source": "https://curtainbluff.com/wp-content/uploads/2024/03/curtain-bluff-original.svg",
+    "white": {
+      "file": "/logos/curtain-bluff-white-a52fc250.webp",
+      "width": 480,
+      "height": 188
+    },
+    "mark": {
+      "file": "/logos/curtain-bluff-mark-d9ee70e2.webp",
+      "source": "https://curtainbluff.com/wp-content/uploads/2024/03/curtain-bluff-original.svg"
+    }
+  },
+  "emilio-sanchez-academy": {
+    "file": "/logos/emilio-sanchez-academy-07dfafe1.webp",
+    "width": 480,
+    "height": 76,
+    "background": "#16233a",
+    "source": "https://emiliosanchezacademy.com/images/esa-logo.svg",
+    "white": {
+      "file": "/logos/emilio-sanchez-academy-white-15bc05f3.webp",
+      "width": 480,
+      "height": 76
+    },
+    "mark": {
+      "file": "/logos/emilio-sanchez-academy-mark-5ccadb4d.webp",
+      "source": "https://emiliosanchezacademy.com/images/favicons/barcelona/apple-touch-icon.png"
+    }
+  },
+  "engage-pickleball": {
+    "file": "/logos/engage-pickleball-869c0691.webp",
+    "width": 480,
+    "height": 90,
+    "background": "#ffffff",
+    "source": "https://engagepickleball.com/cdn/shop/files/Large_Logo_Engage_P_P-Black.png?v=1788135920",
+    "white": {
+      "file": "/logos/engage-pickleball-white-1a7b8987.webp",
+      "width": 480,
+      "height": 90
+    },
+    "mark": {
+      "file": "/logos/engage-pickleball-mark-02f006fa.webp",
+      "source": "https://engagepickleball.com/cdn/shop/files/Large_Logo_Engage_P_P-Black.png?v=1788135920"
+    }
+  },
+  "go-tennisurlaub": {
+    "file": "/logos/go-tennisurlaub-4328fc30.webp",
+    "width": 391,
+    "height": 130,
+    "background": "#ffffff",
+    "source": "https://static.wixstatic.com/media/a10cd4_d89d8329bfa04ceeb63a88d0789d0221~mv2.png",
+    "white": {
+      "file": "/logos/go-tennisurlaub-white-4e97c605.webp",
+      "width": 391,
+      "height": 129
+    },
+    "mark": {
+      "file": "/logos/go-tennisurlaub-mark-9f0c7afe.webp",
+      "source": "https://static.wixstatic.com/media/a10cd4_d89d8329bfa04ceeb63a88d0789d0221~mv2.png"
+    }
+  },
+  "goddess-retreats": {
+    "file": "/logos/goddess-retreats-30e8f065.webp",
+    "width": 480,
+    "height": 150,
+    "background": "#ffffff",
+    "source": "https://www.goddessretreats.com/wp-content/uploads/Logo-Main.svg",
+    "white": {
+      "file": "/logos/goddess-retreats-white-744f6f1c.webp",
+      "width": 480,
+      "height": 150
+    },
+    "mark": {
+      "file": "/logos/goddess-retreats-mark-6b43d099.webp",
+      "source": "https://www.goddessretreats.com/wp-content/uploads/fbrfg/apple-touch-icon.png"
+    }
+  },
+  "horseshoe-bay-resort": {
+    "file": "/logos/horseshoe-bay-resort-270dee2f.webp",
+    "width": 480,
+    "height": 152,
+    "background": "#ffffff",
+    "source": "https://www.hsbresort.com/content/themes/base/assets/img/icons/logo-header-desktop.svg?v=1686202173",
+    "white": {
+      "file": "/logos/horseshoe-bay-resort-white-960f0355.webp",
+      "width": 480,
+      "height": 151
+    },
+    "mark": {
+      "file": "/logos/horseshoe-bay-resort-mark-bff87e8d.webp",
+      "source": "https://www.hsbresort.com/content/themes/base/assets/img/icons/logo-header-desktop.svg?v=1686202173"
+    }
+  },
+  "img-academy": {
+    "file": "/logos/img-academy-c15f7c6b.webp",
+    "width": 480,
+    "height": 70,
+    "background": "#ffffff",
+    "source": "https://www.imgacademy.com/sites/default/files/IMGA+_Logo_Primary_2022_Blue.png",
+    "white": {
+      "file": "/logos/img-academy-white-83ef3319.webp",
+      "width": 480,
+      "height": 70
+    },
+    "mark": {
+      "file": "/logos/img-academy-mark-89544d4c.webp",
+      "source": "https://www.imgacademy.com/themes/custom/imgacademy/images/favicons/apple-touch-icon.png"
+    }
+  },
+  "john-newcombe-tennis-ranch": {
+    "file": "/logos/john-newcombe-tennis-ranch-04b3130b.webp",
+    "width": 480,
+    "height": 81,
+    "background": "#16233a",
+    "source": "https://newktennis.com/wp-content/themes/tennis-ranch/images/logo-full.png",
+    "white": {
+      "file": "/logos/john-newcombe-tennis-ranch-white-717e5ceb.webp",
+      "width": 480,
+      "height": 81
+    },
+    "mark": {
+      "file": "/logos/john-newcombe-tennis-ranch-mark-4ce04a71.webp",
+      "source": "https://newktennis.com/wp-content/uploads/2021/03/cropped-FavIco-1-1-180x180.png"
+    }
+  },
+  "m3-padel-academy": {
+    "file": "/logos/m3-padel-academy-9a28e3bc.webp",
+    "width": 139,
+    "height": 72,
+    "background": "#16233a",
+    "source": "https://m3padelacademy.com/wp-content/uploads/2026/12/m3-padel-academy-logo-146.webp",
+    "white": {
+      "file": "/logos/m3-padel-academy-white-d41a65f4.webp",
+      "width": 138,
+      "height": 72
+    },
+    "mark": {
+      "file": "/logos/m3-padel-academy-mark-1b56ab2c.webp",
+      "source": "https://m3padelacademy.com/wp-content/uploads/2024/06/cropped-M3_logo_Mesa-de-trabajo-1-copia-7-1-180x180.png"
+    }
+  },
+  "mark-price-pickleball": {
+    "file": "/logos/mark-price-pickleball-6f664ee7.webp",
+    "width": 320,
+    "height": 320,
+    "background": "#ffffff",
+    "source": "https://images.squarespace-cdn.com/content/v1/61c0b5ba0502384c32458717/85e28c9f-8e05-46df-9c86-78e58f78fb85/MPP+-+EMBLEM-61.png?format=1500w",
+    "white": {
+      "file": "/logos/mark-price-pickleball-white-8e53e860.webp",
+      "width": 320,
+      "height": 320
+    },
+    "mark": {
+      "file": "/logos/mark-price-pickleball-mark-6ab0696b.webp",
+      "source": "https://images.squarespace-cdn.com/content/v1/61c0b5ba0502384c32458717/7b30eb5d-e6b5-4a5c-9970-47e3f16a38ac/favicon.ico?format=100w"
+    }
+  },
+  "mark-warner": {
+    "file": "/logos/mark-warner-0b838caa.webp",
+    "width": 480,
+    "height": 172,
+    "background": "#ffffff",
+    "source": "https://www.markwarner.co.uk/images/logo.svg",
+    "white": {
+      "file": "/logos/mark-warner-white-88c8c630.webp",
+      "width": 480,
+      "height": 172
+    },
+    "mark": {
+      "file": "/logos/mark-warner-mark-e509e01e.webp",
+      "source": "https://www.markwarner.co.uk/apple-icon-180x180.png"
+    }
+  },
+  "mickle-pickleball-trips": {
+    "file": "/logos/mickle-pickleball-trips-d5a20954.webp",
+    "width": 262,
+    "height": 60,
+    "background": "#1e198a",
+    "source": "https://micklepickleballtrips.com/wp-content/uploads/2025/06/cropped-Mickle-Pickleball-Trips-logo-horizontal-2-290x94.png",
+    "white": {
+      "file": "/logos/mickle-pickleball-trips-white-7603b08d.webp",
+      "width": 262,
+      "height": 60
+    },
+    "mark": {
+      "file": "/logos/mickle-pickleball-trips-mark-91db05c8.webp",
+      "source": "https://micklepickleballtrips.com/wp-content/uploads/2025/06/cropped-Mickle-Pickleball-Trips-logo-horizontal-2-290x94.png"
+    }
+  },
+  "mouratoglou-academy": {
+    "file": "/logos/mouratoglou-academy-fb89d15f.webp",
+    "width": 480,
+    "height": 45,
+    "background": "#ffffff",
+    "source": "https://www.mouratoglou.com/wp-content/uploads/2026/02/f09ba860-ded8-4975-a924-335b80978360-Logo-30Years-Lockup-Mouratoglou-Light-Black-cropped1.svg",
+    "white": {
+      "file": "/logos/mouratoglou-academy-white-016521a2.webp",
+      "width": 480,
+      "height": 43
+    },
+    "mark": {
+      "file": "/logos/mouratoglou-academy-mark-5ba4a79d.webp",
+      "source": "https://www.mouratoglou.com/wp-content/uploads/2024/10/38325007-0ebc-4b3b-b7ee-638ddb93ed1c-favicon-300x300.png"
+    }
+  },
+  "mouratoglou-academy-malaysia": {
+    "file": "/logos/mouratoglou-academy-malaysia-0643edc0.webp",
+    "width": 480,
+    "height": 143,
+    "background": "#ffffff",
+    "source": "https://images.squarespace-cdn.com/content/v1/65b32c0c6f5820180eea2f84/be095c38-80cb-40ab-8daf-d7f410b3cf9b/Logo+MA+I+Malaysia+-+Horizontal+-+Black.png?format=1500w",
+    "white": {
+      "file": "/logos/mouratoglou-academy-malaysia-white-b19bac6a.webp",
+      "width": 480,
+      "height": 143
+    },
+    "mark": {
+      "file": "/logos/mouratoglou-academy-malaysia-mark-7479664e.webp",
+      "source": "https://images.squarespace-cdn.com/content/v1/65b32c0c6f5820180eea2f84/cf2e92ca-1c26-406e-9b0c-692c956f7e69/favicon.ico?format=100w"
+    }
+  },
+  "mouratoglou-tennis-center-bali": {
+    "file": "/logos/mouratoglou-tennis-center-bali-bc02c819.webp",
+    "width": 480,
+    "height": 229,
+    "background": "#ffffff",
+    "source": "https://www.mouratoglou.com/wp-content/uploads/2026/12/e22450c7-5888-4fb8-92a0-3438bf369c9d-Logo-MSIBali-Black-cropped.svg",
+    "white": {
+      "file": "/logos/mouratoglou-tennis-center-bali-white-cf913a12.webp",
+      "width": 480,
+      "height": 229
+    },
+    "mark": {
+      "file": "/logos/mouratoglou-tennis-center-bali-mark-5ba4a79d.webp",
+      "source": "https://www.mouratoglou.com/wp-content/uploads/2024/10/38325007-0ebc-4b3b-b7ee-638ddb93ed1c-favicon-300x300.png"
+    }
+  },
+  "nike-sports-camps": {
+    "mark": {
+      "file": "/logos/nike-sports-camps-mark-877c1e4f.webp",
+      "source": "https://www.ussportscamps.com/favicon.png"
+    },
+    "file": "/logos/nike-sports-camps-23e63ec0.webp",
+    "width": 148,
+    "height": 124,
+    "background": "#ffffff",
+    "source": "https://www.ussportscamps.com/favicon.png",
+    "white": {
+      "file": "/logos/nike-sports-camps-white-c4c944ca.webp",
+      "width": 148,
+      "height": 124
+    }
+  },
+  "pickleball-cabo": {
+    "file": "/logos/pickleball-cabo-6aa528e6.webp",
+    "width": 320,
+    "height": 320,
+    "background": "#ffffff",
+    "source": "https://pickleballcabo.com/wp-content/uploads/2026/07/NewLogo-2026-1200x1200-1.png",
+    "white": {
+      "file": "/logos/pickleball-cabo-white-7a4beaca.webp",
+      "width": 320,
+      "height": 320
+    },
+    "mark": {
+      "file": "/logos/pickleball-cabo-mark-046b61e6.webp",
+      "source": "https://pickleballcabo.com/wp-content/uploads/2026/07/NewLogo-2026-1200x1200-1.png"
+    }
+  },
+  "pickleball-getaways": {
+    "file": "/logos/pickleball-getaways-4f1a489b.webp",
+    "width": 480,
+    "height": 208,
+    "background": "#16233a",
+    "source": "https://pickleballgetaways.com/wp-content/uploads/2023/08/pickleball-getaways-logo-wht.png",
+    "white": {
+      "file": "/logos/pickleball-getaways-white-cc239255.webp",
+      "width": 480,
+      "height": 208
+    },
+    "mark": {
+      "file": "/logos/pickleball-getaways-mark-1edabb8a.webp",
+      "source": "https://pickleballgetaways.com/wp-content/uploads/2023/08/pickleball-getaways-logo-wht.png"
+    }
+  },
+  "pickleball-in-paradise": {
+    "file": "/logos/pickleball-in-paradise-6a12ee7b.webp",
+    "width": 448,
+    "height": 147,
+    "background": "#ffffff",
+    "source": "https://pickleballinparadise.com/wp-content/uploads/2024/07/pip-logo-color.png",
+    "white": {
+      "file": "/logos/pickleball-in-paradise-white-8cf13376.webp",
+      "width": 448,
+      "height": 147
+    },
+    "mark": {
+      "file": "/logos/pickleball-in-paradise-mark-2bc38a65.webp",
+      "source": "https://pickleballinparadise.com/wp-content/uploads/2023/04/cropped-pip-logo-icon-blue-180x180.png"
+    }
+  },
+  "pickleball-pro-retreats": {
+    "file": "/logos/pickleball-pro-retreats-5d92fcb1.webp",
+    "width": 212,
+    "height": 217,
+    "background": "#ffffff",
+    "source": "https://pickleballproretreats.com/airo-assets/images/logo/horizontal",
+    "white": {
+      "file": "/logos/pickleball-pro-retreats-white-0b9c7b74.webp",
+      "width": 212,
+      "height": 217
+    },
+    "mark": {
+      "file": "/logos/pickleball-pro-retreats-mark-53b0ec2f.webp",
+      "source": "https://pickleballproretreats.com/airo-assets/images/logo/horizontal"
+    }
+  },
+  "pickleball-trips": {
+    "file": "/logos/pickleball-trips-15f5997a.webp",
+    "width": 480,
+    "height": 144,
+    "background": "#ffffff",
+    "source": "https://pickleballtrips.com/wp-content/uploads/2023/04/Pickleball-Trips-Dark-Logo.png",
+    "white": {
+      "file": "/logos/pickleball-trips-white-27db1b71.webp",
+      "width": 480,
+      "height": 144
+    },
+    "mark": {
+      "file": "/logos/pickleball-trips-mark-fbc3a7e9.webp",
+      "source": "https://pickleballtrips.com/wp-content/uploads/2020/03/cropped-PickballTrips_icon_BW-180x180.jpg"
+    }
+  },
+  "ppa-tour-pickleball-vacations": {
+    "file": "/logos/ppa-tour-pickleball-vacations-b8ce73b8.webp",
+    "width": 480,
+    "height": 224,
+    "background": "#16233a",
+    "source": "https://www.ppatour.com/vacations/brand/PBVacations_White.svg",
+    "white": {
+      "file": "/logos/ppa-tour-pickleball-vacations-white-4394ef7b.webp",
+      "width": 480,
+      "height": 224
+    },
+    "mark": {
+      "file": "/logos/ppa-tour-pickleball-vacations-mark-6aaf1fa4.webp",
+      "source": "https://www.ppatour.com/app-icons/apple-touch-icon.png"
+    }
+  },
+  "premier-padel-academy": {
+    "file": "/logos/premier-padel-academy-c0f7e985.webp",
+    "width": 480,
+    "height": 126,
+    "background": "#16233a",
+    "source": "https://www.premierpadel.academy/logo-horizontal-white.png",
+    "white": {
+      "file": "/logos/premier-padel-academy-white-83022ca4.webp",
+      "width": 480,
+      "height": 126
+    },
+    "mark": {
+      "file": "/logos/premier-padel-academy-mark-807f6acc.webp",
+      "source": "https://www.premierpadel.academy/icon/apple-touch-icon.png"
+    }
+  },
+  "rafa-nadal-academy": {
+    "file": "/logos/rafa-nadal-academy-9d786b93.webp",
+    "width": 480,
+    "height": 51,
+    "background": "#16233a",
+    "source": "https://www.rafanadalacademy.com/wp-content/uploads/2026/10/RNA-1YEARS-WhiteBlue_WEB-scaled.png",
+    "white": {
+      "file": "/logos/rafa-nadal-academy-white-9f520268.webp",
+      "width": 480,
+      "height": 51
+    },
+    "mark": {
+      "file": "/logos/rafa-nadal-academy-mark-dba7ceec.webp",
+      "source": "https://www.rafanadalacademy.com/wp-content/uploads/2024/06/cropped-favicon_web_padel-180x180.png"
+    }
+  },
+  "rancho-la-puerta": {
+    "file": "/logos/rancho-la-puerta-5e182b59.webp",
+    "width": 270,
+    "height": 265,
+    "background": "#ffffff",
+    "source": "https://i0.wp.com/rancholapuerta.com/wp-content/uploads/cropped-rancho.png?fit=270%2C270&quality=100&ssl=1",
+    "white": {
+      "file": "/logos/rancho-la-puerta-white-9ff15632.webp",
+      "width": 270,
+      "height": 265
+    },
+    "mark": {
+      "file": "/logos/rancho-la-puerta-mark-20c9dd59.webp",
+      "source": "https://i0.wp.com/rancholapuerta.com/wp-content/uploads/cropped-rancho.png?fit=180%2C180&#038;quality=71&#038;ssl=1"
+    }
+  },
+  "rise-pickleball-camps": {
+    "file": "/logos/rise-pickleball-camps-4f3031d7.webp",
+    "width": 480,
+    "height": 137,
+    "background": "#16233a",
+    "source": "https://www.risepickleball.com/img/logo-white.svg",
+    "white": {
+      "file": "/logos/rise-pickleball-camps-white-f1c8e52f.webp",
+      "width": 480,
+      "height": 137
+    },
+    "mark": {
+      "file": "/logos/rise-pickleball-camps-mark-141ecd1e.webp",
+      "source": "https://www.risepickleball.com/apple-touch-icon.png"
+    }
+  },
+  "spain-padel-experiences": {
+    "file": "/logos/spain-padel-experiences-2f7dd168.webp",
+    "width": 475,
+    "height": 173,
+    "background": "#ffffff",
+    "source": "https://static.wixstatic.com/media/50af51_58ccd625fe6e4bc7bd050e1a7c1103fe~mv2.png",
+    "white": {
+      "file": "/logos/spain-padel-experiences-white-74950cf7.webp",
+      "width": 475,
+      "height": 173
+    },
+    "mark": {
+      "file": "/logos/spain-padel-experiences-mark-1044c7b3.webp",
+      "source": "https://static.wixstatic.com/media/50af51_9e90f2b8f5a545aea87dd125911265e5%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/50af51_9e90f2b8f5a545aea87dd125911265e5%7Emv2.png"
+    }
+  },
+  "suncoast-pickleball-association": {
+    "file": "/logos/suncoast-pickleball-association-91fc8f6e.webp",
+    "width": 191,
+    "height": 176,
+    "background": "#fffdfc",
+    "source": "https://suncoastpickleball.com/wp-content/uploads/2021/11/suncoast-logo-for-print-2-color-g-200x200-website-logo-2.jpg",
+    "white": {
+      "file": "/logos/suncoast-pickleball-association-white-a6084a1f.webp",
+      "width": 191,
+      "height": 176
+    },
+    "mark": {
+      "file": "/logos/suncoast-pickleball-association-mark-bfdaf103.webp",
+      "source": "https://suncoastpickleball.com/wp-content/uploads/2021/11/cropped-suncoast-logo-for-print-2-color-g-200x200-website-logo-2-180x180.jpg"
+    }
+  },
+  "taylored-pickleball-academy": {
+    "file": "/logos/taylored-pickleball-academy-b5767d4c.webp",
+    "width": 312,
+    "height": 320,
+    "background": "#16233a",
+    "source": "https://static.wixstatic.com/media/187cec_168bdb2c8e0c429695b7f56cb12bacb8~mv2.png",
+    "white": {
+      "file": "/logos/taylored-pickleball-academy-white-be76d43a.webp",
+      "width": 312,
+      "height": 320
+    },
+    "mark": {
+      "file": "/logos/taylored-pickleball-academy-mark-3a14ca46.webp",
+      "source": "https://static.wixstatic.com/media/187cec_8de48e30679d49259837f56b50c47d10%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/187cec_8de48e30679d49259837f56b50c47d10%7Emv2.png"
+    }
+  },
+  "templeton-tennis-ranch": {
+    "file": "/logos/templeton-tennis-ranch-b60908b7.webp",
+    "width": 143,
+    "height": 200,
+    "background": "#ffffff",
+    "source": "https://www.ttrtennis.com/images/templeton-tennis-ranch-gem.png",
+    "white": {
+      "file": "/logos/templeton-tennis-ranch-white-f9a27493.webp",
+      "width": 138,
+      "height": 196
+    },
+    "mark": {
+      "file": "/logos/templeton-tennis-ranch-mark-d55cf995.webp",
+      "source": "https://www.ttrtennis.com/apple-touch-icon.png"
+    }
+  },
+  "tyson-mcguffin-pickleball": {
+    "file": "/logos/tyson-mcguffin-pickleball-14002277.webp",
+    "width": 480,
+    "height": 119,
+    "background": "#16233a",
+    "source": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030",
+    "white": {
+      "file": "/logos/tyson-mcguffin-pickleball-white-70d53f7e.webp",
+      "width": 480,
+      "height": 119
+    },
+    "mark": {
+      "file": "/logos/tyson-mcguffin-pickleball-mark-852b36b9.webp",
+      "source": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030"
+    }
+  },
+  "van-der-meer-tennis": {
+    "file": "/logos/van-der-meer-tennis-46d4ee55.webp",
+    "width": 450,
+    "height": 95,
+    "background": "#113a60",
+    "source": "https://vandermeertennis.com/wp-content/uploads/2017/05/logo-new-medium.jpg",
+    "white": {
+      "file": "/logos/van-der-meer-tennis-white-72488123.webp",
+      "width": 430,
+      "height": 85
+    },
+    "mark": {
+      "file": "/logos/van-der-meer-tennis-mark-e7cfec98.webp",
+      "source": "https://vandermeertennis.com/wp-content/uploads/2017/05/logo-new-medium.jpg"
+    }
+  },
+  "wanderlands": {
+    "file": "/logos/wanderlands-3bc40819.webp",
+    "width": 480,
+    "height": 100,
+    "background": "#ffffff",
+    "source": "https://wanderlands.travel/wp-content/uploads/2023/10/wanderlands-black-logo.png",
+    "white": {
+      "file": "/logos/wanderlands-white-2e330470.webp",
+      "width": 480,
+      "height": 100
+    },
+    "mark": {
+      "file": "/logos/wanderlands-mark-c85e5b1b.webp",
+      "source": "https://wanderlands.travel/wp-content/uploads/2023/10/cropped-favicon-180x180.jpg"
+    }
+  }
+}

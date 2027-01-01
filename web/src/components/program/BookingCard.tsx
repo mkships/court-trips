@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
 import { ListedPrice, Money } from "@/components/Currency";
-import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, nights } from "@/lib/format";
+import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, tripLength } from "@/lib/format";
 import { BTN_PRIMARY, LINK, PILL } from "@/lib/ui";
 import type { ProgramDetail } from "@/lib/sports";
 
@@ -24,14 +24,6 @@ const goHref = (program: ProgramDetail, session: Session) =>
 function price(program: ProgramDetail, session: Session) {
   const amount = session?.price ?? program.priceMin;
   return amount != null && program.currency ? { amount, currency: program.currency } : null;
-}
-
-// "3 nights" for stays, "1 day" or "3 days" otherwise
-function length(program: ProgramDetail, s: NonNullable<Session>) {
-  const n = nights(s.start, s.end);
-  const stays = program.accommodation && program.accommodation !== "self_arranged" && program.accommodation !== "not_included";
-  if (stays && n > 0) return `${n} ${n === 1 ? "night" : "nights"}`;
-  return `${n + 1} ${n === 0 ? "day" : "days"}`;
 }
 
 function SummaryRow({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
@@ -101,7 +93,7 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
               {dateRange({ start: session.start, end: session.end, scheduleNotes: null })}
             </SummaryRow>
             <SummaryRow icon={<MoonIcon />} label="Length">
-              {length(program, session)}
+              {tripLength(program.accommodation, session)}
             </SummaryRow>
             <SummaryRow icon={<span className={`m-[5px] block size-2.5 rounded-full ${STATUS[session.status].dot}`} />} label="Availability">
               {STATUS[session.status].label}
