@@ -95,7 +95,7 @@ async function check(slug) {
     lines.push(html.startsWith("!") ? `  ${what}: page not read (${html.slice(1)}) ${source}` : `  ${what}: ${found(html) ? "found" : "NOT FOUND"} ${source}`);
   };
   if (p.base) await look(`base ${p.base}`, p.baseSource, (h) => plain(h).includes(plain(p.base.split(",")[0])));
-  if (p.email) await look(`email ${p.email}`, p.contactSource, (h) => plain(h).includes(p.email) || shownEmails(h).includes(p.email));
+  if (p.email) await look(`email ${p.email}`, p.emailSource ?? p.contactSource, (h) => plain(h).includes(p.email) || shownEmails(h).includes(p.email));
   if (p.phone) await look(`phone ${p.phone}`, p.contactSource, (h) => digits(h).includes(digits(p.phone).slice(-9)));
   for (const r of p.reviews ?? []) await look(`${r.site} link`, p.reviewsSource, (h) => h.replaceAll("&amp;", "&").includes(r.url));
   if (!p.logoSource) {

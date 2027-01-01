@@ -23,7 +23,7 @@ export function OperatorStrip({ operators }: { operators: Operator[] }) {
       </div>
       <ul className="-mx-4 mt-4 flex gap-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-1 sm:px-1 [&::-webkit-scrollbar]:hidden">
         {shown.map((o) => (
-          <li key={o.slug} className="w-[7.5rem] shrink-0">
+          <li key={o.slug} className="w-32 shrink-0">
             <Link href={`/operators/${o.slug}`} className={`flex flex-col items-start gap-2 rounded-xl ${LINK_QUIET}`}>
               <OperatorLogo slug={o.slug} name={o.name} />
               <span className="line-clamp-2 text-[0.8125rem] leading-snug">{o.name}</span>

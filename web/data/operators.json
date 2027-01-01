@@ -41,7 +41,17 @@
   },
   "cape-columbia-pickleball": {
     "website": "https://www.capecolumbiapickleball.com/",
-    "logoSource": "https://www.capecolumbiapickleball.com/cdn/shop/files/Cape_Columbia_PC_Logo.jpg?v=1763595550"
+    "logoSource": "https://www.capecolumbiapickleball.com/cdn/shop/files/Cape_Columbia_PC_Logo.jpg?v=1763595550",
+    "bio": "Cape Columbia Pickleball runs pickleball camps, training, leagues and open play at the Lighthouse Oceanfront Resort. Roman Sada launched the club.",
+    "bioSource": [
+      "https://www.capecolumbiapickleball.com/",
+      "https://www.capecolumbiapickleball.com/pages/roman-sada-pickleball-pro"
+    ],
+    "base": "Long Beach, Washington, United States",
+    "baseSource": "https://www.capecolumbiapickleball.com/",
+    "email": "pickleball@lighthouseresort.net",
+    "phone": "360-642-3622",
+    "contactSource": "https://www.capecolumbiapickleball.com/pages/court-rental"
   },
   "curtain-bluff": {
     "website": "https://curtainbluff.com/",
@@ -56,8 +66,11 @@
   },
   "emilio-sanchez-academy": {
     "website": "https://emiliosanchezacademy.com/en/barcelona/",
-    "bio": "Emilio Sánchez Academy is a racket sports academy and school near Barcelona, with a second site in Florida. Emilio Sánchez Vicario is its president.",
-    "bioSource": "https://emiliosanchezacademy.com/en/barcelona/",
+    "bio": "Emilio Sánchez Academy is a tennis and padel academy with a school near Barcelona, and a second site in Florida. Emilio Sánchez Vicario is its president.",
+    "bioSource": [
+      "https://emiliosanchezacademy.com/en/barcelona/",
+      "https://emiliosanchezacademy.com/en/barcelona/programs/padel"
+    ],
     "base": "El Prat de Llobregat, Barcelona, Spain",
     "baseSource": "https://emiliosanchezacademy.com/en/barcelona/",
     "email": "info@emiliosanchezacademy.com",
@@ -72,9 +85,17 @@
   },
   "engage-pickleball": {
     "website": "https://engagepickleball.com/",
-    "bio": "Engage Pickleball is a US maker of pickleball paddles and clothing that also runs training camps.",
-    "bioSource": "https://engagepickleball.com/",
-    "logoSource": "https://engagepickleball.com/cdn/shop/files/Large_Logo_Engage_P_P-Black.png?v=1788135920"
+    "bio": "Engage Pickleball makes pickleball paddles and runs two- and three-day training camps with 14 to 18 hours of coaching.",
+    "bioSource": [
+      "https://engagepickleball.com/pages/new-about-us",
+      "https://engagepickleball.com/pages/camp-clinic-details"
+    ],
+    "logoSource": "https://engagepickleball.com/cdn/shop/files/Large_Logo_Engage_P_P-Black.png?v=1788135920",
+    "base": "Atlanta, Georgia, United States",
+    "baseSource": "https://engagepickleball.com/pages/contact-us",
+    "email": "info@engagepickleball.com",
+    "phone": "+1 (407) 720-5749",
+    "contactSource": "https://engagepickleball.com/pages/contact-us"
   },
   "go-tennisurlaub": {
     "website": "https://www.go-tennisurlaub.com/",
@@ -215,8 +236,16 @@
     "phone": "1-800-645-3226",
     "contactSource": "https://www.ussportscamps.com/contact"
   },
-  "padel-in-paradise-retreats": {
-    "website": "https://padelinparadiseretreats.com/"
+  "pickleball-cabo": {
+    "website": "https://pickleballcabo.com/",
+    "bio": "Pickleball Cabo runs guided and self-guided pickleball holidays in Los Barriles, on Mexico's East Cape, with coaching, a beachfront hotel and airport transfers.",
+    "bioSource": "https://pickleballcabo.com/",
+    "base": "Los Barriles, Baja California Sur, Mexico",
+    "baseSource": "https://pickleballcabo.com/",
+    "email": "info@pickleballcabo.com",
+    "phone": "(760) 908-1961",
+    "contactSource": "https://pickleballcabo.com/",
+    "logoSource": "https://pickleballcabo.com/wp-content/uploads/2026/07/NewLogo-2026-1200x1200-1.png"
   },
   "pickleball-getaways": {
     "website": "https://pickleballgetaways.com/",
@@ -245,7 +274,6 @@
     "website": "https://pickleballtrips.com/",
     "bio": "Pickleball Trips has planned small-group pickleball holidays since 2016, with coaching, hotels and guided days out. It is run by the Moore family.",
     "bioSource": "https://pickleballtrips.com/",
-    "email": "connect@pickleballtrips.com",
     "phone": "(214) 702-9260",
     "contactSource": "https://pickleballtrips.com/",
     "logoSource": "https://pickleballtrips.com/wp-content/uploads/2023/04/Pickleball-Trips-Dark-Logo.png"
@@ -292,7 +320,8 @@
       }
     ],
     "reviewsSource": "https://rancholapuerta.com/",
-    "logoSource": "https://i0.wp.com/rancholapuerta.com/wp-content/uploads/cropped-rancho.png?fit=270%2C270&quality=100&ssl=1"
+    "logoSource": "https://i0.wp.com/rancholapuerta.com/wp-content/uploads/cropped-rancho.png?fit=270%2C270&quality=100&ssl=1",
+    "emailSource": "https://rancholapuerta.com/contact/"
   },
   "rise-pickleball-camps": {
     "website": "https://www.risepickleball.com/",
@@ -343,14 +372,16 @@
     "contactSource": "https://www.ttrtennis.com/about/",
     "logoSource": "https://www.ttrtennis.com/images/templeton-tennis-ranch-gem.png"
   },
-  "tropical-padel-camp": {
-    "website": "https://tropicalpadelcamp.com/"
-  },
   "tyson-mcguffin-pickleball": {
     "website": "https://tysonmcguffin.com/",
-    "bio": "Tyson McGuffin is a professional pickleball player and coach who runs his own pickleball camps.",
-    "bioSource": "https://tysonmcguffin.com/",
-    "logoSource": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030"
+    "bio": "Tyson McGuffin is a professional pickleball player who runs his own camps, doubles labs and festivals.",
+    "bioSource": [
+      "https://tysonmcguffin.com/pages/about",
+      "https://tysonmcguffin.com/pages/learn-more-about-camps"
+    ],
+    "logoSource": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030",
+    "email": "info@tysonmcguffin.com",
+    "contactSource": "https://tysonmcguffin.com/pages/learn-more-about-camps"
   },
   "van-der-meer-tennis": {
     "website": "https://vandermeertennis.com/",

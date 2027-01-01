@@ -9,12 +9,14 @@ import type { Operator } from "@/lib/sports";
 type Sourced = {
   website: string;
   bio?: string;
-  bioSource?: string;
+  bioSource?: string | string[];
   base?: string;
   baseSource?: string;
   email?: string;
   phone?: string;
   contactSource?: string;
+  // only when the email is on another page than the phone
+  emailSource?: string;
   // public review pages the operator links to from its own site (reviewsSource)
   reviews?: { site: string; url: string }[];
   reviewsSource?: string;

@@ -13,7 +13,7 @@ const SIZES = {
 export function OperatorLogo({ slug, name, size = "md", className = "" }: { slug: string | null; name: string; size?: keyof typeof SIZES; className?: string }) {
   const { height, pad, widest, box, text } = SIZES[size];
   const logo = operatorLogo(slug);
-  const shape = `grid shrink-0 place-items-center overflow-hidden ring-1 ring-ink/10 ${box} ${className}`;
+  const shape = `flex shrink-0 items-center justify-center overflow-hidden ring-1 ring-ink/10 ${box} ${className}`;
   if (!logo)
     return (
       <span aria-hidden="true" className={`bg-mist font-black tracking-[-0.02em] text-ink ${text} ${shape}`} style={{ height, width: height }}>

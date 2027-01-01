@@ -73,6 +73,16 @@ the admin tab is "Marketplaces & directories".
 - `web/src/app/icon1.png` (192px, rendered from the kit's `favicon-light.svg`) is there for Google, which wants an icon
   over 48px and doesn't list SVG as supported.
 
+## Operator profiles (Jan 2027)
+
+- Bios, bases, contact details, review links and logos live in `web/data/operators.json`, each with the page it was
+  read on. They come only from the operator's own website; what isn't there stays out, and the page shows initials
+  and no bio. A website or description saved in admin wins over the file's.
+- No "Verified" or "Claimed" badges. A review link is listed only when the operator links to it from its own site.
+- `npm run operators:logos` (on the Mac: the cloud can't reach operators' sites) downloads new logos;
+  `-- --check` looks for each fact on its source page.
+- An operator's meta description still comes from admin only, so the sourced bios changed no search listing.
+
 ## Harvest
 
 - Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for

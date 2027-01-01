@@ -11,7 +11,7 @@ const entries = Object.entries(profiles as unknown as Record<string, Entry>);
 describe("data/operators.json", () => {
   it.each(entries)("%s names the page each fact came from", (_slug, p) => {
     for (const [fact, source] of [["bio", "bioSource"], ["base", "baseSource"], ["email", "contactSource"], ["phone", "contactSource"], ["reviews", "reviewsSource"]])
-      if (p[fact]) expect(p[source], `${fact} needs ${source}`).toMatch(/^https:\/\//);
+      if (p[fact]) expect([p[source]].flat().every((url) => /^https:\/\//.test(String(url))), `${fact} needs ${source}`).toBe(true);
     expect(p.website).toMatch(/^https:\/\//);
     for (const r of p.reviews ?? []) expect(r.url).toMatch(/^https:\/\//);
   });
