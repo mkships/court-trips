@@ -73,6 +73,12 @@ the admin tab is "Marketplaces & directories".
 - `web/src/app/icon1.png` (192px, rendered from the kit's `favicon-light.svg`) is there for Google, which wants an icon
   over 48px and doesn't list SVG as supported.
 
+## Saving and comparing (Jan 2027)
+
+- Hearts save the **trip**, not a date, and need no account: both lists are in the visitor's browser only.
+- `/compare` says "Not stated" where a listing has no data, never a guess, and holds up to four trips.
+- A shared comparison doesn't replace the visitor's own pick unless they choose to add to it.
+
 ## Harvest
 
 - Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for

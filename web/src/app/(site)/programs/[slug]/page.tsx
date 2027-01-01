@@ -19,6 +19,7 @@ import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { RatingBadges } from "@/components/Ratings";
+import { TripActions } from "@/components/Shortlist";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
@@ -115,6 +116,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
             {program.soldThrough && <>, sold through {program.soldThrough}</>}
           </li>
         </ul>
+        <TripActions slug={program.slug} title={program.title} className="mt-5" />
 
         <Gallery photos={program.photos} sport={sport} title={program.title} alt={tripAlt(program)} />
 
