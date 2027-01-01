@@ -111,7 +111,7 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
         )}
         <SummaryRow icon={<StoreIcon />} label="Book with">
           {/* a marketplace takes the booking for the operator, so say both */}
-          <span className="inline-flex items-center gap-2.5">
+          <span className="flex items-center justify-end gap-2.5">
             <OperatorMark slug={program.operatorSlug} name={program.organizer} size={24} />
             {program.soldThrough ? `${program.soldThrough}, for ${program.organizer}` : program.organizer}
           </span>
