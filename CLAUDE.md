@@ -73,6 +73,14 @@ the admin tab is "Marketplaces & directories".
 - `web/src/app/icon1.png` (192px, rendered from the kit's `favicon-light.svg`) is there for Google, which wants an icon
   over 48px and doesn't list SVG as supported.
 
+## Page layout (Jan 2027)
+
+- One container for everything on a public page: `PAGE` in `web/src/lib/ui.ts`, 1320px including its side padding.
+  Don't give a page or section a narrower one of its own (the newsletter's two confirmation pages are the exception).
+- Page headers use `web/src/components/PageHeader.tsx`: heading and introduction on the left (60%), a photo, facts
+  or the sport pills on the right (40%), one stack below 1024px. Headings get no `max-w-[..ch]` cap; introductions stop at 70ch.
+- Fact bars and rows of three or more chips run the full width from 1024px up.
+
 ## Harvest
 
 - Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for

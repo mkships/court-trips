@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { Emblem } from "@/components/Logo";
+import { LISTING_NEEDS } from "@/content/listing";
 import { getHomeData } from "@/lib/db";
 import { SURFACES } from "@/lib/surfaces";
 import { groupTrips } from "@/lib/tiles";
@@ -28,13 +29,6 @@ const STEPS = [
   ["Players find you", "Your trip appears in search, on your operator page and at the venue it runs at. We keep dates and prices in step with your site."],
 ];
 
-const NEEDS = [
-  "A coached camp, clinic or getaway for tennis, pickleball or padel",
-  "Upcoming dates and a price players can see",
-  "A page on your own site where players can book or enquire",
-  "Photos you have the right to use",
-];
-
 export default async function ForOperatorsPage() {
   const { listings } = await getHomeData();
   const trips = groupTrips(listings).length;
@@ -42,11 +36,11 @@ export default async function ForOperatorsPage() {
 
   return (
     <main className={CONTAINER}>
-      <div className="on-surface grid overflow-hidden rounded-3xl text-white md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" style={{ backgroundColor: SURFACES.tennis.surround }}>
+      <div className="on-surface grid overflow-hidden rounded-3xl text-white md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" style={{ backgroundColor: SURFACES.tennis.surround }}>
         <div className="px-6 py-9 sm:px-10 sm:py-12">
           <p className="text-[0.9375rem] font-semibold text-ball">For operators</p>
-          <h1 className={`mt-3 max-w-[16ch] ${H1}`}>Put your trip in front of players who travel to play</h1>
-          <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-white/85">
+          <h1 className={`mt-3 ${H1}`}>Put your trip in front of players who travel to play</h1>
+          <p className="mt-4 max-w-[70ch] text-[1.0625rem] leading-relaxed text-white/85">
             Court Trips lists {trips} coached trips in {countries} countries. Add yours for free: players book with you
             directly and we never take a cut.
           </p>
@@ -101,7 +95,7 @@ export default async function ForOperatorsPage() {
             What we need from you
           </h2>
           <ul className="mt-5 space-y-3 text-[1rem]">
-            {NEEDS.map((need) => (
+            {LISTING_NEEDS.map((need) => (
               <li key={need} className="flex gap-3">
                 <span aria-hidden="true" className="mt-[0.55em] size-2 shrink-0 rounded-full bg-ink" />
                 {need}

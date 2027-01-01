@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { CheckIcon, ExternalIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Gallery } from "@/components/program/Gallery";
+import { PageHeader } from "@/components/PageHeader";
 import { RatingBadges } from "@/components/Ratings";
 import { getHomeData, getVenue } from "@/lib/db";
 import { hostOf, placeLabel } from "@/lib/format";
@@ -73,14 +74,19 @@ export default async function VenuePage({ params }: Props) {
         </svg>
         All resorts & clubs
       </Link>
-      <h1 className={`mt-3 max-w-[22ch] ${H1}`}>{venue.name}</h1>
-      <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem]">
-        <li className="font-semibold first-letter:uppercase">{facts}</li>
-        <li className="flex items-center gap-2">
-          <PinIcon className="size-5 text-ink-soft" />
-          {placeLabel(venue)}
-        </li>
-      </ul>
+      <PageHeader
+        className="mt-3"
+        title={venue.name}
+        aside={
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem] lg:grid lg:grid-cols-[auto_auto] lg:justify-between lg:gap-y-3 max-lg:mt-4">
+            <li className="font-semibold first-letter:uppercase">{facts}</li>
+            <li className="flex items-center gap-2">
+              <PinIcon className="size-5 text-ink-soft" />
+              {placeLabel(venue)}
+            </li>
+          </ul>
+        }
+      />
 
       <Gallery photos={venue.photos} sport={sport} title={venue.name} alt={venueAlt(venue)} />
 

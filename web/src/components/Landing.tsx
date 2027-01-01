@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER } from "@/components/Browse";
 import { OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
+import { HeaderPhoto, PageHeader } from "@/components/PageHeader";
 import { BookDirectIcon, CompareIcon, FindIcon, PeopleIcon, TicketIcon } from "@/components/icons";
 import { TripTable } from "@/components/TripTable";
 import { INTROS } from "@/content/landing";
@@ -96,13 +97,12 @@ function liveLine(page: Landing, facts: Facts) {
 type IconType = (props: { className?: string }) => React.ReactNode;
 type BarFact = { icon: IconType; label: string; value: React.ReactNode; wide?: boolean };
 
-// What's listed right now, as one bar that takes only the width its facts need: each fact has its
-// icon beside its number, the same padding all round, and a hairline before the next. The values run
-// from "3" to a range of months, and the lines and even padding are what make that look deliberate.
+// What's listed right now, as one bar across the page: each fact has its icon beside its number, the
+// same padding all round, and a hairline before the next. The values run from "3" to a range of
+// months, so from laptops up each cell takes the width its fact needs plus an even share of the rest.
 // It stays white so the icons keep their ink and yellow.
-// A tablet has no room for one row, so the bar is two by two, still only as wide as its facts. On a
-// phone it is full width: the two counts share a row, and the price and the dates (the long ones)
-// take a row each.
+// A tablet has no room for one row, so the bar is two by two. On a phone the two counts share a row,
+// and the price and the dates (the long ones) take a row each.
 function FactBar({ facts }: { facts: Facts }) {
   const { cheapest, firstMonth, lastMonth } = facts;
   const items: BarFact[] = [
@@ -127,12 +127,12 @@ function FactBar({ facts }: { facts: Facts }) {
     // the hairlines are the gaps: one pixel of the rule colour showing between white cells
     <dl
       aria-label="What's listed"
-      className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule sm:w-fit sm:grid-cols-[auto_auto] lg:flex"
+      className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule lg:flex"
     >
       {items.map(({ icon: Icon, label, value, wide }, i) => (
         <div
           key={label}
-          className={`grid grid-cols-[auto_1fr] items-center gap-x-3 bg-white px-4 py-3.5 sm:px-5 ${wide ? "max-sm:col-span-2" : ""} ${
+          className={`grid grid-cols-[auto_1fr] items-center gap-x-3 bg-white px-4 py-3.5 sm:px-5 lg:flex-auto ${wide ? "max-sm:col-span-2" : ""} ${
             // an odd fact out fills its row, so the bar never shows an empty cell
             items.length % 2 === 1 && i === items.length - 1 ? "sm:max-lg:col-span-2" : ""
           }`}
@@ -148,12 +148,15 @@ function FactBar({ facts }: { facts: Facts }) {
 
 type PillLink = MenuLink;
 
+// From laptops up three or more chips share the full width in even columns; one or two keep their own size.
+const CHIP_COLUMNS = "lg:grid lg:grid-cols-[repeat(auto-fit,minmax(13.5rem,1fr))] lg:*:*:w-full";
+
 function Pills({ title, links }: { title: string; links: PillLink[] }) {
   if (links.length === 0) return null;
   return (
     <nav aria-label={title} className="mt-8">
       <h2 className="text-[0.8125rem] font-extrabold">{title}</h2>
-      <ul className="mt-2.5 flex flex-wrap gap-2">
+      <ul className={`mt-2.5 flex flex-wrap gap-2 ${links.length > 2 ? CHIP_COLUMNS : ""}`}>
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
@@ -259,11 +262,17 @@ export async function LandingPage({ page }: { page: Landing }) {
       <JsonLd data={breadcrumbs(crumbs)} />
       <JsonLd data={itemList(heading, trips.map((t) => ({ name: t.title, href: `/programs/${t.programSlug}` })))} />
       <Crumbs crumbs={crumbs} />
-      <h1 className={`mt-4 max-w-[24ch] ${H1}`}>{heading}</h1>
-      <p className="mt-5 max-w-[68ch] text-[1.0625rem] leading-relaxed">
-        {intro && `${intro} `}
-        {liveLine(page, facts)}
-      </p>
+      <PageHeader
+        title={heading}
+        intro={
+          <>
+            {intro && `${intro} `}
+            {liveLine(page, facts)}
+          </>
+        }
+        align="stretch"
+        aside={<HeaderPhoto tiles={tiles} />}
+      />
       <FactBar facts={facts} />
 
       {page.kind === "sport" && <SportHub page={page} listings={listings} tiles={tiles} exists={exists} />}

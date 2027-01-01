@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CONTAINER, Empty, FilterChips, H1_RESULTS, SURFACE_NAMES, SportPills, inCountry, resolveWhere } from "@/components/Browse";
 import { TILE_GRID, VenueCard } from "@/components/Cards";
+import { PageHeader } from "@/components/PageHeader";
 import { SearchBar } from "@/components/SearchBar";
 import { getHomeData } from "@/lib/db";
 import { matchesVenue, parseSearch, type SearchKey, type SearchValues } from "@/lib/filters";
@@ -49,9 +50,15 @@ export default async function ResortsPage({ searchParams }: Props) {
   return (
     <main className={CONTAINER}>
       <SearchBar key={JSON.stringify([sport, values])} mode="places" sport={sport} tiles={[]} venues={forSport} initial={values} placement="page" />
-      <SportPills sport={sport} mode="places" values={values} />
-      <h1 className={H1_RESULTS}>{heading(places.length, sport, values)}</h1>
-      {places.length > 0 && <p className="mt-2 max-w-[60ch] text-ink-soft">Places with courts on site. Each page shows the coached trips that run there.</p>}
+      <PageHeader
+        className="mt-8"
+        title={heading(places.length, sport, values)}
+        titleClass={H1_RESULTS}
+        intro={places.length > 0 && "Places with courts on site. Each page shows the coached trips that run there."}
+        introClass="mt-2 text-ink-soft"
+        aside={<SportPills sport={sport} mode="places" values={values} />}
+        asideFirst
+      />
       <FilterChips sport={sport} mode="places" values={values} active={active} />
       {places.length === 0 ? (
         <Empty sport={sport} mode="places" values={values} active={active} />

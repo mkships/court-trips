@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER } from "@/components/Browse";
 import { CountryFlag } from "@/components/CountryFlag";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
+import { INTRO, PageHeader } from "@/components/PageHeader";
+import { Stats } from "@/components/Stats";
+import { FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf, countryLabel, type Continent } from "@/lib/country-info";
 import { getHomeData } from "@/lib/db";
 import { searchHref } from "@/lib/filters";
@@ -65,10 +68,22 @@ export default async function DestinationsPage() {
     <main className={CONTAINER}>
       <JsonLd data={breadcrumbs(CRUMBS)} />
       <Crumbs crumbs={CRUMBS} />
-      <h1 className={`mt-4 ${H1}`}>Destinations</h1>
-      <p className="mt-5 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-        Coached tennis, pickleball and padel trips in {countries.length} countries. Pick a country to see what runs there.
-      </p>
+      <PageHeader
+        title="Destinations"
+        introClass={`mt-5 text-ink-soft ${INTRO}`}
+        intro={`Coached tennis, pickleball and padel trips in ${countries.length} countries. Pick a country to see what runs there.`}
+        // the introduction already gives the number that matters on a phone
+        aside={
+          <Stats
+            className="max-lg:hidden lg:flex! lg:justify-between lg:gap-x-4! lg:max-xl:[&_svg]:hidden"
+            items={[
+              { icon: SuitcaseIcon, value: programCount(listings), label: "trips" },
+              { icon: FlagIcon, value: countries.length, label: countries.length === 1 ? "country" : "countries" },
+              { icon: GlobeIcon, value: continents.length, label: continents.length === 1 ? "continent" : "continents" },
+            ]}
+          />
+        }
+      />
       {continents.map(({ continent, countries: list }) => (
         <section key={continent} aria-labelledby={`in-${continent}`} className="mt-12">
           <h2 id={`in-${continent}`} className="text-[1.375rem] font-extrabold tracking-[-0.02em]">

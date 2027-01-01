@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { H1 } from "@/components/Browse";
 import { Illustration } from "@/components/Illustration";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { PAGE } from "@/lib/ui";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
 
 export const metadata: Metadata = {
@@ -19,16 +20,16 @@ const POINTS = [
 
 export default function NewsletterPage() {
   return (
-    <main className="mx-auto max-w-[1040px] px-4 sm:px-8">
+    <main className={PAGE}>
       {/* the sign-up comes first on a phone; the illustration follows it */}
-      <div className="mt-4 grid items-center gap-8 rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+      <div className="mt-4 grid items-center gap-8 rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div>
-          <h1 className={`max-w-[18ch] ${H1}`}>New racket trips, once a month</h1>
-          <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft">
+          <h1 className={H1}>New racket trips, once a month</h1>
+          <p className="mt-4 max-w-[70ch] text-[1.0625rem] leading-relaxed text-ink-soft">
             One email, about once a month, with the trips and dates that are new on Court Trips. No offers from anyone
             else.
           </p>
-          <NewsletterForm siteKey={turnstileSiteKey()} action={NEWSLETTER_TURNSTILE_ACTION} className="mt-6 max-w-[520px]" />
+          <NewsletterForm siteKey={turnstileSiteKey()} action={NEWSLETTER_TURNSTILE_ACTION} className="mt-6 max-w-[560px]" />
         </div>
         <Illustration eager className="mx-auto h-auto w-[240px] md:w-[300px] lg:w-[360px]" />
       </div>

@@ -175,12 +175,16 @@ export function Choices(props: {
   );
 }
 
+// From laptops up the section's name sits beside its fields, on the page header's kind of two columns,
+// so the form fills the page without stretching the fields too wide to scan.
 export function Section({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <section className="border-t border-rule pt-8">
-      <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
-      {intro && <p className="mt-1 max-w-[60ch] text-ink-soft">{intro}</p>}
-      <div className="mt-6 grid gap-6">{children}</div>
+    <section className="border-t border-rule pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-x-12">
+      <div>
+        <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
+        {intro && <p className="mt-1 max-w-[60ch] text-ink-soft">{intro}</p>}
+      </div>
+      <div className="grid gap-6 max-lg:mt-6">{children}</div>
     </section>
   );
 }
