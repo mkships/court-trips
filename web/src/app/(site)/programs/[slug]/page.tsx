@@ -29,7 +29,7 @@ import { TripActions } from "@/components/Shortlist";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { PILL, SUBSECTION } from "@/lib/ui";
+import { H2, PILL, SUBSECTION } from "@/lib/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -101,8 +101,8 @@ export default async function ProgramPage({ params, searchParams }: Props) {
         <JsonLd data={tripData(program)} />
         <Crumbs crumbs={trail} trail />
         {/* the name has the full width; under it, what the trip is on the left and what to do with it on the right */}
-        <h1 className={`mt-3 ${H1}`}>{program.title}</h1>
-        <div className="mt-5 flex flex-col gap-x-4 gap-y-5 md:flex-row md:items-center md:justify-between">
+        <h1 className={`mt-4 ${H1}`}>{program.title}</h1>
+        <div className="mt-5 flex flex-col gap-x-4 lg:mt-6 gap-y-5 md:flex-row md:items-center md:justify-between">
           <ul className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 text-[0.9375rem]">
             <li className="flex items-center gap-2 font-semibold">
               <CategoryIcon category={program.category} />
@@ -138,7 +138,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
 
         <Gallery photos={program.photos} sport={sport} title={program.title} alt={tripAlt(program)} />
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-14">
           <div className="min-w-0">
             <CourtFacts program={program} session={session} sport={sport} />
 
@@ -230,7 +230,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
 function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
     <section id={id} className={`${SUBSECTION} scroll-mt-6`}>
-      <h2 className="mb-4 text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
+      <h2 className={`mb-5 ${H2}`}>{title}</h2>
       {children}
     </section>
   );

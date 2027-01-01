@@ -91,7 +91,7 @@ export default async function VenuePage({ params }: Props) {
 
       <Gallery photos={venue.photos} sport={sport} title={venue.name} alt={venueAlt(venue)} />
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-14">
         <div className="min-w-0">
           {venue.courts.length > 0 && (
             <dl aria-label="Courts" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -179,7 +179,7 @@ export default async function VenuePage({ params }: Props) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className={SUBSECTION}>
-      <h2 className="mb-4 text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
+      <h2 className={`mb-5 ${H2}`}>{title}</h2>
       {children}
     </section>
   );

@@ -18,7 +18,7 @@ export function Gallery({ photos, sport, title, alt }: { photos: string[]; sport
   if (photos.length === 0) {
     return (
       <figure
-        className="mt-6 flex h-[260px] flex-col items-center justify-center rounded-3xl px-6 md:h-[400px]"
+        className="mt-6 flex h-[260px] lg:mt-8 flex-col items-center justify-center rounded-3xl px-6 md:h-[400px]"
         style={{ backgroundColor: SURFACES[sport].surround }}
       >
         <Court sport={sport} className="h-[70%] w-full max-w-[640px]" />
@@ -64,7 +64,7 @@ export function Gallery({ photos, sport, title, alt }: { photos: string[]; sport
 
       {/* tablets and up */}
       <div
-        className={`relative mt-6 hidden h-[460px] gap-2 overflow-hidden rounded-3xl md:grid ${
+        className={`relative mt-6 hidden h-[460px] lg:mt-8 gap-2 overflow-hidden rounded-3xl md:grid ${
           side.length === 0 ? "" : side.length === 1 ? "grid-cols-2" : "grid-cols-[3fr_2fr]"
         }`}
       >

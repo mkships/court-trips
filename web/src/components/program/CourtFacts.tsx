@@ -5,8 +5,9 @@ import type { ProgramDetail, Sport } from "@/lib/sports";
 type Session = ProgramDetail["sessions"][number] | null;
 type Fact = { value: string; label: string };
 
-// One box per fact, so the court never shows an empty box.
-const COLUMNS: Record<number, string> = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" };
+// One box per fact, so the court never shows an empty box. Four go two by two on a small laptop, where the
+// booking card beside them leaves too little width for one row.
+const COLUMNS: Record<number, string> = { 1: "sm:grid-cols-1", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4" };
 
 // The four things people compare between programs, laid out like the boxes of a court.
 export function CourtFacts({ program, session, sport }: { program: ProgramDetail; session: Session; sport: Sport }) {
