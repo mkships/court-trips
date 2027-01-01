@@ -9,6 +9,11 @@
       "file": "/logos/active-away-white-2e7edeb1.webp",
       "width": 480,
       "height": 147
+    },
+    "mark": {
+      "file": "/logos/active-away-mark-61774263.webp",
+      "background": "#ad996b",
+      "source": "active-away-mark.png"
     }
   },
   "aurora-anguilla-resort-golf-club": {
@@ -21,6 +26,11 @@
       "file": "/logos/aurora-anguilla-resort-golf-club-white-9ac4edda.webp",
       "width": 480,
       "height": 36
+    },
+    "mark": {
+      "file": "/logos/aurora-anguilla-resort-golf-club-mark-021f5438.webp",
+      "background": "#ffffff",
+      "source": "https://www.auroraanguilla.com/wp-content/uploads/2023/11/cropped-aurora-fav-2-180x180.png"
     }
   },
   "better-pickleball": {
@@ -45,6 +55,11 @@
       "file": "/logos/cape-columbia-pickleball-white-75fe1113.webp",
       "width": 361,
       "height": 305
+    },
+    "mark": {
+      "file": "/logos/cape-columbia-pickleball-mark-12622f8d.webp",
+      "background": "#fdfdfd",
+      "source": "https://www.capecolumbiapickleball.com/cdn/shop/files/ChatGPT_Image_May_26_2026_05_14_33_PM.png?v=1779840887&width=192"
     }
   },
   "curtain-bluff": {
@@ -69,6 +84,11 @@
       "file": "/logos/emilio-sanchez-academy-white-15bc05f3.webp",
       "width": 480,
       "height": 76
+    },
+    "mark": {
+      "file": "/logos/emilio-sanchez-academy-mark-62da92e2.webp",
+      "background": "#ffffff",
+      "source": "https://emiliosanchezacademy.com/images/favicons/barcelona/apple-touch-icon.png"
     }
   },
   "engage-pickleball": {
@@ -105,6 +125,11 @@
       "file": "/logos/goddess-retreats-white-744f6f1c.webp",
       "width": 480,
       "height": 150
+    },
+    "mark": {
+      "file": "/logos/goddess-retreats-mark-52ce6a80.webp",
+      "background": "#ffffff",
+      "source": "https://www.goddessretreats.com/wp-content/uploads/fbrfg/apple-touch-icon.png"
     }
   },
   "horseshoe-bay-resort": {
@@ -129,6 +154,11 @@
       "file": "/logos/img-academy-white-83ef3319.webp",
       "width": 480,
       "height": 70
+    },
+    "mark": {
+      "file": "/logos/img-academy-mark-174fb68a.webp",
+      "background": "#ffffff",
+      "source": "https://www.imgacademy.com/themes/custom/imgacademy/images/favicons/apple-touch-icon.png"
     }
   },
   "john-newcombe-tennis-ranch": {
@@ -141,6 +171,11 @@
       "file": "/logos/john-newcombe-tennis-ranch-white-717e5ceb.webp",
       "width": 480,
       "height": 81
+    },
+    "mark": {
+      "file": "/logos/john-newcombe-tennis-ranch-mark-6af7ae24.webp",
+      "background": "#ffffff",
+      "source": "https://newktennis.com/wp-content/uploads/2021/03/cropped-FavIco-1-1-180x180.png"
     }
   },
   "m3-padel-academy": {
@@ -153,6 +188,11 @@
       "file": "/logos/m3-padel-academy-white-d41a65f4.webp",
       "width": 138,
       "height": 72
+    },
+    "mark": {
+      "file": "/logos/m3-padel-academy-mark-90226a44.webp",
+      "background": "#ffffff",
+      "source": "https://m3padelacademy.com/wp-content/uploads/2024/06/cropped-M3_logo_Mesa-de-trabajo-1-copia-7-1-180x180.png"
     }
   },
   "mark-price-pickleball": {
@@ -165,6 +205,11 @@
       "file": "/logos/mark-price-pickleball-white-8e53e860.webp",
       "width": 320,
       "height": 320
+    },
+    "mark": {
+      "file": "/logos/mark-price-pickleball-mark-f2729f12.webp",
+      "background": "#ffffff",
+      "source": "https://images.squarespace-cdn.com/content/v1/61c0b5ba0502384c32458717/7b30eb5d-e6b5-4a5c-9970-47e3f16a38ac/favicon.ico?format=100w"
     }
   },
   "mark-warner": {
@@ -177,6 +222,11 @@
       "file": "/logos/mark-warner-white-88c8c630.webp",
       "width": 480,
       "height": 172
+    },
+    "mark": {
+      "file": "/logos/mark-warner-mark-22b6228f.webp",
+      "background": "#ffffff",
+      "source": "https://www.markwarner.co.uk/apple-icon-180x180.png"
     }
   },
   "mickle-pickleball-trips": {
@@ -201,6 +251,11 @@
       "file": "/logos/mouratoglou-academy-white-016521a2.webp",
       "width": 480,
       "height": 43
+    },
+    "mark": {
+      "file": "/logos/mouratoglou-academy-mark-75093f11.webp",
+      "background": "#ffffff",
+      "source": "https://www.mouratoglou.com/wp-content/uploads/2024/10/38325007-0ebc-4b3b-b7ee-638ddb93ed1c-favicon-300x300.png"
     }
   },
   "mouratoglou-academy-malaysia": {
@@ -213,6 +268,11 @@
       "file": "/logos/mouratoglou-academy-malaysia-white-b19bac6a.webp",
       "width": 480,
       "height": 143
+    },
+    "mark": {
+      "file": "/logos/mouratoglou-academy-malaysia-mark-12a088dd.webp",
+      "background": "#ffffff",
+      "source": "https://images.squarespace-cdn.com/content/v1/65b32c0c6f5820180eea2f84/cf2e92ca-1c26-406e-9b0c-692c956f7e69/favicon.ico?format=100w"
     }
   },
   "mouratoglou-tennis-center-bali": {
@@ -225,6 +285,18 @@
       "file": "/logos/mouratoglou-tennis-center-bali-white-cf913a12.webp",
       "width": 480,
       "height": 229
+    },
+    "mark": {
+      "file": "/logos/mouratoglou-tennis-center-bali-mark-75093f11.webp",
+      "background": "#ffffff",
+      "source": "https://www.mouratoglou.com/wp-content/uploads/2024/10/38325007-0ebc-4b3b-b7ee-638ddb93ed1c-favicon-300x300.png"
+    }
+  },
+  "nike-sports-camps": {
+    "mark": {
+      "file": "/logos/nike-sports-camps-mark-bd5a2966.webp",
+      "background": "#ffffff",
+      "source": "https://www.ussportscamps.com/favicon.png"
     }
   },
   "pickleball-cabo": {
@@ -261,6 +333,11 @@
       "file": "/logos/pickleball-in-paradise-white-8cf13376.webp",
       "width": 448,
       "height": 147
+    },
+    "mark": {
+      "file": "/logos/pickleball-in-paradise-mark-a50baa23.webp",
+      "background": "#ffffff",
+      "source": "https://pickleballinparadise.com/wp-content/uploads/2023/04/cropped-pip-logo-icon-blue-180x180.png"
     }
   },
   "pickleball-pro-retreats": {
@@ -285,6 +362,11 @@
       "file": "/logos/pickleball-trips-white-27db1b71.webp",
       "width": 480,
       "height": 144
+    },
+    "mark": {
+      "file": "/logos/pickleball-trips-mark-ddc68117.webp",
+      "background": "#ffffff",
+      "source": "https://pickleballtrips.com/wp-content/uploads/2020/03/cropped-PickballTrips_icon_BW-180x180.jpg"
     }
   },
   "ppa-tour-pickleball-vacations": {
@@ -297,6 +379,11 @@
       "file": "/logos/ppa-tour-pickleball-vacations-white-4394ef7b.webp",
       "width": 480,
       "height": 224
+    },
+    "mark": {
+      "file": "/logos/ppa-tour-pickleball-vacations-mark-41077ed0.webp",
+      "background": "#0b2b44",
+      "source": "https://www.ppatour.com/app-icons/apple-touch-icon.png"
     }
   },
   "premier-padel-academy": {
@@ -309,6 +396,11 @@
       "file": "/logos/premier-padel-academy-white-83022ca4.webp",
       "width": 480,
       "height": 126
+    },
+    "mark": {
+      "file": "/logos/premier-padel-academy-mark-528e519d.webp",
+      "background": "#1c3f63",
+      "source": "https://www.premierpadel.academy/icon/apple-touch-icon.png"
     }
   },
   "rafa-nadal-academy": {
@@ -321,6 +413,11 @@
       "file": "/logos/rafa-nadal-academy-white-9f520268.webp",
       "width": 480,
       "height": 51
+    },
+    "mark": {
+      "file": "/logos/rafa-nadal-academy-mark-cd85422e.webp",
+      "background": "#001e64",
+      "source": "https://www.rafanadalacademy.com/wp-content/uploads/2024/06/cropped-favicon_web_padel-180x180.png"
     }
   },
   "rancho-la-puerta": {
@@ -333,6 +430,11 @@
       "file": "/logos/rancho-la-puerta-white-9ff15632.webp",
       "width": 270,
       "height": 265
+    },
+    "mark": {
+      "file": "/logos/rancho-la-puerta-mark-0ed7d361.webp",
+      "background": "#ffffff",
+      "source": "https://i0.wp.com/rancholapuerta.com/wp-content/uploads/cropped-rancho.png?fit=180%2C180&#038;quality=71&#038;ssl=1"
     }
   },
   "rise-pickleball-camps": {
@@ -345,6 +447,11 @@
       "file": "/logos/rise-pickleball-camps-white-f1c8e52f.webp",
       "width": 480,
       "height": 137
+    },
+    "mark": {
+      "file": "/logos/rise-pickleball-camps-mark-8eda6bd7.webp",
+      "background": "#ffffff",
+      "source": "https://www.risepickleball.com/apple-touch-icon.png"
     }
   },
   "spain-padel-experiences": {
@@ -357,6 +464,11 @@
       "file": "/logos/spain-padel-experiences-white-74950cf7.webp",
       "width": 475,
       "height": 173
+    },
+    "mark": {
+      "file": "/logos/spain-padel-experiences-mark-91b381ca.webp",
+      "background": "#deb1bc",
+      "source": "https://static.wixstatic.com/media/50af51_9e90f2b8f5a545aea87dd125911265e5%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/50af51_9e90f2b8f5a545aea87dd125911265e5%7Emv2.png"
     }
   },
   "suncoast-pickleball-association": {
@@ -369,6 +481,11 @@
       "file": "/logos/suncoast-pickleball-association-white-4507305b.webp",
       "width": 190,
       "height": 176
+    },
+    "mark": {
+      "file": "/logos/suncoast-pickleball-association-mark-8be519fd.webp",
+      "background": "#fffdfc",
+      "source": "https://suncoastpickleball.com/wp-content/uploads/2021/11/cropped-suncoast-logo-for-print-2-color-g-200x200-website-logo-2-180x180.jpg"
     }
   },
   "taylored-pickleball-academy": {
@@ -381,6 +498,11 @@
       "file": "/logos/taylored-pickleball-academy-white-be76d43a.webp",
       "width": 312,
       "height": 320
+    },
+    "mark": {
+      "file": "/logos/taylored-pickleball-academy-mark-8f3f532f.webp",
+      "background": "#ffffff",
+      "source": "https://static.wixstatic.com/media/187cec_8de48e30679d49259837f56b50c47d10%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/187cec_8de48e30679d49259837f56b50c47d10%7Emv2.png"
     }
   },
   "templeton-tennis-ranch": {
@@ -393,6 +515,11 @@
       "file": "/logos/templeton-tennis-ranch-white-f9a27493.webp",
       "width": 138,
       "height": 196
+    },
+    "mark": {
+      "file": "/logos/templeton-tennis-ranch-mark-81040932.webp",
+      "background": "#ffffff",
+      "source": "https://www.ttrtennis.com/apple-touch-icon.png"
     }
   },
   "tyson-mcguffin-pickleball": {
@@ -429,6 +556,11 @@
       "file": "/logos/wanderlands-white-2e330470.webp",
       "width": 480,
       "height": 100
+    },
+    "mark": {
+      "file": "/logos/wanderlands-mark-53163abe.webp",
+      "background": "#ffffff",
+      "source": "https://wanderlands.travel/wp-content/uploads/2023/10/cropped-favicon-180x180.jpg"
     }
   }
 }
