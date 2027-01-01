@@ -7,7 +7,7 @@ import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
-import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, PeopleIcon, TicketIcon } from "@/components/icons";
+import { BookDirectIcon, CompareIcon, FilterIcon, FindIcon, FlagIcon, PeopleIcon, SearchIcon, TicketIcon } from "@/components/icons";
 import { TripTable } from "@/components/TripTable";
 import { INTROS } from "@/content/landing";
 import { countryLabel, inCountry } from "@/lib/country-info";
@@ -157,9 +157,7 @@ function FactBar({ facts, counts }: { facts: Facts; counts: TripCounts }) {
   );
 }
 
-type PillLink = MenuLink;
-
-function Pills({ title, links }: { title: string; links: PillLink[] }) {
+function Pills({ title, links }: { title: string; links: MenuLink[] }) {
   if (links.length === 0) return null;
   return (
     <nav aria-label={title} className="mt-8">
@@ -333,7 +331,7 @@ export async function LandingPage({ page }: { page: Landing }) {
 type Exists = (page: Landing) => boolean;
 
 // every country a sport has trips in: its own page where there is one, else the search
-function countryLinks(sport: Sport, listings: Listing[], exists: Exists, skip?: string): PillLink[] {
+function countryLinks(sport: Sport, listings: Listing[], exists: Exists, skip?: string): MenuLink[] {
   const mine = listings.filter((t) => t.sports.includes(sport) && t.country && t.country !== skip);
   return [...new Set(mine.map((t) => t.country!))]
     .map((country) => ({ country, count: programCount(mine.filter((t) => t.country === country)) }))
@@ -375,7 +373,7 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
         );
       })}
       <p className="mt-10">
-        <PillLink href={searchHref(sport, "programs", {})}>
+        <PillLink href={searchHref(sport, "programs", {})} icon={SearchIcon}>
           Search all {name.toLowerCase()} trips by month and level
         </PillLink>
       </p>
@@ -400,7 +398,7 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
       <Pills title={`More ${name.toLowerCase()} trips`} links={[...others, { href: `/${sport}`, label: `All ${name.toLowerCase()}`, sport }]} />
       <SectionTitle
         action={
-          <PillLink href={searchHref(sport, "programs", { format: page.format })}>
+          <PillLink href={searchHref(sport, "programs", { format: page.format })} icon={FilterIcon}>
             Filter by country, price and month
           </PillLink>
         }
@@ -427,7 +425,7 @@ function PlacePage({ page, listings, trips, pages, operators }: PlacePageProps) 
     <>
       <SectionTitle
         action={
-          <PillLink href={searchHref(sport, "programs", { where: country })}>
+          <PillLink href={searchHref(sport, "programs", { where: country })} icon={FilterIcon}>
             Filter by price, month and level
           </PillLink>
         }
@@ -461,7 +459,7 @@ function DestinationPage({ page, tiles, pages, exists }: { page: Extract<Landing
           <section key={sport}>
             <SectionTitle
               action={
-                <PillLink href={exists(place) ? landingHref(place) : searchHref(sport, "programs", { where: country })}>
+                <PillLink href={exists(place) ? landingHref(place) : searchHref(sport, "programs", { where: country })} icon={exists(place) ? undefined : FilterIcon}>
                   {exists(place) ? `More on ${SPORT_NAMES[sport].toLowerCase()} ${inCountry(country)}` : "Filter by month and level"}
                 </PillLink>
               }

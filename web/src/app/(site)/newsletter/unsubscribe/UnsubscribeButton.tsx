@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { PillLink } from "@/components/PillLink";
+import { MailIcon } from "@/components/icons";
 import { H1 } from "@/components/Browse";
 import { BTN_DARK } from "@/lib/ui";
 import { unsubscribe } from "../actions";
@@ -21,7 +22,7 @@ export function UnsubscribeButton({ token }: { token: string }) {
         <p className={LEAD}>
           You won&apos;t get any more emails from us. 
         </p>
-        <PillLink href="/newsletter" ask="Changed your mind?" className="mt-5">
+        <PillLink href="/newsletter" icon={MailIcon} ask="Changed your mind?" className="mt-5">
           Sign up again
         </PillLink>
       </>

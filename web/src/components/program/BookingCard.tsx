@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
 import { OperatorMark } from "@/components/OperatorMark";
 import { ListedPrice, Money } from "@/components/Currency";
 import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, nights } from "@/lib/format";
-import { BTN_OUTLINE, BTN_PRIMARY, PILL } from "@/lib/ui";
+import { BTN_PRIMARY, PILL } from "@/lib/ui";
 import type { ProgramDetail } from "@/lib/sports";
 
 type Session = ProgramDetail["sessions"][number] | null;
@@ -85,9 +86,9 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
             })}
           </ul>
           {others > SHOWN_DATES && (
-            <a href="#dates" className={`mt-3 px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
+            <PillLink href="#dates" className="mt-3">
               All {others} dates
-            </a>
+            </PillLink>
           )}
         </div>
       ) : (

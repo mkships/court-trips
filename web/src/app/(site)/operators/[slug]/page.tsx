@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
-import { CompareIcon, ExternalIcon, FlagIcon, MailIcon, PhoneIcon, SuitcaseIcon } from "@/components/icons";
+import { CompareIcon, ExternalIcon, FlagIcon, MailIcon, PencilIcon, PhoneIcon, SuitcaseIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
 import { OperatorLogo } from "@/components/OperatorLogo";
@@ -174,7 +174,9 @@ export default async function OperatorPage({ params }: Props) {
 
         <p className="mt-14 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-6 text-[0.9375rem] text-ink-soft">
           Run {operator.name}?
-          <PillLink href="/list-your-program">Suggest an update</PillLink>
+          <PillLink href="/list-your-program" icon={PencilIcon}>
+            Suggest an update
+          </PillLink>
         </p>
       </main>
   );

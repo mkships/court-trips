@@ -1,4 +1,5 @@
 import { PillLink } from "@/components/PillLink";
+import { MailIcon } from "@/components/icons";
 import { CONTACT_EMAIL, siteUrl } from "@/lib/site";
 
 // Opens an email that already names the trip, so a report always says which listing it's about.
@@ -8,7 +9,9 @@ export function ReportListing({ title, slug }: { title: string; slug: string }) 
   return (
     <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-5 text-[0.9375rem] text-ink-soft">
       Something wrong with this listing?
-      <PillLink href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>Tell us</PillLink>
+      <PillLink href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`} icon={MailIcon}>
+        Tell us
+      </PillLink>
     </p>
   );
 }

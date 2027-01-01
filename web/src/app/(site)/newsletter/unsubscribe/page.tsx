@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PillLink } from "@/components/PillLink";
+import { MailIcon } from "@/components/icons";
 import { H1 } from "@/components/Browse";
 import { subscriberByToken } from "@/lib/newsletter";
 
@@ -28,7 +29,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
           <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft">
             You won&apos;t get any more emails from us. 
           </p>
-          <PillLink href="/newsletter" ask="Changed your mind?" className="mt-5">
+          <PillLink href="/newsletter" icon={MailIcon} ask="Changed your mind?" className="mt-5">
             Sign up again
           </PillLink>
         </>

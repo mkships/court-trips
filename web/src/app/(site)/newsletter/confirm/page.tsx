@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PillLink } from "@/components/PillLink";
+import { MailIcon } from "@/components/icons";
 import { H1 } from "@/components/Browse";
 import { subscriberByToken } from "@/lib/newsletter";
 
@@ -23,7 +24,7 @@ export default async function ConfirmPage({ searchParams }: { searchParams: Prom
             It may have been cut short by your email app. Copy the whole link from the email into your browser, or sign
             up again.
           </p>
-          <PillLink href="/newsletter" className="mt-5">
+          <PillLink href="/newsletter" icon={MailIcon} className="mt-5">
             Sign up again
           </PillLink>
         </>

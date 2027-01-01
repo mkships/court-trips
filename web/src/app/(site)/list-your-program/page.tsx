@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PillLink } from "@/components/PillLink";
+import { HelpIcon } from "@/components/icons";
 import { H1 } from "@/components/Browse";
 
 import { ListingForm } from "@/components/submit/ListingForm";
@@ -21,7 +22,7 @@ export default function ListYourProgramPage() {
           Tennis, pickleball or padel camps, clinics and getaways. It&apos;s free: players book with you directly and we
           never take a cut. We check every listing before it goes live.
         </p>
-        <PillLink href="/for-operators" className="mt-5">
+        <PillLink href="/for-operators" icon={HelpIcon} className="mt-5">
           How listing works
         </PillLink>
         <ListingForm siteKey={turnstileSiteKey()} turnstileAction={TURNSTILE_ACTION} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Court } from "@/components/Court";
 import { CountryFlag } from "@/components/CountryFlag";
+import { CourtTile } from "@/components/CourtTile";
 import { parseMax, searchHref, type SearchKey, type SearchValues } from "@/lib/filters";
 import { countryLabel } from "@/lib/country-info";
 import { money } from "@/lib/format";
@@ -53,6 +54,7 @@ export function SportPills({ sport, mode, values }: Common) {
     <nav aria-label="Sport" className="mt-8 flex flex-wrap gap-2">
       {SPORTS.map((s) => (
         <Link key={s} href={searchHref(s, mode, values, "operator")} aria-current={s === sport ? "page" : undefined} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
+          <CourtTile sport={s} className="h-4 w-6 rounded-[3px]" />
           {SPORT_NAMES[s]}
         </Link>
       ))}
@@ -115,6 +117,9 @@ export function FilterChips({ sport, mode, values, active }: Common & { active: 
         <li>
           <Link href={searchHref(sport, mode, {})} className={`px-3.5 py-1.5 text-[0.9375rem] ${BTN_GHOST}`}>
             Clear all
+            <svg viewBox="0 0 12 12" className="size-2.5" aria-hidden="true">
+              <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
           </Link>
         </li>
       )}
@@ -135,6 +140,9 @@ export function Empty({ sport, mode, values, active }: Common & { active: [Searc
                 <li key={key}>
                   <Link href={searchHref(sport, mode, values, key)} className={`px-4 py-2 text-[0.9375rem] ${BTN_OUTLINE}`}>
                     Without {key === "where" || key === "operator" ? value : key === "max" ? "a maximum price" : chipLabel(key, value).toLowerCase()}
+                    <svg viewBox="0 0 12 12" className="size-2.5" aria-hidden="true">
+                      <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    </svg>
                   </Link>
                 </li>
               ))}

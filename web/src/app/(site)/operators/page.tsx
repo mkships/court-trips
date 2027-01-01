@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LinkIcon } from "@/components/LinkIcon";
 import { PillLink } from "@/components/PillLink";
+import { PlusIcon } from "@/components/icons";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { OPERATOR_GRID, OperatorCard } from "@/components/Cards";
 import { getHomeData, getOperators } from "@/lib/db";
@@ -48,7 +50,7 @@ export default async function OperatorsPage({ searchParams }: Props) {
         </p>
         {/* for operators, so it's apart from the visitor's filters: across from them, or above them on a phone */}
         <div className="mt-6 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
-          <PillLink href="/for-operators" ask="Run trips yourself?" className="md:order-last">
+          <PillLink href="/for-operators" ask="Run trips yourself?" icon={PlusIcon} className="md:order-last">
             List them free
           </PillLink>
           <nav aria-label="Sport" className="flex flex-wrap gap-2">
@@ -59,6 +61,7 @@ export default async function OperatorsPage({ searchParams }: Props) {
                 aria-current={s === sport ? "page" : undefined}
                 className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}
               >
+                <LinkIcon sport={s} />
                 {s ? SPORT_NAMES[s as Sport] : "All sports"}
               </Link>
             ))}

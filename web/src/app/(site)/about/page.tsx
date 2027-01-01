@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LinkIcon } from "@/components/LinkIcon";
 import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { Stats } from "@/components/Stats";
-import { BookDirectIcon, CheckIcon, CompareIcon, CrossIcon, FindIcon, FlagIcon, PeopleIcon, SuitcaseIcon, TicketIcon } from "@/components/icons";
+import { BookDirectIcon, CheckIcon, CompareIcon, CrossIcon, FindIcon, FlagIcon, PencilIcon, PeopleIcon, SuitcaseIcon, TicketIcon } from "@/components/icons";
 import { getHomeData, getOperators } from "@/lib/db";
 import { breadcrumbs, organization } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
@@ -126,12 +127,13 @@ export default async function AboutPage() {
           {SPORTS.map((sport) => (
             <li key={sport}>
               <Link href={`/${sport}`} className={`h-12 px-6 ${BTN_OUTLINE}`}>
+                <LinkIcon sport={sport} />
                 {SPORT_NAMES[sport]} trips
               </Link>
             </li>
           ))}
         </ul>
-        <PillLink href="/list-your-program" ask="Run a trip yourself?">
+        <PillLink href="/list-your-program" ask="Run a trip yourself?" icon={PencilIcon}>
           Add it or correct it
         </PillLink>
       </section>

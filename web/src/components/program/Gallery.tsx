@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotosIcon } from "@/components/icons";
 import { SafeImage } from "@/components/SafeImage";
 import { useRef, useState } from "react";
 import { Court } from "@/components/Court";
@@ -55,6 +56,7 @@ export function Gallery({ photos, sport, title, alt }: { photos: string[]; sport
         )}
         {photos.length > 2 && (
           <button type="button" onClick={open} className={`absolute right-4 bottom-3 min-h-10 px-4 text-[0.875rem] shadow-sm ${BTN_OUTLINE}`}>
+            <PhotosIcon className="size-[1.125rem]" />
             See all {photos.length} photos
           </button>
         )}
@@ -80,6 +82,7 @@ export function Gallery({ photos, sport, title, alt }: { photos: string[]; sport
             onClick={open}
             className={`absolute right-4 bottom-4 px-4 py-2 text-[0.9375rem] shadow-sm ${BTN_OUTLINE}`}
           >
+            <PhotosIcon className="size-[1.125rem]" />
             See all {photos.length} photos
           </button>
         )}
