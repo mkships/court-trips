@@ -44,6 +44,7 @@ One JSON file per program in `harvest/out/<slug>.json`, in the same shape as an 
   - `price_min` / `price_max` are numbers in `currency` (ISO code).
   - `price_unit` is `per_person`, `per_person_sharing` or null.
   - Write add-on prices plainly in `price_notes` ("£395pp on top of a Mark Warner holiday").
+  - When the page says what the price leaves out, give it a sentence of its own in `price_notes` ("Flights and lunch not included."). The trip page turns that sentence into its "Not included" list (`web/src/lib/not-included.ts`).
 - **Values from the schema's option lists only:**
   - `category`: `camp`, `clinic` or `social_getaway`.
   - `level`: `beginner`, `intermediate`, `advanced`, `all levels`.

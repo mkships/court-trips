@@ -105,67 +105,11 @@ export function LevelIcon({ level, ...props }: IconProps & { level: readonly str
 
 // --- what's included -------------------------------------------------------------------------
 
-export function BedIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="6.5" y="9" width="5" height="3.5" rx="1.2" fill={fill(props.accent)} />
-      <path d="M3 18.5V6M3 12.5h18v6M21 15.5H3M13.5 12.5V9h5a2.5 2.5 0 0 1 2.5 2.5v1" />
-    </Icon>
-  );
-}
-
-export function MealIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12.5" r="4.2" fill={fill(props.accent)} />
-      <circle cx="12" cy="12.5" r="7" />
-      <path d="M2.5 4v4.5a1.5 1.5 0 0 0 3 0V4M4 9.8V20.5M21.5 4c-1.4.6-2 2.4-2 4.6V13h2V4Zm0 9v7.5" />
-    </Icon>
-  );
-}
-
-export function PlaneIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m10.5 13.5-6.7-2.6 1.6-1.6 8 .9 3.8-3.8a1.9 1.9 0 0 1 2.7 2.7l-3.8 3.8.9 8-1.6 1.6-2.6-6.7" fill={fill(props.accent)} />
-      <path d="m10.5 13.5-3.2 3.2-2.5-.4-1 1 3 1.5 1.5 3 1-1-.4-2.5 3.2-3.2" />
-    </Icon>
-  );
-}
-
 export function TicketIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M3.5 7.5h17V10a2 2 0 0 0 0 4v2.5h-17V14a2 2 0 0 0 0-4V7.5Z" fill={fill(props.accent)} />
       <path d="M14.5 8v1.5M14.5 11.25v1.5M14.5 14.5V16" />
-    </Icon>
-  );
-}
-
-export function VideoIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill={fill(props.accent)} />
-      <path d="m15.5 10.5 6-3.5v10l-6-3.5" />
-    </Icon>
-  );
-}
-
-export function TrophyIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M7 3.5h10v5a5 5 0 0 1-10 0v-5Z" fill={fill(props.accent)} />
-      <path d="M7 5.5H4.5v1.5A3.5 3.5 0 0 0 8 10.5M17 5.5h2.5v1.5a3.5 3.5 0 0 1-3.5 3.5M12 13.5v3.5M8.5 20.5h7l-1-3.5h-5l-1 3.5Z" />
-    </Icon>
-  );
-}
-
-export function DumbbellIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <rect x="4.5" y="7" width="3.5" height="10" rx="1.2" fill={fill(props.accent)} />
-      <rect x="16" y="7" width="3.5" height="10" rx="1.2" fill={fill(props.accent)} />
-      <path d="M8 12h8M4.5 9.5H2.5v5h2M19.5 9.5h2v5h-2" />
     </Icon>
   );
 }
@@ -196,25 +140,6 @@ export function CheckIcon(props: IconProps) {
       <path d="m8 12.3 2.7 2.7L16 9.7" />
     </Icon>
   );
-}
-
-// The icon for an inclusion as operators word it ("breakfast", "airport transfers"…).
-const INCLUDED: [RegExp, (p: IconProps) => ReactNode][] = [
-  [/accommodation|hotel|room|night|stay|villa/, BedIcon],
-  [/meal|breakfast|lunch|dinner|board|food|drink/, MealIcon],
-  [/transfer|airport|flight|transport/, PlaneIcon],
-  [/coach|lesson|training|clinic|session/, ClinicIcon],
-  [/court|fee|entry|ticket|pass/, TicketIcon],
-  [/video|analysis|film/, VideoIcon],
-  [/match|tournament|competition|social play/, TrophyIcon],
-  [/gym|fitness|spa|wellness|pool/, DumbbellIcon],
-  [/host|social|party|welcome|group/, PeopleIcon],
-];
-
-export function InclusionIcon({ item, ...props }: IconProps & { item: string }) {
-  const lower = item.toLowerCase();
-  const Match = INCLUDED.find(([re]) => re.test(lower))?.[1] ?? CheckIcon;
-  return <Match {...props} />;
 }
 
 // --- plain line icons for labels -------------------------------------------------------------

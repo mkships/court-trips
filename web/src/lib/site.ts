@@ -7,3 +7,6 @@ export function siteUrl() {
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   return new URL(vercel ? `https://${vercel}` : "http://localhost:3000");
 }
+
+// Where visitors can write to us. It's printed on public pages, so it must be an inbox someone reads.
+export const CONTACT_EMAIL = "hello@courttrips.com";
