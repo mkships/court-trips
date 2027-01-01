@@ -148,15 +148,13 @@ function FactBar({ facts }: { facts: Facts }) {
 
 type PillLink = MenuLink;
 
-// From laptops up three or more chips share the full width in even columns; one or two keep their own size.
-const CHIP_COLUMNS = "lg:grid lg:grid-cols-[repeat(auto-fit,minmax(13.5rem,1fr))] lg:*:*:w-full";
-
+// Each pill is as wide as its label, and the row wraps at the full width of the page.
 function Pills({ title, links }: { title: string; links: PillLink[] }) {
   if (links.length === 0) return null;
   return (
     <nav aria-label={title} className="mt-8">
       <h2 className="text-[0.8125rem] font-extrabold">{title}</h2>
-      <ul className={`mt-2.5 flex flex-wrap gap-2 ${links.length > 2 ? CHIP_COLUMNS : ""}`}>
+      <ul className="mt-2.5 flex flex-wrap gap-2">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
