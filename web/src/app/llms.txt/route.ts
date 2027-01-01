@@ -25,7 +25,7 @@ export async function GET() {
 
   const text = `# Court Trips
 
-> An independent directory of coached tennis, pickleball and padel holidays for adults: camps, clinics and getaways worldwide. Players book directly with the operator who runs the trip. Court Trips charges no fee and takes no commission.
+> An independent guide to coached tennis, pickleball and padel holidays for adults: camps, clinics and getaways worldwide. Players book directly with the operator who runs the trip. Court Trips charges no fee and takes no commission.
 
 Prices, dates and availability come from each operator and can change. Check the operator's own page, linked from every trip, before booking. Court Trips does not take bookings or payments.
 

@@ -8,10 +8,11 @@ decision changes, and date the change.
 
 - A **directory** of adult tennis, pickleball and padel trips (camps, clinics, getaways) and the places
   that host them. It lists and links out; it never takes a booking or a payment. The player pays the
-  operator. Live at https://courttrips.vercel.app (repo `mkships/court-trips`).
-- On the site, say what that means for the player rather than using the label: "you book directly
-  with the operators who run them". "Directory" is fine for operators and partners (/for-operators,
-  /list-your-program).
+  operator. Live at https://www.courttrips.com (repo `mkships/court-trips`).
+- **"Directory" is our internal word only** (owner, Jan 2027): it reads as a software-maker's term, and our
+  visitors are sports lovers and travellers. Anywhere they, search engines or AI assistants read, Court
+  Trips is "an independent **guide** to coached tennis, pickleball and padel trips", and "you book directly
+  with the operators who run them".
 - Even with affiliate commissions later it stays a directory, as Kayak stays metasearch: the booking
   happens on the other side.
 

@@ -37,7 +37,7 @@ export const organization = () => ({
   name: "Court Trips",
   url: abs("/"),
   logo: abs("/icons/icon-512.png"),
-  description: "An independent directory of coached tennis, pickleball and padel camps, clinics and getaways.",
+  description: "An independent guide to coached tennis, pickleball and padel camps, clinics and getaways.",
 });
 
 export const website = () => ({ "@context": "https://schema.org", "@type": "WebSite", name: "Court Trips", url: abs("/") });
