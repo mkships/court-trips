@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Money } from "@/components/Currency";
 import { SESSION_STATUS as STATUS, dateRange } from "@/lib/format";
 import type { ProgramDetail } from "@/lib/sports";
+import { datesPriced } from "@/lib/trip-facts";
 
 export function DateTable({ program, selected }: { program: ProgramDetail; selected: string | null }) {
   if (program.sessions.length === 0) {
     return <p className="max-w-[65ch] text-[1rem]">{program.scheduleNotes ?? "Dates on request."}</p>;
   }
   // no date has its own price: the line above the table says so once, and the column goes
-  const priced = program.sessions.some((s) => s.price != null);
+  const priced = datesPriced(program);
   return (
     <ul className="divide-y divide-rule border-y border-rule">
       {program.sessions.map((s) => {

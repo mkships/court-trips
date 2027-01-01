@@ -29,7 +29,7 @@ import { TripActions } from "@/components/Shortlist";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { tripFacts, type TripFact } from "@/lib/trip-facts";
+import { datesPriced, tripFacts, type TripFact } from "@/lib/trip-facts";
 import { H2, PILL, SUBSECTION } from "@/lib/ui";
 
 type Props = {
@@ -94,9 +94,9 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   const similar = similarTrips(program, listings, rates);
 
   const excluded = notIncluded(program);
-  const datesPriced = program.sessions.some((s) => s.price != null);
+  const pricedDates = datesPriced(program);
   const facts = tripFacts(program, session).map(({ kind, ...fact }) => ({ ...fact, icon: FACT_ICONS[kind] }));
-  const priced = program.priceMin != null || program.sessions.some((s) => s.price != null);
+  const priced = pricedDates || (program.priceMin != null && !!program.currency);
 
   // the way back up: the sport, then the sport in this country when that has a page of its own
   const place = program.country ? landingAt(landingHref({ kind: "place", sport, country: program.country }), listings) : null;
@@ -172,10 +172,10 @@ export default async function ProgramPage({ params, searchParams }: Props) {
               {/* the table lists bare amounts, so say what they cover: the operator's own notes if
                   there are any, else the price unit. When no date has its own price the table leaves
                   the column out, and this line says it once. */}
-              {program.sessions.length > 0 && (!datesPriced || program.priceNotes || program.priceUnit) && (
+              {program.sessions.length > 0 && (!pricedDates || program.priceNotes || program.priceUnit) && (
                 <p className="mb-3 max-w-[65ch] text-[0.9375rem] text-ink-soft">
-                  {!datesPriced && <span className="font-semibold text-ink">Price on request. </span>}
-                  {program.priceNotes ?? (datesPriced && program.priceUnit ? `Prices are ${PRICE_UNIT_NAMES[program.priceUnit]}.` : null)}
+                  {!pricedDates && <span className="font-semibold text-ink">Price on request. </span>}
+                  {program.priceNotes ?? (pricedDates && program.priceUnit ? `Prices are ${PRICE_UNIT_NAMES[program.priceUnit]}.` : null)}
                 </p>
               )}
               <DateTable program={program} selected={session?.start ?? null} />

@@ -41,3 +41,6 @@ export function tripFacts(
   }
   return facts;
 }
+
+// Whether any date has a price we can show. An amount saved without its currency doesn't count.
+export const datesPriced = (p: Pick<ProgramDetail, "sessions" | "currency">) => !!p.currency && p.sessions.some((s) => s.price != null);

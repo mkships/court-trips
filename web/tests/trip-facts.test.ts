@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tripFacts } from "@/lib/trip-facts";
+import { datesPriced, tripFacts } from "@/lib/trip-facts";
 
 const none = { coachingHours: null, ratio: null, accommodation: null, ratings: {}, surfaces: [] };
 const week = { start: "2027-04-17", end: "2027-04-24" };
@@ -28,5 +28,14 @@ describe("tripFacts", () => {
   });
   it("names the courts", () => {
     expect(text({ ratio: "8:1+", surfaces: ["Clay", "Hard"] })).toEqual(["8+ players per coach", "Clay and hard courts"]);
+  });
+});
+
+describe("datesPriced", () => {
+  const date = { ...week, status: "available" as const, bookingUrl: null };
+  it("needs an amount and its currency", () => {
+    expect(datesPriced({ currency: "USD", sessions: [{ ...date, price: null }, { ...date, price: 599 }] })).toBe(true);
+    expect(datesPriced({ currency: "USD", sessions: [{ ...date, price: null }] })).toBe(false);
+    expect(datesPriced({ currency: null, sessions: [{ ...date, price: 599 }] })).toBe(false);
   });
 });
