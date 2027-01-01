@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useTransition } from "react";
+import { PillLink } from "@/components/PillLink";
 import { H1 } from "@/components/Browse";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
-import { BTN_DARK, BTN_PRIMARY, CHOICE, LINK } from "@/lib/ui";
+import { BTN_DARK, BTN_PRIMARY, CHOICE } from "@/lib/ui";
 import { confirm, saveSports } from "../actions";
 
 const LEAD = "mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft";
@@ -88,12 +88,12 @@ export function ConfirmPanel(props: { token: string; confirmed: boolean; sports:
             {pending ? "Saving…" : "Save"}
           </button>
           {saved && (
-            <p role="status" className="text-[0.9375rem] font-semibold text-ok-ink">
-              Saved.{" "}
-              <Link href="/trips" className={`text-ink ${LINK}`}>
-                Browse trips
-              </Link>
-            </p>
+            <>
+              <p role="status" className="text-[0.9375rem] font-semibold text-ok-ink">
+                Saved.
+              </p>
+              <PillLink href="/trips">Browse trips</PillLink>
+            </>
           )}
         </div>
         {error && (

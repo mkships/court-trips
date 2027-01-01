@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER } from "@/components/Browse";
-import { OperatorCard, TripCard, VenueCard } from "@/components/Cards";
+import { OPERATOR_ITEM, OperatorCard, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { HomeHero } from "@/components/HomeHero";
 import { Illustration } from "@/components/Illustration";
@@ -16,7 +16,7 @@ import { MIN_TRIPS, formatSlug } from "@/lib/landing";
 import { SPORTS, SPORT_NAMES, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
-import { LINK, SECTION } from "@/lib/ui";
+import { SECTION } from "@/lib/ui";
 
 // The country count comes from the listings, so the description stays true as they change.
 export async function generateMetadata(): Promise<Metadata> {
@@ -145,9 +145,9 @@ export default async function Home() {
           key={row.key}
           title={row.title}
           action={
-            <Link href={row.href} className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href={row.href}>
               Show all {row.trips.length}
-            </Link>
+            </PillLink>
           }
         >
           {row.trips.slice(0, ROW_MAX).map((trip) => (
@@ -179,9 +179,9 @@ export default async function Home() {
           title="Resorts & clubs"
           intro="Places with courts on site, and the trips that run there."
           action={
-            <Link href="/resorts" className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href="/resorts">
               Show all
-            </Link>
+            </PillLink>
           }
         >
           {venues.slice(0, ROW_MAX).map((venue) => (
@@ -197,15 +197,15 @@ export default async function Home() {
           title="Operators"
           intro="The academies, coaches and tour operators who run the trips."
           action={
-            <Link href="/operators" className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href="/operators">
               Show all {operators.length}
-            </Link>
+            </PillLink>
           }
         >
           {operators.slice(0, ROW_MAX).map((operator) => {
             const mine = new Set(operator.programSlugs);
             return (
-              <li key={operator.slug} className={CAROUSEL_ITEM}>
+              <li key={operator.slug} className={OPERATOR_ITEM}>
                 <OperatorCard operator={operator} tiles={listings.filter((t) => mine.has(t.programSlug))} />
               </li>
             );

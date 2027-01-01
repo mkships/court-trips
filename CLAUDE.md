@@ -73,12 +73,32 @@ the admin tab is "Marketplaces & directories".
 - `web/src/app/icon1.png` (192px, rendered from the kit's `favicon-light.svg`) is there for Google, which wants an icon
   over 48px and doesn't list SVG as supported.
 
+## Operator profiles (Jan 2027)
+
+- Bios, bases, contact details, review links and logos live in `web/data/operators.json`, each with the page it was
+  read on. They come only from the operator's own website; what isn't there stays out, and the page shows initials
+  and no bio. A website or description saved in admin wins over the file's.
+- No "Verified" or "Claimed" badges. A review link is listed only when the operator links to it from its own site.
+- `npm run operators:logos` (on the Mac: the cloud can't reach operators' sites) downloads new logos and makes their
+  white copies; `-- --marks` gets the square icons; `-- --check` looks for each fact on its source page.
+- **Logos** (owner, 1 Jan 2027): cards show the logo on its own colour with no photo behind it, because the two
+  fight. In a line of text or a pill use `OperatorMark`, the square icon, never a shrunken wordmark. The moving row of
+  white logos sits in the footer, above the line over the small print. Active Away's two logos are files the owner
+  sent (`web/scripts/operators/supplied`).
+- An action is a labelled pill, not an underlined link (owner, 1 Jan 2027: underlined links look too basic); a link
+  inside a sentence stays underlined. Every pill carries the one cue that fits it (owner, same day): an arrow when it
+  opens another page ("Show all 12", "List them free"), an icon when it starts something else (search, filter, email,
+  photos, adding a date to the form), the sport's court or the country's flag when it names one, a dot for a state such as availability. Use `PillLink`.
+  Trip counts on cards sit top left.
+- An operator's meta description still comes from admin only, so the sourced bios changed no search listing.
+
 ## Page layout (Jan 2027)
 
 - One container for everything on a public page: `PAGE` in `web/src/lib/ui.ts`, 1320px of content, 1464px with its side padding (owner, 1 Jan 2027).
   Don't give a page or section a narrower one of its own (the newsletter's two confirmation pages are the exception).
 - Page headers use `web/src/components/PageHeader.tsx`: heading and introduction on the left (60%), a photo, facts
   or the sport pills on the right (40%), one stack below 1024px. Headings get no `max-w-[..ch]` cap; introductions stop at 70ch.
+  One pill under the introduction goes in `action`.
 - Every section starts with `SECTION` (56px above it on phones, 72px from laptops up) and uses `H2` for its heading, both in
   `ui.ts`; sections inside a column use `SUBSECTION`. The gaps had drifted to 40, 48, 56 and 64px (owner, 1 Jan 2027).
 - Trip cards carry as few labels as they can: the format only where the list mixes formats (`showFormat`), and the level

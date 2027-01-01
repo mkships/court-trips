@@ -254,3 +254,62 @@ export function ExternalIcon(props: IconProps) {
     </Icon>
   );
 }
+
+// --- how to reach an operator (operator pages) ---------------------------------------------------
+
+export function PhoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8.2 4H5.5A1.5 1.5 0 0 0 4 5.6 15.6 15.6 0 0 0 18.4 20a1.5 1.5 0 0 0 1.6-1.5v-2.7l-4-1.6-1.9 2a12.6 12.6 0 0 1-6.3-6.3l2-1.9L8.2 4Z" />
+    </Icon>
+  );
+}
+
+export function MailIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill={props.accent} />
+      <path d="m4 7.5 8 6 8-6" />
+    </Icon>
+  );
+}
+
+// --- what a pill does (PillLink) -----------------------------------------------------------------
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="10.5" cy="10.5" r="6.5" fill={fill(props.accent)} />
+      <path d="m15.4 15.4 5.1 5.1" />
+    </Icon>
+  );
+}
+
+export function FilterIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 7.5h17M3.5 16.5h17" />
+      <circle cx="15.5" cy="7.5" r="2.8" fill={fill(props.accent)} />
+      <circle cx="8.5" cy="16.5" r="2.8" fill={fill(props.accent)} />
+    </Icon>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" fill={fill(props.accent)} />
+      <path d="M12 8v8M8 12h8" />
+    </Icon>
+  );
+}
+
+export function PhotosIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <circle cx="15.5" cy="9.3" r="1.8" fill={fill(props.accent)} />
+      <path d="m3.8 16.5 4.7-4.7 7.4 7.4M13.6 16.9l2.4-2.4 4.3 3.7" />
+    </Icon>
+  );
+}

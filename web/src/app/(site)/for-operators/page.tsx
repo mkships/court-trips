@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { Emblem } from "@/components/Logo";
 import { LISTING_NEEDS } from "@/content/listing";
 import { getHomeData } from "@/lib/db";
 import { SURFACES } from "@/lib/surfaces";
 import { groupTrips } from "@/lib/tiles";
-import { BTN_PRIMARY, LINK, SECTION } from "@/lib/ui";
+import { BTN_PRIMARY, SECTION } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "For operators | Court Trips",
@@ -44,13 +45,13 @@ export default async function ForOperatorsPage() {
             Court Trips lists {trips} coached trips in {countries} countries. Add yours for free: players book with you
             directly and we never take a cut.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link href="/list-your-program" className={`h-14 px-7 text-[1.0625rem] ${BTN_PRIMARY}`}>
               List your program
             </Link>
-            <a href="#how" className="font-semibold underline decoration-white/40 decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-white">
+            <PillLink href="#how" dark className="h-14 px-7 text-[1.0625rem]">
               How it works
-            </a>
+            </PillLink>
           </div>
         </div>
         <div className="hidden items-center justify-center p-10 md:flex">
@@ -110,9 +111,7 @@ export default async function ForOperatorsPage() {
             dates or have one removed, send the form with the changes and we&apos;ll update it.
           </p>
           <p className="mt-4">
-            <Link href="/operators" className={LINK}>
-              See the operators on Court Trips
-            </Link>
+            <PillLink href="/operators">See the operators on Court Trips</PillLink>
           </p>
         </div>
       </section>

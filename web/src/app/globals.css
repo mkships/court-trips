@@ -95,6 +95,13 @@
   }
 }
 
+/* the operators' logos in the footer: two identical rows, moved by the length of one */
+@keyframes logos-along {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* the hero court's ball: appears once the lines are drawn, then hops on every shot (see Court Ball) */
 @keyframes ball-in {
   from {

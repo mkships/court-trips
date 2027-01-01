@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, CountryChips } from "@/components/Browse";
-import { OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
+import { OPERATOR_ITEM, OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
 import { HeaderPhoto, PageHeader } from "@/components/PageHeader";
-import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, PeopleIcon, TicketIcon } from "@/components/icons";
+import { BookDirectIcon, CompareIcon, FilterIcon, FindIcon, FlagIcon, PeopleIcon, SearchIcon, TicketIcon } from "@/components/icons";
 import { TripTable } from "@/components/TripTable";
 import { INTROS } from "@/content/landing";
 import { countryLabel, inCountry } from "@/lib/country-info";
@@ -37,7 +38,7 @@ import {
 import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type Listing, type Operator, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
-import { H2, LINK, LINK_QUIET, PILL, SECTION } from "@/lib/ui";
+import { H2, LINK_QUIET, PILL, SECTION } from "@/lib/ui";
 
 // The landing pages (src/lib/landing.ts): what a visitor from a search sees for "padel holidays in
 // Spain" or "pickleball camps". One template for all four kinds, so each has the same parts in the
@@ -156,10 +157,8 @@ function FactBar({ facts, counts }: { facts: Facts; counts: TripCounts }) {
   );
 }
 
-type PillLink = MenuLink;
-
 // Each pill is as wide as its label, and the row wraps at the full width of the page.
-function Pills({ title, links }: { title: string; links: PillLink[] }) {
+function Pills({ title, links }: { title: string; links: MenuLink[] }) {
   if (links.length === 0) return null;
   return (
     <nav aria-label={title} className={SECTION}>
@@ -181,7 +180,7 @@ function Pills({ title, links }: { title: string; links: PillLink[] }) {
 
 function SectionTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className={`${SECTION} flex flex-wrap items-end justify-between gap-x-6 gap-y-2`}>
+    <div className={`${SECTION} flex flex-wrap items-center justify-between gap-x-6 gap-y-3`}>
       <h2 className={H2}>{children}</h2>
       {action}
     </div>
@@ -293,9 +292,9 @@ export async function LandingPage({ page }: { page: Landing }) {
           title={`Resorts and clubs ${inCountry(country)}`}
           intro="Places with courts on site, and the trips that run there."
           action={
-            <Link href="/resorts" className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href="/resorts">
               All resorts and clubs
-            </Link>
+            </PillLink>
           }
         >
           {stays.slice(0, ROW_MAX).map((venue) => (
@@ -315,15 +314,15 @@ export async function LandingPage({ page }: { page: Landing }) {
           title="Who runs them"
           intro="The operators behind these trips. You book with them directly."
           action={
-            <Link href="/operators" className={`text-[0.9375rem] ${LINK}`}>
+            <PillLink href="/operators">
               All operators
-            </Link>
+            </PillLink>
           }
         >
           {runners.slice(0, ROW_MAX).map((operator) => {
             const mine = new Set(operator.programSlugs);
             return (
-              <li key={operator.slug} className={CAROUSEL_ITEM}>
+              <li key={operator.slug} className={OPERATOR_ITEM}>
                 <OperatorCard operator={operator} tiles={listings.filter((t) => mine.has(t.programSlug))} />
               </li>
             );
@@ -339,7 +338,7 @@ export async function LandingPage({ page }: { page: Landing }) {
 type Exists = (page: Landing) => boolean;
 
 // every country a sport has trips in: its own page where there is one, else the search
-function countryLinks(sport: Sport, listings: Listing[], exists: Exists, skip?: string): PillLink[] {
+function countryLinks(sport: Sport, listings: Listing[], exists: Exists, skip?: string): MenuLink[] {
   const mine = listings.filter((t) => t.sports.includes(sport) && t.country && t.country !== skip);
   return [...new Set(mine.map((t) => t.country!))]
     .map((country) => ({ country, count: programCount(mine.filter((t) => t.country === country)) }))
@@ -367,9 +366,9 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
             key={category}
             title={`${name} ${FORMAT_LABELS[category].toLowerCase()}`}
             action={
-              <Link href={href} className={`text-[0.9375rem] ${LINK}`}>
+              <PillLink href={href}>
                 Show all {trips.length}
-              </Link>
+              </PillLink>
             }
           >
             {trips.slice(0, ROW_MAX).map((trip) => (
@@ -381,9 +380,9 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
         );
       })}
       <p className="mt-10">
-        <Link href={searchHref(sport, "programs", {})} className={`text-[0.9375rem] ${LINK}`}>
+        <PillLink href={searchHref(sport, "programs", {})} icon={SearchIcon}>
           Search all {name.toLowerCase()} trips by month and level
-        </Link>
+        </PillLink>
       </p>
     </>
   );
@@ -406,9 +405,9 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
       <Pills title={`More ${name.toLowerCase()} trips`} links={[...others, { href: `/${sport}`, label: `All ${name.toLowerCase()}`, sport }]} />
       <SectionTitle
         action={
-          <Link href={searchHref(sport, "programs", { format: page.format })} className={`text-[0.9375rem] ${LINK}`}>
+          <PillLink href={searchHref(sport, "programs", { format: page.format })} icon={FilterIcon}>
             Filter by country, price and month
-          </Link>
+          </PillLink>
         }
       >
         {plural(trips.length, `${name.toLowerCase()} ${FORMAT_LABELS[page.format].toLowerCase().replace(/s$/, "")}`)}, soonest first
@@ -433,9 +432,9 @@ function PlacePage({ page, listings, trips, pages, operators }: PlacePageProps) 
     <>
       <SectionTitle
         action={
-          <Link href={searchHref(sport, "programs", { where: country })} className={`text-[0.9375rem] ${LINK}`}>
+          <PillLink href={searchHref(sport, "programs", { where: country })} icon={FilterIcon}>
             Filter by price, month and level
-          </Link>
+          </PillLink>
         }
       >
         {plural(trips.length, `${name.toLowerCase()} trip`)} {inCountry(country)}, soonest first
@@ -467,9 +466,9 @@ function DestinationPage({ page, tiles, pages, exists }: { page: Extract<Landing
           <section key={sport}>
             <SectionTitle
               action={
-                <Link href={exists(place) ? landingHref(place) : searchHref(sport, "programs", { where: country })} className={`text-[0.9375rem] ${LINK}`}>
+                <PillLink href={exists(place) ? landingHref(place) : searchHref(sport, "programs", { where: country })} icon={exists(place) ? undefined : FilterIcon}>
                   {exists(place) ? `More on ${SPORT_NAMES[sport].toLowerCase()} ${inCountry(country)}` : "Filter by month and level"}
-                </Link>
+                </PillLink>
               }
             >
               {plural(trips.length, `${SPORT_NAMES[sport].toLowerCase()} trip`)} {inCountry(country)}

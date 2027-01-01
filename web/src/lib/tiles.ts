@@ -62,3 +62,10 @@ export function coverPhoto(tiles: Listing[]) {
   const withPhotos = tiles.filter((t) => t.photos.length > 0);
   return (featuredTiles(withPhotos)[0] ?? withPhotos[0])?.photos[0];
 }
+
+// Where a set of trips runs: each country with its number of trips, busiest first, then soonest.
+export function busiestCountries(tiles: Listing[]) {
+  return [...new Set(tiles.map((t) => t.country).filter((c): c is string => !!c))]
+    .map((country) => ({ country, trips: programCount(tiles.filter((t) => t.country === country)) }))
+    .sort((a, b) => b.trips - a.trips);
+}

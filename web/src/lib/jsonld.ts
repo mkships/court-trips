@@ -171,8 +171,8 @@ const courtName = (c: Venue["courts"][number]) =>
     .join(" ")
     .replace(/^./, (ch) => ch.toUpperCase());
 
-// An operator, with the sports of its listed trips.
-export function operatorData(operator: Operator, sports: Sport[]) {
+// An operator, with the sports of its listed trips. `logo` is the path of its logo, when we have one.
+export function operatorData(operator: Operator, sports: Sport[], logo?: string) {
   const page = abs(`/operators/${operator.slug}`);
   return {
     "@context": "https://schema.org",
@@ -181,6 +181,7 @@ export function operatorData(operator: Operator, sports: Sport[]) {
     description: operator.description ?? undefined,
     url: page,
     sameAs: operator.website || undefined,
+    logo: logo ? abs(logo) : undefined,
     knowsAbout: sports.map((s) => SPORT_NAMES[s]),
   };
 }
