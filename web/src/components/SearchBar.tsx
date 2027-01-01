@@ -163,6 +163,8 @@ export function SearchBar({ mode, sport, tiles, venues, initial = {}, placement 
       }`}
     >
       <input type="hidden" name="sport" value={sport} />
+      {/* chosen outside the bar (price, operator, order), so a new search keeps them */}
+      {(["max", "operator", "sort"] as const).map((key) => mode === "programs" && values[key] && <input key={key} type="hidden" name={key} value={values[key]} />)}
       {fields.map((f) => values[f.key] && f.key !== "where" && <input key={f.key} type="hidden" name={f.key} value={values[f.key]} />)}
 
       {fields.map((f, i) => {

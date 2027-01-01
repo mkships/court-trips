@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, lt, sql, type SQL } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db as maybeDb } from "@/db";
 import { organizations, photos, programs, ratings, sessions, venues, type PendingChanges } from "@/db/schema";
@@ -25,6 +25,9 @@ const programIsPublic = and(inArray(programs.status, ["active", "sold_out"]), eq
 const venueIsPublic = and(eq(venues.status, "active"), eq(venues.needsReview, false));
 // Only dates that haven't started yet are bookable.
 const upcoming = gte(sessions.startDate, sql`current_date`);
+// Dates that have started but not ended. They can't be booked, so they get no tile, but they still
+// count as upcoming in the headline numbers (src/lib/counts.ts).
+const inProgress = and(lt(sessions.startDate, sql`current_date`), gte(sessions.endDate, sql`current_date`));
 
 const placeOf = (r: { cityRegion: string | null; country: string }) => r.cityRegion || r.country;
 const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
@@ -39,7 +42,7 @@ const photoPaths = (owner: typeof photos.programId | typeof photos.venueId, id: 
 
 // One tile per upcoming session, each with its own price and availability; a program with no upcoming
 // dates (seasonal, on request) gets one undated tile. Soonest first, undated last.
-async function queryTiles(): Promise<Listing[]> {
+async function queryTiles(dates: SQL | undefined = upcoming): Promise<Listing[]> {
   const rows = await database()
     .select({
       slug: programs.slug,
@@ -64,7 +67,7 @@ async function queryTiles(): Promise<Listing[]> {
     })
     .from(programs)
     .leftJoin(venues, and(eq(venues.id, programs.venueId), venueIsPublic))
-    .leftJoin(sessions, and(eq(sessions.programId, programs.id), upcoming))
+    .leftJoin(sessions, and(eq(sessions.programId, programs.id), dates))
     .where(programIsPublic)
     .orderBy(sql`${sessions.startDate} asc nulls last`, asc(programs.slug));
 
@@ -221,6 +224,9 @@ export const getHomeData = unstable_cache(
   ["home-data"],
   CACHE,
 );
+
+// The dates in progress today, as tiles. Only for counting: everything else shows bookable dates.
+export const getUnderway = unstable_cache(async () => (await queryTiles(inProgress)).filter((t) => t.start), ["underway"], CACHE);
 
 export const getProgram = unstable_cache(queryProgram, ["program"], CACHE);
 

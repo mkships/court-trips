@@ -8,9 +8,9 @@ import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { Stats } from "@/components/Stats";
-import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
-import { continentOf } from "@/lib/country-info";
-import { getHomeData, getOperators } from "@/lib/db";
+import { BookDirectIcon, CompareIcon, FindIcon, SuitcaseIcon } from "@/components/icons";
+import { tripCounts } from "@/lib/counts";
+import { getHomeData, getOperators, getUnderway } from "@/lib/db";
 import { organization, website } from "@/lib/jsonld";
 import { MIN_TRIPS, formatSlug } from "@/lib/landing";
 import { SPORTS, SPORT_NAMES, type Sport, type Trip } from "@/lib/sports";
@@ -67,7 +67,7 @@ function showcase(trips: Trip[]): Row[] {
   });
 }
 
-// The headline numbers are rounded down to a figure that stays true as listings come and go:
+// The description's country count is rounded down to a figure that stays true as listings come and go:
 // 105 reads "100+", 28 reads "25+". Under ten is shown as it is.
 function atLeast(n: number) {
   if (n < 10) return String(n);
@@ -94,11 +94,10 @@ const POINTS = [
 ];
 
 export default async function Home() {
-  const [{ stats, listings, venues }, operators] = await Promise.all([getHomeData(), getOperators()]);
+  const [{ stats, listings, venues }, operators, underway] = await Promise.all([getHomeData(), getOperators(), getUnderway()]);
   const trips = groupTrips(listings);
   const rows = showcase(trips);
-  const countries = new Set(listings.map((l) => l.country).filter(Boolean));
-  const continents = new Set([...countries].map(continentOf).filter(Boolean)).size;
+  const counts = tripCounts(listings, underway);
 
   return (
     <main className={CONTAINER}>
@@ -119,9 +118,9 @@ export default async function Home() {
             <Stats
               className="mt-6 xl:mt-9"
               items={[
-                { icon: SuitcaseIcon, value: atLeast(trips.length), label: "trips" },
-                { icon: FlagIcon, value: atLeast(countries.size), label: "countries" },
-                { icon: GlobeIcon, value: continents, label: continents === 1 ? "continent" : "continents" },
+                { icon: SuitcaseIcon, value: counts.trips, label: "trips" },
+                { icon: CompareIcon, value: counts.dates, label: "upcoming dates" },
+                { icon: BookDirectIcon, value: operators.length, label: "operators" },
               ]}
             />
           </div>
