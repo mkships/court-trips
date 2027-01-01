@@ -61,23 +61,23 @@ export default async function AboutPage() {
       <JsonLd data={[breadcrumbs(CRUMBS), organization()]} />
       <Crumbs crumbs={CRUMBS} />
 
-      <div className="mt-5 grid items-center gap-8 rounded-3xl bg-warm px-6 py-9 sm:px-10 sm:py-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+      <div className="mt-5 grid items-center gap-8 rounded-3xl bg-warm px-6 py-9 sm:px-10 sm:py-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div>
-          <h1 className={`max-w-[18ch] ${H1}`}>For people who travel to play</h1>
-          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft">
+          <h1 className={`max-w-[18ch] ${H1} xl:text-[4.5rem]`}>For people who travel to play</h1>
+          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-pretty text-ink-soft xl:mt-6 xl:text-[1.25rem]">
             Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
             run them.
           </p>
-          <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
+          <dl className="mt-7 flex flex-wrap gap-x-10 xl:mt-9 xl:gap-x-14 gap-y-4">
             {facts.map(([value, label]) => (
               <div key={label} className="flex flex-col-reverse">
                 <dt className="text-[0.9375rem] text-ink-soft">{label}</dt>
-                <dd className="text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums">{value}</dd>
+                <dd className="text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums xl:text-[2.5rem]">{value}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <Illustration eager className="mx-auto h-auto w-[220px] md:w-[320px]" />
+        <Illustration eager className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[440px]" />
       </div>
 
       <section aria-labelledby="how" className="mt-16">
