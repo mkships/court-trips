@@ -6,6 +6,7 @@ import { CategoryIcon } from "@/components/icons";
 import { OperatorPanel } from "@/components/OperatorLogo";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
+import { countryLabel } from "@/lib/country-info";
 import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
 import { tripAlt, venueAlt } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Listing, type Operator, type Sport, type Trip, type TripDate, type Venue } from "@/lib/sports";
@@ -146,7 +147,7 @@ export const OPERATOR_ITEM = "w-[80%] shrink-0 snap-start sm:w-[calc((100%-1.25r
 // An operator: their logo on its own colour, how many trips they run, what they coach and where.
 // No photo, because its colours fight with the logo's.
 export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: Listing[] }) {
-  const countries = busiestCountries(tiles).map((c) => c.country);
+  const countries = busiestCountries(tiles).map((c) => countryLabel(c.country));
   const shown = namedCountries(countries);
   const more = countries.length - shown.length;
   const sports = SPORTS.filter((s) => tiles.some((t) => t.sports.includes(s)));
