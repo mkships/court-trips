@@ -7,6 +7,7 @@ import { OperatorPanel } from "@/components/OperatorLogo";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
 import { countryLabel } from "@/lib/country-info";
+import { CompareBox, SaveHeart } from "@/components/Shortlist";
 import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
 import { tripAlt, venueAlt } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Listing, type Operator, type Sport, type Trip, type TripDate, type Venue } from "@/lib/sports";
@@ -32,7 +33,7 @@ export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
   const waitlist = !soldOut && trip.dates.length > 0 && trip.dates.every((d) => d.status !== "available");
 
   return (
-    <article>
+    <article className="relative">
       <Link href={tileHref(trip)} className="group block">
         <Photo
           src={trip.photos[0]}
@@ -57,10 +58,19 @@ export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
         <p className={`truncate text-[0.9375rem] text-ink-soft ${NAME}`} title={trip.title}>
           {trip.title}
         </p>
-        <p className="mt-1 text-[0.9375rem] font-semibold">
+        {/* room on the right for the Compare box */}
+        <p className="mt-1 truncate pr-24 text-[0.9375rem] font-semibold">
           {trip.priceFrom != null && trip.currency ? <Money amount={trip.priceFrom} currency={trip.currency} prefix="From" /> : "Price on request"}
         </p>
       </Link>
+      {/* buttons can't sit inside the card's link, so they're laid over it: the heart on the photo's
+          corner, and Compare on the price line (pulled up by its own height) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[20/19]">
+        <SaveHeart slug={trip.programSlug} title={trip.title} className="pointer-events-auto absolute right-3 bottom-3" />
+      </div>
+      <div className="relative">
+        <CompareBox slug={trip.programSlug} title={trip.title} className="absolute right-0 bottom-0" />
+      </div>
       <DateRail trip={trip} />
     </article>
   );

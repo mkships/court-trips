@@ -13,13 +13,15 @@ type Props = {
   ask?: string;
   icon?: ComponentType<{ className?: string; accent?: string }>;
   dark?: boolean;
+  /** read out instead of the text, where several pills on a page say the same thing */
+  label?: string;
   className?: string;
 };
 
 const DARK =
   "inline-flex items-center justify-center gap-2 rounded-full border border-white/35 font-semibold text-white transition-colors hover:border-white hover:bg-white/10";
 
-export function PillLink({ href, children, ask, icon: Cue, dark = false, className = "" }: Props) {
+export function PillLink({ href, children, ask, icon: Cue, dark = false, label, className = "" }: Props) {
   const onPage = href.startsWith("#"); // its arrow points down the page
   const inside = (
     <>
@@ -47,11 +49,11 @@ export function PillLink({ href, children, ask, icon: Cue, dark = false, classNa
   const style = `group/pill min-h-10 px-4 py-2 text-left text-[0.9375rem] leading-tight ${dark ? DARK : `text-ink ${BTN_OUTLINE}`} ${className}`;
   // an email or a place on this page isn't a route
   return onPage || href.startsWith("mailto:") ? (
-    <a href={href} className={style}>
+    <a href={href} className={style} aria-label={label}>
       {inside}
     </a>
   ) : (
-    <Link href={href} className={style}>
+    <Link href={href} className={style} aria-label={label}>
       {inside}
     </Link>
   );

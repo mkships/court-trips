@@ -133,6 +133,15 @@ export function CrossIcon(props: IconProps) {
   );
 }
 
+// filled when the trip is saved, so its colour comes from `accent`
+export function HeartIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 20s-7.8-4.6-7.8-10.3A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.8 2.5C19.8 15.4 12 20 12 20Z" fill={props.accent ?? "none"} />
+    </Icon>
+  );
+}
+
 export function CheckIcon(props: IconProps) {
   return (
     <Icon {...props}>

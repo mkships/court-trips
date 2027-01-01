@@ -3,7 +3,7 @@ import { PillLink } from "@/components/PillLink";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
 import { OperatorMark } from "@/components/OperatorMark";
 import { ListedPrice, Money } from "@/components/Currency";
-import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, nights } from "@/lib/format";
+import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, tripLength } from "@/lib/format";
 import { BTN_PRIMARY, PILL } from "@/lib/ui";
 import type { ProgramDetail } from "@/lib/sports";
 
@@ -26,14 +26,6 @@ const goHref = (program: ProgramDetail, session: Session) =>
 function price(program: ProgramDetail, session: Session) {
   const amount = session?.price ?? program.priceMin;
   return amount != null && program.currency ? { amount, currency: program.currency } : null;
-}
-
-// "3 nights" for stays, "1 day" or "3 days" otherwise
-function length(program: ProgramDetail, s: NonNullable<Session>) {
-  const n = nights(s.start, s.end);
-  const stays = program.accommodation && program.accommodation !== "self_arranged" && program.accommodation !== "not_included";
-  if (stays && n > 0) return `${n} ${n === 1 ? "night" : "nights"}`;
-  return `${n + 1} ${n === 0 ? "day" : "days"}`;
 }
 
 function SummaryRow({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
@@ -77,9 +69,15 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
                     href={`?date=${s.start}`}
                     scroll={false}
                     aria-current={on ? "true" : undefined}
-                    className={`px-3.5 py-1.5 text-[0.9375rem] font-medium ${PILL} ${s.status === "sold_out" ? "line-through decoration-1" : ""}`}
+                    title={STATUS[s.status].label}
+                    className={`px-3.5 py-1.5 text-[0.9375rem] ${PILL} ${s.status === "sold_out" ? "text-ink-soft" : ""}`}
                   >
-                    {dateRange({ start: s.start, end: s.end, scheduleNotes: null })}
+                    {/* the same dots as the date list beside the card; the sold-out grey needs lightening on a selected (ink) pill */}
+                    <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${on && s.status === "sold_out" ? "bg-white/50" : STATUS[s.status].dot}`} />
+                    <span className={s.status === "sold_out" ? "line-through decoration-1" : ""}>
+                      {dateRange({ start: s.start, end: s.end, scheduleNotes: null })}
+                    </span>
+                    <span className="sr-only">, {STATUS[s.status].label}</span>
                   </Link>
                 </li>
               );
@@ -103,7 +101,7 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
               {dateRange({ start: session.start, end: session.end, scheduleNotes: null })}
             </SummaryRow>
             <SummaryRow icon={<MoonIcon />} label="Length">
-              {length(program, session)}
+              {tripLength(program.accommodation, session)}
             </SummaryRow>
             <SummaryRow icon={<span className={`m-[5px] block size-2.5 rounded-full ${STATUS[session.status].dot}`} />} label="Availability">
               {STATUS[session.status].label}
