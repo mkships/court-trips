@@ -13,7 +13,7 @@ import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
 import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, placeLabel } from "@/lib/format";
 import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
-import { breadcrumbs, tripEvents, type Crumb } from "@/lib/jsonld";
+import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { RatingBadges } from "@/components/Ratings";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
@@ -76,7 +76,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
     <>
       <main className={CONTAINER}>
         <JsonLd data={breadcrumbs([...trail, { name: program.title, href: `/programs/${program.slug}` }])} />
-        {program.sessions.length > 0 && <JsonLd data={tripEvents(program)} />}
+        <JsonLd data={tripData(program)} />
         <Crumbs crumbs={trail} trail />
         <h1 className={`mt-3 max-w-[22ch] ${H1}`}>
           {program.title}

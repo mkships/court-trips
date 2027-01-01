@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { CheckIcon, ExternalIcon, PinIcon } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
 import { Gallery } from "@/components/program/Gallery";
 import { RatingBadges } from "@/components/Ratings";
 import { getHomeData, getVenue } from "@/lib/db";
 import { hostOf, placeLabel } from "@/lib/format";
+import { venueData } from "@/lib/jsonld";
 import { SPORT_NAMES, type Sport, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
 import { groupTrips } from "@/lib/tiles";
@@ -52,6 +54,7 @@ export default async function VenuePage({ params }: Props) {
 
   return (
     <main className={CONTAINER}>
+      <JsonLd data={venueData(venue)} />
       <Link href="/resorts" className={`inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK_QUIET}`}>
         <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
           <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

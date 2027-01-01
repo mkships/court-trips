@@ -92,6 +92,7 @@ export type ProgramDetail = {
   // the operator's page (/operators/slug); null when it has none
   operatorSlug: string | null;
   operatorRatings: Rating[];
+  operatorWebsite: string | null;
   // the marketplace it's booked through, when it can't be booked with the operator directly
   soldThrough: string | null;
   description: string;

@@ -1,5 +1,6 @@
+import { countryCode } from "@/lib/country-info";
 import { siteUrl } from "@/lib/site";
-import type { ProgramDetail } from "@/lib/sports";
+import { SPORT_NAMES, type Operator, type ProgramDetail, type Sport, type Venue } from "@/lib/sports";
 
 // Structured data (schema.org, as JSON-LD): the same facts a page shows, in the form search engines
 // read to draw breadcrumbs, dates and prices under a result. Each function returns one object for
@@ -38,8 +39,34 @@ const AVAILABILITY = { available: "InStock", waitlist: "LimitedAvailability", so
 // a search engine reads a handful of dates, not a season's worth
 const MAX_EVENTS = 10;
 
-// One event per upcoming set of dates of a trip. A trip with no dates yet has nothing to say here.
-export function tripEvents(program: ProgramDetail) {
+const address = ({ place, country }: { place: string | null; country: string | null }) => ({
+  "@type": "PostalAddress",
+  // a listing with no town has its country as its place
+  addressLocality: place && place !== country ? place : undefined,
+  addressCountry: countryCode(country) ?? country ?? undefined,
+});
+
+const placeOf = (program: ProgramDetail) => ({
+  "@type": "Place",
+  name: program.venueName ?? program.place ?? program.country ?? program.title,
+  address: address(program),
+});
+
+const operatorOf = (program: ProgramDetail) => ({
+  "@type": "Organization",
+  name: program.organizer,
+  url: program.operatorWebsite ?? (program.operatorSlug ? abs(`/operators/${program.operatorSlug}`) : undefined),
+});
+
+// A trip: one event per upcoming set of dates, or a single TouristTrip when its dates aren't announced
+// (an Event must have a start date).
+export function tripData(program: ProgramDetail) {
+  return program.sessions.length > 0 ? tripEvents(program) : [undatedTrip(program)];
+}
+
+const images = (photos: string[]) => (photos.length ? photos.slice(0, 3).map((p) => abs(p)) : undefined);
+
+function tripEvents(program: ProgramDetail) {
   const url = abs(`/programs/${program.slug}`);
   return program.sessions.slice(0, MAX_EVENTS).map((s) => ({
     "@context": "https://schema.org",
@@ -51,27 +78,98 @@ export function tripEvents(program: ProgramDetail) {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus: "https://schema.org/EventScheduled",
     url: `${url}?date=${s.start}`,
-    image: program.photos.length ? program.photos.slice(0, 3).map((p) => abs(p)) : undefined,
-    location: {
-      "@type": "Place",
-      name: program.venueName ?? program.place ?? program.country ?? program.title,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: program.place ?? undefined,
-        addressCountry: program.country ?? undefined,
-      },
+    image: images(program.photos),
+    location: placeOf(program),
+    organizer: operatorOf(program),
+    offers: {
+      "@type": "Offer",
+      // left out when the operator gives its price on request
+      ...(s.price != null && program.currency ? { price: s.price, priceCurrency: program.currency } : {}),
+      availability: `https://schema.org/${AVAILABILITY[s.status]}`,
+      // the operator takes the booking; this page is where the offer is described and linked from
+      url,
     },
-    organizer: { "@type": "Organization", name: program.organizer },
+  }));
+}
+
+// TouristTrip has no location or organizer of its own: schema.org's names for them are itinerary and
+// provider. With no dates there's no availability to state, and the price is the operator's usual range.
+function undatedTrip(program: ProgramDetail) {
+  const url = abs(`/programs/${program.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: program.title,
+    description: program.description || undefined,
+    url,
+    image: images(program.photos),
+    itinerary: placeOf(program),
+    provider: operatorOf(program),
     offers:
-      s.price != null && program.currency
+      program.priceMin != null && program.currency
         ? {
-            "@type": "Offer",
-            price: s.price,
+            "@type": "AggregateOffer",
+            lowPrice: program.priceMin,
+            highPrice: program.priceMax ?? undefined,
             priceCurrency: program.currency,
-            availability: `https://schema.org/${AVAILABILITY[s.status]}`,
-            // the operator takes the booking; this page is where the offer is described and linked from
             url,
           }
         : undefined,
-  }));
+  };
+}
+
+// Every one of these is a LocalBusiness, which is what gives a venue an address and facilities.
+const VENUE_TYPES: Record<Venue["kind"], string | string[]> = {
+  resort: ["Resort", "SportsActivityLocation"],
+  hotel: ["Hotel", "SportsActivityLocation"],
+  club: "SportsActivityLocation",
+  academy: "SportsActivityLocation",
+};
+
+// A resort, hotel, club or academy: where it is, its courts and what's on site. Ratings stay out:
+// search engines don't accept ones collected from other sites.
+export function venueData(venue: Venue) {
+  const page = abs(`/resorts/${venue.slug}`);
+  const stays = venue.kind === "resort" || venue.kind === "hotel";
+  return {
+    "@context": "https://schema.org",
+    "@type": VENUE_TYPES[venue.kind],
+    name: venue.name,
+    description: venue.description ?? undefined,
+    url: venue.website || page,
+    mainEntityOfPage: page,
+    image: images(venue.photos),
+    address: address(venue),
+    starRating: stays && venue.stars ? { "@type": "Rating", ratingValue: venue.stars } : undefined,
+    amenityFeature: [
+      ...venue.courts.map((c) => ({
+        "@type": "LocationFeatureSpecification",
+        name: courtName(c),
+        // how many, where the venue says
+        value: c.count ?? true,
+      })),
+      ...venue.amenities.map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+    ],
+  };
+}
+
+// "Indoor clay tennis courts"
+const courtName = (c: Venue["courts"][number]) =>
+  [c.indoor ? "indoor" : null, c.surface?.toLowerCase(), c.sport, "courts"]
+    .filter(Boolean)
+    .join(" ")
+    .replace(/^./, (ch) => ch.toUpperCase());
+
+// An operator, with the sports of its listed trips.
+export function operatorData(operator: Operator, sports: Sport[]) {
+  const page = abs(`/operators/${operator.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: operator.name,
+    description: operator.description ?? undefined,
+    url: operator.website || page,
+    mainEntityOfPage: page,
+    knowsAbout: sports.map((s) => SPORT_NAMES[s]),
+  };
 }

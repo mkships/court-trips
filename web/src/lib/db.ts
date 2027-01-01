@@ -133,21 +133,23 @@ async function queryProgram(slug: string): Promise<ProgramDetail | null> {
     where: and(programIsPublic, eq(programs.slug, slug)),
     with: {
       venue: { columns: { slug: true, status: true, needsReview: true } },
-      operator: { columns: { slug: true, kind: true, status: true }, with: { ratings: { orderBy: (r, { asc }) => asc(r.source) } } },
+      operator: { columns: { slug: true, kind: true, status: true, website: true }, with: { ratings: { orderBy: (r, { asc }) => asc(r.source) } } },
       soldThrough: { columns: { name: true } },
       sessions: { where: upcoming, orderBy: (s, { asc }) => asc(s.startDate) },
       photos: { orderBy: (ph, { asc }) => asc(ph.position) },
     },
   });
   if (!p) return null;
+  // a public listing makes its operator's page public too
+  const operator = p.operator?.kind === "operator" && p.operator.status === "active" ? p.operator : null;
   const venueShown = p.venue && p.venue.status === "active" && !p.venue.needsReview;
   return {
     slug: p.slug,
     title: p.title,
     organizer: p.organizer,
-    // a public listing makes its operator's page public too
-    operatorSlug: p.operator?.kind === "operator" && p.operator.status === "active" ? p.operator.slug : null,
-    operatorRatings: p.operator?.kind === "operator" && p.operator.status === "active" ? p.operator.ratings.map(ratingOf) : [],
+    operatorSlug: operator?.slug ?? null,
+    operatorRatings: operator?.ratings.map(ratingOf) ?? [],
+    operatorWebsite: operator?.website || null,
     soldThrough: p.soldThrough?.name ?? null,
     description: p.description ?? "",
     coaches: p.coaches,

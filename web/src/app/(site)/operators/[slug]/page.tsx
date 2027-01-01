@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { ExternalIcon } from "@/components/icons";
+import { JsonLd } from "@/components/JsonLd";
 import { RatingBadges } from "@/components/Ratings";
 import { getHomeData, getOperator, getOperators } from "@/lib/db";
+import { operatorData } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
 import { LINK, LINK_QUIET } from "@/lib/ui";
@@ -50,6 +52,7 @@ export default async function OperatorPage({ params }: Props) {
 
   return (
       <main className={CONTAINER}>
+        <JsonLd data={operatorData(operator, sports)} />
         <Link href="/operators" className={`inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK_QUIET}`}>
           <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
             <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
