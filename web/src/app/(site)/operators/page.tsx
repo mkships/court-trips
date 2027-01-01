@@ -5,6 +5,7 @@ import { OperatorCard, TILE_GRID } from "@/components/Cards";
 import { getHomeData, getOperators } from "@/lib/db";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
+import { coverPhoto } from "@/lib/tiles";
 import { LINK, PILL } from "@/lib/ui";
 
 type Props = { searchParams: Promise<{ sport?: string }> };
@@ -12,10 +13,15 @@ type Props = { searchParams: Promise<{ sport?: string }> };
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { sport: raw } = await searchParams;
   const sport = SPORTS.find((s) => s === raw);
+  const title = withBrand(`${sport ? `${SPORT_NAMES[sport]} trip` : "Tennis, pickleball and padel trip"} operators`);
+  const description = "The academies, coaches, resorts and tour operators behind the tennis, pickleball and padel trips on Court Trips.";
+  const { listings } = await getHomeData();
+  const photo = coverPhoto(sport ? listings.filter((t) => t.sports.includes(sport)) : listings);
   return {
-    title: withBrand(`${sport ? `${SPORT_NAMES[sport]} trip` : "Tennis, pickleball and padel trip"} operators`),
-    description: "The academies, coaches, resorts and tour operators behind the tennis, pickleball and padel trips on Court Trips.",
+    title,
+    description,
     alternates: { canonical: sport ? `/operators?sport=${sport}` : "/operators" },
+    openGraph: { title, description, images: [photo ?? "/opengraph-image"] },
   };
 }
 

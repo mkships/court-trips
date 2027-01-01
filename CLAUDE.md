@@ -64,6 +64,9 @@ the admin tab is "Marketplaces & directories".
 - A sport in a country gets its own page from **two** trips; formats and country hubs still need three.
 - Trips without dates are described as a TouristTrip, not an Event (Google needs a start date). Unknown
   prices are left out of structured data. Google and Tripadvisor ratings stay out of it too.
+- A date whose price is on request has no `offers`. A venue's or operator's `url` is its Court Trips page; its own
+  site goes in `sameAs`.
+- A trip page shows "checked on" only when nothing the harvest found is waiting for review, so some have no date.
 - Titles stay within 60 characters and say a place once; the "| Court Trips" is dropped before the town.
 - Photo alt text names the trip or venue, not what's in the frame, because nobody has captioned the photos.
 - Landing and operator pages share a real trip photo in link previews; the illustration is the fallback.

@@ -6,6 +6,15 @@ import type { ProgramDetail } from "@/lib/sports";
 const raleigh = { place: "Raleigh, North Carolina", country: "United States" };
 
 describe("placedTitle", () => {
+  it("shortens a name that is too long by itself", () => {
+    expect(placedTitle("Engage two-day intermediate pickleball camp in Medfield, Massachusetts", { place: "Medfield, Massachusetts", country: "United States" })).toBe(
+      "Engage two-day intermediate pickleball camp in Medfield",
+    );
+    const laToc = placedTitle("Pickleball clinic week at Sandals La Toc with Mary Helen Atkins and Jodie Merrill", { place: "Castries", country: "Saint Lucia" });
+    expect(laToc).toMatch(/^Pickleball clinic week at Sandals La Toc, /);
+    expect(laToc.length).toBeLessThanOrEqual(60);
+  });
+
   it("adds the place to a name that doesn't say it", () => {
     expect(placedTitle("Sani Resort", { place: "Kassandra, Halkidiki", country: "Greece" })).toBe("Sani Resort, Kassandra, Halkidiki, Greece | Court Trips");
   });

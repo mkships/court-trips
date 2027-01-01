@@ -9,8 +9,6 @@ export const revalidate = 3600;
 
 // /llms.txt (llmstxt.org): a short guide to the site for AI assistants, in Markdown. Built from the
 // live listings like the landing pages it links to, so it never names a page that isn't there.
-const KEY_DESTINATIONS = 12;
-const KEY_PLACES = 12;
 
 export async function GET() {
   const [{ listings, venues }, operators] = await Promise.all([getHomeData(), getOperators()]);
@@ -37,13 +35,12 @@ ${pages.filter((p) => p.kind === "sport" || p.kind === "format").map(landing).jo
 
 ## Destinations
 
-${busiest("destination", listings, pages).slice(0, KEY_DESTINATIONS).map(({ page }) => landing(page)).join("\n")}
+${busiest("destination", listings, pages).map(({ page }) => landing(page)).join("\n")}
 ${link("All destinations", "/destinations", "every country with a trip")}
 
 ## Sports by country
 
 ${busiest("place", listings, pages)
-  .slice(0, KEY_PLACES)
   .map(({ page }) => link(`${SPORT_NAMES[page.sport]} ${inCountry(page.country)}`, landingHref(page), trips(page)))
   .join("\n")}
 

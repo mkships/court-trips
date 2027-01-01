@@ -10,13 +10,19 @@ import { searchHref } from "@/lib/filters";
 import { breadcrumbs } from "@/lib/jsonld";
 import { landingAt, landingHref, sportsIn } from "@/lib/landing";
 import { SPORT_NAMES, type Listing } from "@/lib/sports";
-import { programCount } from "@/lib/tiles";
+import { coverPhoto, programCount } from "@/lib/tiles";
 
-export const metadata: Metadata = {
-  title: "Tennis, pickleball and padel trips by country | Court Trips",
-  description: "Every country with a coached tennis, pickleball or padel trip on Court Trips, by continent, with how many trips each has.",
-  alternates: { canonical: "/destinations" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const title = "Tennis, pickleball and padel trips by country | Court Trips";
+  const description = "Every country with a coached tennis, pickleball or padel trip on Court Trips, by continent, with how many trips each has.";
+  const { listings } = await getHomeData();
+  return {
+    title,
+    description,
+    alternates: { canonical: "/destinations" },
+    openGraph: { title, description, images: [coverPhoto(listings) ?? "/opengraph-image"] },
+  };
+}
 
 export const revalidate = 3600;
 

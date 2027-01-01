@@ -9,7 +9,7 @@ import { Gallery } from "@/components/program/Gallery";
 import { RatingBadges } from "@/components/Ratings";
 import { getHomeData, getVenue } from "@/lib/db";
 import { hostOf, placeLabel } from "@/lib/format";
-import { venueData } from "@/lib/jsonld";
+import { breadcrumbs, venueData } from "@/lib/jsonld";
 import { placedTitle, venueAlt } from "@/lib/seo";
 import { SPORT_NAMES, type Sport, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
@@ -57,7 +57,16 @@ export default async function VenuePage({ params }: Props) {
 
   return (
     <main className={CONTAINER}>
-      <JsonLd data={venueData(venue)} />
+      <JsonLd
+        data={[
+          breadcrumbs([
+            { name: "Home", href: "/" },
+            { name: "Resorts & clubs", href: "/resorts" },
+            { name: venue.name, href: `/resorts/${venue.slug}` },
+          ]),
+          venueData(venue),
+        ]}
+      />
       <Link href="/resorts" className={`inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK_QUIET}`}>
         <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
           <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

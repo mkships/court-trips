@@ -213,7 +213,7 @@ for (const f of files) {
 
   // links a person set stay; the harvest only fills them in
   const seen = {
-    last_seen_at: now, updated_at: now, missed_runs: 0, listing_url: existing.listing_url ?? r.listing_url,
+    last_seen_at: now, missed_runs: 0, listing_url: existing.listing_url ?? r.listing_url,
     operator_id: existing.operator_id ?? operatorId, sold_through_id: existing.sold_through_id ?? soldThroughId,
   };
   const photos = Number(existing.photo_count) === 0 && r.images.length ? r.images : [];
@@ -222,7 +222,7 @@ for (const f of files) {
     if (!dryRun) {
       await sql.transaction([
         // an untouched draft takes the new reading whole, its operator link included
-        updateQuery(existing.id, values, { ...seen, operator_id: operatorId, sold_through_id: soldThroughId, source_url: r.source_url, pending_changes: null }),
+        updateQuery(existing.id, values, { ...seen, updated_at: now, operator_id: operatorId, sold_through_id: soldThroughId, source_url: r.source_url, pending_changes: null }),
         ...replaceUpcomingSessions(existing.id, r.sessions),
       ]);
       if (photos.length) await insertPhotos(existing.id, await storePhotos(existing.slug, photos));
@@ -235,7 +235,8 @@ for (const f of files) {
   const { safe, fields, diff, pending, proposes, applied } = planMerge(existing, r, now);
   if (!dryRun)
     await sql.transaction([
-      updateQuery(existing.id, safe, { ...seen, pending_changes: proposes ? pending : existing.pending_changes?.missing ? null : existing.pending_changes }),
+      // updated_at is the page's lastmod in the sitemap, so it only moves when the listing did
+      updateQuery(existing.id, safe, { ...seen, ...(applied && { updated_at: now }), pending_changes: proposes ? pending : existing.pending_changes?.missing ? null : existing.pending_changes }),
       ...(diff.changed && diff.safe ? replaceUpcomingSessions(existing.id, r.sessions) : []),
     ]);
   if (proposes) summary.proposed.push(`${label}: ${[...Object.keys(fields), ...(pending.sessions ? ["dates"] : [])].join(", ")}`);

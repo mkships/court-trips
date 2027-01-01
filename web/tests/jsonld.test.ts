@@ -45,10 +45,10 @@ describe("tripData", () => {
     expect(events[1].offers.availability).toBe("https://schema.org/SoldOut");
   });
 
-  it("leaves an unknown price out of the offer", () => {
+  it("has no offer when the price is on request", () => {
     const [event] = json(tripData(program({ sessions: [session({ price: null })] })));
-    expect(event.offers).not.toHaveProperty("price");
-    expect(event.offers).not.toHaveProperty("priceCurrency");
+    expect(event).toMatchObject({ "@type": "Event", startDate: "2099-05-01" });
+    expect(event).not.toHaveProperty("offers");
   });
 
   it("describes a trip without dates as a TouristTrip, with no dates or availability", () => {
@@ -77,6 +77,8 @@ describe("venueData", () => {
     expect(json(venueData(venue()))).toMatchObject({
       "@type": ["Resort", "SportsActivityLocation"],
       name: "Example Resort",
+      url: expect.stringContaining("/resorts/example-resort"),
+      sameAs: "https://resort.example/",
       address: { addressLocality: "Vilamoura", addressCountry: "PT" },
       starRating: { ratingValue: 5 },
       amenityFeature: [{ name: "Clay tennis courts", value: 6 }, { name: "Indoor padel courts", value: true }, { name: "spa", value: true }],
@@ -92,5 +94,5 @@ describe("venueData", () => {
 
 it("names an operator with its website and sports", () => {
   const operator = { slug: "example-tennis", name: "Example Tennis", website: "https://example.com/", description: null } as Operator;
-  expect(json(operatorData(operator, ["tennis", "padel"]))).toMatchObject({ "@type": "Organization", url: "https://example.com/", knowsAbout: ["Tennis", "Padel"] });
+  expect(json(operatorData(operator, ["tennis", "padel"]))).toMatchObject({ "@type": "Organization", url: expect.stringContaining("/operators/example-tennis"), sameAs: "https://example.com/", knowsAbout: ["Tennis", "Padel"] });
 });

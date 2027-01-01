@@ -14,7 +14,7 @@ import { getHomeData, getOperators } from "@/lib/db";
 import { organization, website } from "@/lib/jsonld";
 import { MIN_TRIPS, formatSlug } from "@/lib/landing";
 import { SPORTS, SPORT_NAMES, type Sport, type Trip } from "@/lib/sports";
-import { groupTrips, programCount } from "@/lib/tiles";
+import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
 import { LINK } from "@/lib/ui";
 
@@ -22,10 +22,13 @@ import { LINK } from "@/lib/ui";
 export async function generateMetadata(): Promise<Metadata> {
   const { listings } = await getHomeData();
   const countries = new Set(listings.map((l) => l.country).filter(Boolean));
+  const title = "Tennis, Pickleball & Padel Holidays and Camps | Court Trips";
+  const description = `Compare coached tennis, pickleball and padel camps, clinics and getaways in ${atLeast(countries.size)} countries. Book direct with the operator, with no booking fees.`;
   return {
-    title: "Tennis, Pickleball & Padel Holidays and Camps | Court Trips",
-    description: `Compare coached tennis, pickleball and padel camps, clinics and getaways in ${atLeast(countries.size)} countries. Book direct with the operator, with no booking fees.`,
+    title,
+    description,
     alternates: { canonical: "/" },
+    openGraph: { title, description, images: [coverPhoto(listings) ?? "/opengraph-image"] },
   };
 }
 
