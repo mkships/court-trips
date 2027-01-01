@@ -7,7 +7,7 @@ import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { Stats } from "@/components/Stats";
-import { BookDirectIcon, CheckIcon, CompareIcon, CrossIcon, FindIcon, FlagIcon, PencilIcon, PeopleIcon, SuitcaseIcon, TicketIcon } from "@/components/icons";
+import { BookDirectIcon, CheckIcon, CompareIcon, CrossIcon, FindIcon, FlagIcon, PeopleIcon, SuitcaseIcon, TicketIcon } from "@/components/icons";
 import { getHomeData, getOperators } from "@/lib/db";
 import { breadcrumbs, organization } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
@@ -133,7 +133,7 @@ export default async function AboutPage() {
             </li>
           ))}
         </ul>
-        <PillLink href="/list-your-program" ask="Run a trip yourself?" icon={PencilIcon}>
+        <PillLink href="/list-your-program" ask="Run a trip yourself?">
           Add it or correct it
         </PillLink>
       </section>

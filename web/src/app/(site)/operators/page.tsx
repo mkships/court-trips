@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTAINER, SPORT_NAV } from "@/components/Browse";
 import { OPERATOR_GRID, OperatorCard } from "@/components/Cards";
-import { PlusIcon } from "@/components/icons";
 import { LinkIcon } from "@/components/LinkIcon";
 import { INTRO, PageHeader } from "@/components/PageHeader";
 import { PillLink } from "@/components/PillLink";
@@ -55,7 +54,7 @@ export default async function OperatorsPage({ searchParams }: Props) {
             </>
           }
           action={
-            <PillLink href="/for-operators" ask="Run trips yourself?" icon={PlusIcon}>
+            <PillLink href="/list-your-program" ask="Run trips yourself?">
               List them free
             </PillLink>
           }

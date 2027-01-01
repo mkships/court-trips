@@ -87,8 +87,8 @@ the admin tab is "Marketplaces & directories".
   sent (`web/scripts/operators/supplied`).
 - An action is a labelled pill, not an underlined link (owner, 1 Jan 2027: underlined links look too basic); a link
   inside a sentence stays underlined. Every pill carries the one cue that fits it (owner, same day): an arrow when it
-  goes to more ("Show all 12"), an icon when it does something particular (search, filter, add, correct, write to us),
-  the sport's court or the country's flag when it names one, a dot for a state such as availability. Use `PillLink`.
+  opens another page ("Show all 12", "List them free"), an icon when it starts something else (search, filter, email,
+  photos, adding a date to the form), the sport's court or the country's flag when it names one, a dot for a state such as availability. Use `PillLink`.
   Trip counts on cards sit top left.
 - An operator's meta description still comes from admin only, so the sourced bios changed no search listing.
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CONTAINER } from "@/components/Browse";
-import { CheckIcon, HelpIcon } from "@/components/icons";
+import { CheckIcon } from "@/components/icons";
 import { INTRO, PageHeader } from "@/components/PageHeader";
 import { PillLink } from "@/components/PillLink";
 import { ListingForm } from "@/components/submit/ListingForm";
@@ -27,7 +27,7 @@ export default function ListYourProgramPage() {
             </>
           }
           action={
-            <PillLink href="/for-operators" icon={HelpIcon}>
+            <PillLink href="/for-operators">
               How listing works
             </PillLink>
           }

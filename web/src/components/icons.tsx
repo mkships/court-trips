@@ -304,24 +304,6 @@ export function PlusIcon(props: IconProps) {
   );
 }
 
-export function PencilIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="m4 20 1-4.5L16 4.5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20Z" fill={fill(props.accent)} />
-      <path d="m13.5 7 3.5 3.5" />
-    </Icon>
-  );
-}
-
-export function HelpIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="9" fill={fill(props.accent)} />
-      <path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7M12 16.5v.1" />
-    </Icon>
-  );
-}
-
 export function PhotosIcon(props: IconProps) {
   return (
     <Icon {...props}>

@@ -3,8 +3,8 @@ import type { ComponentType, ReactNode } from "react";
 import { BTN_OUTLINE } from "@/lib/ui";
 
 // A link that stands on its own: an outlined pill as wide as its label. Each carries one cue for what it does:
-// - an arrow, when it goes to more (show all, all operators); it points down for a place on the same page
-// - an icon in front, when it does something particular (search, filter, add, correct, write to us)
+// - an arrow, when it opens another page (show all, list them free); it points down for a place on the same page
+// - an icon in front, when it starts something other than reading a page (search, filter, write to us)
 // Dots are kept for a state, such as a date's availability. `ask` is a quiet lead-in inside the pill ("Run trips
 // yourself?"). As tall as the carousel's round arrows, so the two line up. `dark` is for court-coloured panels.
 type Props = {
