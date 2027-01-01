@@ -44,7 +44,7 @@ const PROMISES = [
   { icon: TicketIcon, title: "No fees, no commission", text: "Players pay us nothing, operators list for free, and we take no cut of a booking." },
   { icon: CheckIcon, title: "The operator's own details", text: "Prices, dates and levels come from the operator's page. If it doesn't say, we leave it out rather than guess." },
   { icon: PeopleIcon, title: "We read every trip", text: "We check each one against the operator's page before it goes live." },
-  { icon: CompareIcon, title: "Dated checks", text: "Trip pages show the day we last checked them. Prices can change, so confirm with the operator before you book." },
+  { icon: CompareIcon, title: "Dated checks", text: "Once we've confirmed a trip's details, its page says which day. Prices can change, so check with the operator before you book." },
 ];
 
 const H2 = "text-[1.625rem] leading-tight font-black tracking-[-0.03em] text-balance sm:text-[2rem]";

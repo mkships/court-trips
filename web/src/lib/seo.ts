@@ -24,6 +24,12 @@ const plain = (s: string) =>
 // The title of a trip's or a resort's page: its name, then as much of its place as fits. A name that
 // already says where ("Pickleball camp in Raleigh, North Carolina") only gains what it leaves out.
 export function placedTitle(name: string, where: Pick<Listing, "place" | "country">) {
+  // a name too long by itself gives up the region at its end ("… camp in Medfield, Massachusetts")
+  const region = placeLabel(where).split(", ").find((part) => name.endsWith(`, ${part}`));
+  if (name.length > TITLE_MAX && region) return name.slice(0, -region.length - 2);
+  // or the coaches it lists there ("… at Sandals La Toc with Mary Helen Atkins and Jodie Merrill")
+  const beforeCoaches = name.match(/^(.+) with \p{Lu}/u)?.[1];
+  if (name.length > TITLE_MAX && beforeCoaches) return placedTitle(beforeCoaches, where);
   const has = (part: string) => plain(name).includes(plain(part));
   const parts = placeLabel(where).split(", ");
   const missing = (label: string) => label.split(", ").filter((part) => !has(part)).join(", ");

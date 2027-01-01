@@ -88,14 +88,18 @@ function tripEvents(program: ProgramDetail) {
     image: images(program.photos),
     location: placeOf(program),
     organizer: operatorOf(program),
-    offers: {
-      "@type": "Offer",
-      // left out when the operator gives its price on request
-      ...(s.price != null && program.currency ? { price: s.price, priceCurrency: program.currency } : {}),
-      availability: `https://schema.org/${AVAILABILITY[s.status]}`,
-      // the operator takes the booking; this page is where the offer is described and linked from
-      url,
-    },
+    // an offer needs a price, so a trip priced on request has none
+    offers:
+      s.price != null && program.currency
+        ? {
+            "@type": "Offer",
+            price: s.price,
+            priceCurrency: program.currency,
+            availability: `https://schema.org/${AVAILABILITY[s.status]}`,
+            // the operator takes the booking; this page is where the offer is described and linked from
+            url,
+          }
+        : undefined,
   }));
 }
 
@@ -143,8 +147,8 @@ export function venueData(venue: Venue) {
     "@type": VENUE_TYPES[venue.kind],
     name: venue.name,
     description: venue.description ?? undefined,
-    url: venue.website || page,
-    mainEntityOfPage: page,
+    url: page,
+    sameAs: venue.website || undefined,
     image: images(venue.photos),
     address: address(venue),
     starRating: stays && venue.stars ? { "@type": "Rating", ratingValue: venue.stars } : undefined,
@@ -175,8 +179,8 @@ export function operatorData(operator: Operator, sports: Sport[]) {
     "@type": "Organization",
     name: operator.name,
     description: operator.description ?? undefined,
-    url: operator.website || page,
-    mainEntityOfPage: page,
+    url: page,
+    sameAs: operator.website || undefined,
     knowsAbout: sports.map((s) => SPORT_NAMES[s]),
   };
 }

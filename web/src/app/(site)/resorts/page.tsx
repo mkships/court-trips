@@ -5,17 +5,23 @@ import { SearchBar } from "@/components/SearchBar";
 import { getHomeData } from "@/lib/db";
 import { matchesVenue, parseSearch, type SearchKey, type SearchValues } from "@/lib/filters";
 import { SPORT_NAMES, type Sport } from "@/lib/sports";
-import { programCount } from "@/lib/tiles";
+import { coverPhoto, programCount } from "@/lib/tiles";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   // filtered views point search engines at the sport's whole list; tennis is the default, so it has no parameter
   const { sport } = parseSearch(await searchParams);
+  const title = `${SPORT_NAMES[sport]} resorts and clubs | Court Trips`;
+  const description = `Resorts, hotels, clubs and academies with ${SPORT_NAMES[sport].toLowerCase()} courts, and the coached trips that run at each.`;
+  const { listings, venues } = await getHomeData();
+  const places = venues.filter((v) => v.courts.some((c) => c.sport === sport));
+  const photo = places.find((v) => v.photos.length > 0)?.photos[0] ?? coverPhoto(listings.filter((t) => t.sports.includes(sport)));
   return {
-    title: `${SPORT_NAMES[sport]} resorts and clubs | Court Trips`,
-    description: `Resorts, hotels, clubs and academies with ${SPORT_NAMES[sport].toLowerCase()} courts, and the coached trips that run at each.`,
+    title,
+    description,
     alternates: { canonical: sport === "tennis" ? "/resorts" : `/resorts?sport=${sport}` },
+    openGraph: { title, description, images: [photo ?? "/opengraph-image"] },
   };
 }
 
