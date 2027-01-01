@@ -7,6 +7,7 @@ import { Court } from "@/components/Court";
 import { SURFACES } from "@/lib/surfaces";
 import { Money } from "@/components/Currency";
 import { dateRange, placeLabel } from "@/lib/format";
+import { tripAlt } from "@/lib/seo";
 import { tileHref } from "@/lib/tiles";
 import { SPORTS, SPORT_NAMES, type Listing, type Sport, type SportStats } from "@/lib/sports";
 
@@ -141,13 +142,15 @@ function FeaturedPhotos({ featured, onStep }: { featured: Listing[]; onStep: () 
         {featured.map((listing, i) => (
           <div
             key={listing.key}
+            // every slide is in the page; only the one showing is read out
+            aria-hidden={i !== index}
             className={`absolute inset-0 ${i === index ? "z-[2] transition-opacity duration-700 motion-reduce:transition-none" : i === previous ? "z-[1]" : ""}`}
             style={{ opacity: i === index || i === previous ? 1 : 0 }}
           >
             <SafeImage
               sport={listing.sports[0] as Sport}
               src={listing.photos[0]}
-              alt=""
+              alt={tripAlt(listing)}
               fill
               priority={i === 0}
               sizes="(min-width: 768px) 60vw, 100vw"

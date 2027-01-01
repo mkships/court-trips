@@ -19,6 +19,7 @@ import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { RatingBadges } from "@/components/Ratings";
+import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { LINK } from "@/lib/ui";
@@ -39,15 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const program = await getProgram(slug);
   if (!program) return {};
-  const title = `${program.title}, ${placeLabel(program)} | Court Trips`;
+  const title = placedTitle(program.title, program);
+  const description = tripDescription(program);
   return {
     title,
-    description: program.description,
+    description,
     // one address per trip, whichever date a tile linked to
     alternates: { canonical: `/programs/${slug}` },
     // A page's own openGraph replaces the site-wide one, image included, so programs without photos
     // name the site-wide court image themselves.
-    openGraph: { title, description: program.description, images: [program.photos[0] ?? "/opengraph-image"] },
+    openGraph: { title, description, images: [program.photos[0] ?? "/opengraph-image"] },
   };
 }
 
@@ -112,7 +114,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
           </li>
         </ul>
 
-        <Gallery photos={program.photos} sport={sport} title={program.title} />
+        <Gallery photos={program.photos} sport={sport} title={program.title} alt={tripAlt(program)} />
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">

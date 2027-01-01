@@ -13,7 +13,7 @@ import { SPORT_NAMES, type Listing } from "@/lib/sports";
 import { programCount } from "@/lib/tiles";
 
 export const metadata: Metadata = {
-  title: "Destinations for tennis, pickleball and padel trips | Court Trips",
+  title: "Tennis, pickleball and padel trips by country | Court Trips",
   description: "Every country with a coached tennis, pickleball or padel trip on Court Trips, by continent, with how many trips each has.",
   alternates: { canonical: "/destinations" },
 };

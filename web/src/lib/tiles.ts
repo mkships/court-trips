@@ -55,3 +55,10 @@ export const tileHref = (t: Pick<Listing, "programSlug" | "start">) =>
 export function programCount(tiles: Listing[]) {
   return new Set(tiles.map((t) => t.programSlug)).size;
 }
+
+// The photo that stands for a set of trips (an operator's, a country's): a featured trip's if there is
+// one, since those are picked for their photos, else the soonest trip that has any.
+export function coverPhoto(tiles: Listing[]) {
+  const withPhotos = tiles.filter((t) => t.photos.length > 0);
+  return (featuredTiles(withPhotos)[0] ?? withPhotos[0])?.photos[0];
+}

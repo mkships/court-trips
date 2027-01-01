@@ -30,8 +30,9 @@ import {
   type Landing,
   type MenuLink,
 } from "@/lib/landing";
+import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type Listing, type Sport, type Trip } from "@/lib/sports";
-import { groupTrips, programCount } from "@/lib/tiles";
+import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
 import { LINK, LINK_QUIET, PILL } from "@/lib/ui";
 
 // The landing pages (src/lib/landing.ts): what a visitor from a search sees for "padel holidays in
@@ -223,14 +224,14 @@ export async function landingMetadata(page: Landing): Promise<Metadata> {
   const tiles = tilesFor(page, listings);
   const facts = factsFor(tiles, null);
   const heading = landingHeading(page, tiles);
-  const title = `${heading} | Court Trips`;
+  const title = withBrand(heading);
   const description = `${heading}: ${plural(facts.trips, "coached trip")} from ${plural(facts.operators.length, "operator")}, with dates, prices and playing levels checked against each operator's own page. Book direct, with no fees.`;
   return {
     title,
     description,
     alternates: { canonical: landingHref(page) },
-    // these are brand pages, so they share the site's illustrated cover; a trip shares its own photo
-    openGraph: { title, description, images: ["/opengraph-image"] },
+    // a photo from one of the page's trips, else the site-wide illustration
+    openGraph: { title, description, images: [coverPhoto(tiles) ?? "/opengraph-image"] },
   };
 }
 

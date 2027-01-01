@@ -5,6 +5,7 @@ import { SearchBar } from "@/components/SearchBar";
 import { getHomeData } from "@/lib/db";
 import { matchesTile, parseSearch, type SearchKey, type SearchValues } from "@/lib/filters";
 import { landingForSearch } from "@/lib/landing";
+import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type Sport } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   resolveWhere(values, listings.filter((l) => l.sports.includes(sport)).map((l) => l.country));
   const name = SPORT_NAMES[sport];
   return {
-    title: `Search ${name.toLowerCase()} trips by country, month and level | Court Trips`,
+    title: withBrand(`Search ${name.toLowerCase()} trips by country, month and level`),
     description: `${name} camps, clinics and getaways for adults. Filter by country, month, level and format, then book with the operator.`,
     alternates: { canonical: landingForSearch(sport, values, listings) },
   };
