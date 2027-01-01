@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "slug": "sandals-royal-curacao",
+    "source_url": "https://www.sandals.com/sandals-curacao/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Sandals Curaçao",
+    "kind": "resort",
+    "stars": null,
+    "adults_only": true,
+    "description": "An adults-only, all-inclusive Sandals resort at Santa Barbara Estate near Willemstad, Curaçao, with pickleball among its included land sports.",
+    "website": "https://www.sandals.com/sandals-curacao/"
+  },
+  "location": {
+    "country": "Curaçao",
+    "city_region": "Willemstad",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "pickleball",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "restaurants",
+      "golf",
+      "scuba"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

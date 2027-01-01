@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "slug": "fergus-club-font-de-sa-cala-beach",
+    "source_url": "https://www.fergushotels.com/en/fergus-club-font-de-sa-cala-beach",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "FERGUS Club Font de Sa Cala Beach",
+    "kind": "resort",
+    "stars": 4,
+    "adults_only": false,
+    "description": "A four-star family resort by the sea at Font de Sa Cala on Mallorca's east coast, with 11 tennis courts, a semi-Olympic pool and all-inclusive dining.",
+    "website": "https://www.fergushotels.com/en/fergus-club-font-de-sa-cala-beach"
+  },
+  "location": {
+    "country": "Spain",
+    "city_region": "Capdepera, Mallorca",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 11,
+        "surface": "Clay",
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "restaurants",
+      "kids club"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://www.fergushotels.com/dam/jcr:c25cd4f3-1826-4682-98be-a5e514450627/pistas-tenis-vistas-mar-fergus-club-font-de-sa-cala-beach.webp",
+    "images": [
+      "https://www.fergushotels.com/dam/jcr:c25cd4f3-1826-4682-98be-a5e514450627/pistas-tenis-vistas-mar-fergus-club-font-de-sa-cala-beach.webp",
+      "https://www.fergushotels.com/en/dam/jcr:b5f06379-e5c0-4ec8-9e3c-fea02e62be7c/vista-aerea-hotel-mar-fergus-club-font-de-sa-cala-beach.2026-11-19-12-47-57.webp",
+      "https://www.fergushotels.com/dam/jcr:bae9f1e6-29c5-4683-acd9-f9e69f4fafd3/piscina-olimpica-vistas-playa-fergus-club-font-de-sa-cala-beach.webp",
+      "https://www.fergushotels.com/dam/jcr:34044f82-d294-487b-a1f1-e768fda1b238/vistas-piscina-fergus-club-font-de-sa-cala-beach.webp"
+    ]
+  }
+}

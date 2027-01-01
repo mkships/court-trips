@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "slug": "john-newcombe-tennis-ranch",
+    "source_url": "https://newktennis.com/adult-tennis/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "John Newcombe Tennis Ranch",
+    "kind": "resort",
+    "stars": null,
+    "adults_only": false,
+    "description": "A tennis ranch in the Texas Hill Country near New Braunfels, with outdoor and covered courts, guest rooms and all meals included in its adult tennis packages.",
+    "website": "https://newktennis.com/"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "New Braunfels, Texas",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": true
+      }
+    ],
+    "amenities": [
+      "lodging",
+      "meals included"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

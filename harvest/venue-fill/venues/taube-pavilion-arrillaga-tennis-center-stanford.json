@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "slug": "taube-pavilion-arrillaga-tennis-center-stanford",
+    "source_url": "https://gostanford.com/news/2026/04/2/arrillaga-tennis-center-opens-friday",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Arrillaga Tennis Center, Stanford",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "Stanford University's tennis centre, opened in 2026, with 12 outdoor courts and covered courts across the street at the Taube Pavilion.",
+    "website": "https://gostanford.com/news/2026/04/2/arrillaga-tennis-center-opens-friday"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "Stanford, California",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 12,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": true
+      }
+    ],
+    "amenities": []
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

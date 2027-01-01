@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "slug": "great-western-golf",
+    "source_url": "https://www.matchi.se/facilities/game4padelgreatwesterngolf",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Game4Padel Great Western Golf",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "Three covered, floodlit padel courts at Great Western Golf on Great Western Road, Glasgow, run by Game4Padel.",
+    "website": "https://www.matchi.se/facilities/game4padelgreatwesterngolf"
+  },
+  "location": {
+    "country": "United Kingdom",
+    "city_region": "Glasgow",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "padel"
+    ],
+    "courts": [
+      {
+        "sport": "padel",
+        "count": 3,
+        "surface": "Artificial Turf",
+        "indoor": true
+      }
+    ],
+    "amenities": [
+      "floodlights"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://assets.matchi.se/archive/2025/04/1a268977a4a317949bf35b9581f4429c.jpeg",
+    "images": [
+      "https://assets.matchi.se/archive/2025/04/1a268977a4a317949bf35b9581f4429c.jpeg"
+    ]
+  }
+}

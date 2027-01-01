@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "slug": "paradise-pickleball-palm-desert",
+    "source_url": "https://www.visitgreaterpalmsprings.com/listing/paradise-pickleball/54256/amp/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Paradise Pickleball",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "An outdoor pickleball centre on Highway 111 between Palm Desert and Indian Wells, with 21 lit courts sunk six feet below ground level for shelter from the wind, and one tennis court.",
+    "website": "https://paradisepickleball.com/"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "Palm Desert, California",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "pickleball",
+      "tennis"
+    ],
+    "courts": [
+      {
+        "sport": "pickleball",
+        "count": 21,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": 1,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "floodlights"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

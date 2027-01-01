@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "slug": "sandals-south-coast",
+    "source_url": "https://www.sandals.com/south-coast/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Sandals South Coast",
+    "kind": "resort",
+    "stars": null,
+    "adults_only": true,
+    "description": "An adults-only, all-inclusive Sandals resort on Jamaica's south coast, with day and night tennis and pickleball included.",
+    "website": "https://www.sandals.com/south-coast/"
+  },
+  "location": {
+    "country": "Jamaica",
+    "city_region": null,
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "pickleball",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "restaurants"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://cdn.sandals.com/libs/ui/brands/assets/uploads/pickleball_alt_7bbf23169e.jpg",
+    "images": [
+      "https://cdn.sandals.com/libs/ui/brands/assets/uploads/pickleball_alt_7bbf23169e.jpg"
+    ]
+  }
+}

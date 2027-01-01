@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slug": "the-courts-mckinney",
+    "source_url": "https://www.mckinneytexas.org/986/Courts-at-Gabe-Nesbitt-Park",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "The Courts McKinney",
+    "kind": "club",
+    "stars": null,
+    "adults_only": false,
+    "description": "McKinney's public tennis and pickleball centre at Gabe Nesbitt Community Park, with 22 lit outdoor tennis courts, 5 indoor courts lined for tennis and pickleball, 8 pickleball courts and a clubhouse with a pro shop.",
+    "website": "https://www.mckinneytexas.org/986/Courts-at-Gabe-Nesbitt-Park"
+  },
+  "location": {
+    "country": "United States",
+    "city_region": "McKinney, Texas",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 22,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": 5,
+        "surface": null,
+        "indoor": true
+      },
+      {
+        "sport": "pickleball",
+        "count": 4,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "pickleball",
+        "count": 4,
+        "surface": null,
+        "indoor": true
+      }
+    ],
+    "amenities": [
+      "clubhouse",
+      "pro shop",
+      "floodlights"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://www.mckinneytexas.org/ImageRepository/Document?documentId=35593",
+    "images": [
+      "https://www.mckinneytexas.org/ImageRepository/Document?documentId=35593",
+      "https://www.mckinneytexas.org/ImageRepository/Document?documentId=25305"
+    ]
+  }
+}

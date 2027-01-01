@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "slug": "nana-golden-beach",
+    "source_url": "https://www.discovergreece.com/travel-services/accommodation/nana-golden-beach",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Nana Golden Beach",
+    "kind": "resort",
+    "stars": 5,
+    "adults_only": false,
+    "description": "A five-star all-inclusive beach resort in Hersonissos, Crete, with tennis and padel courts, a water park and a 25-metre indoor pool.",
+    "website": "https://www.nanagoldenbeach.com/"
+  },
+  "location": {
+    "country": "Greece",
+    "city_region": "Hersonissos, Crete",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "padel",
+      "tennis"
+    ],
+    "courts": [
+      {
+        "sport": "padel",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "indoor pool",
+      "water park",
+      "spa",
+      "gym"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

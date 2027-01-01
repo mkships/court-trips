@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "slug": "beaches-turks-and-caicos",
+    "source_url": "https://www.beaches.com/resorts/turks-caicos/",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Beaches Turks and Caicos",
+    "kind": "resort",
+    "stars": null,
+    "adults_only": false,
+    "description": "An all-inclusive family resort on Grace Bay Beach with day and night tennis, pickleball and a water park.",
+    "website": "https://www.beaches.com/resorts/turks-caicos/"
+  },
+  "location": {
+    "country": "Turks and Caicos",
+    "city_region": "Grace Bay",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "pickleball",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "beach",
+      "pools",
+      "water park",
+      "kids club",
+      "restaurants",
+      "spa"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": null,
+    "images": []
+  }
+}

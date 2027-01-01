@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "slug": "rafa-nadal-academy",
+    "source_url": "https://www.rafanadalacademy.com/en/?p=7813",
+    "status": "draft",
+    "scraped_at": "2026-12-15",
+    "last_seen_at": "2026-12-15",
+    "needs_review": true
+  },
+  "core_identity": {
+    "name": "Rafa Nadal Academy",
+    "kind": "academy",
+    "stars": null,
+    "adults_only": false,
+    "description": "Rafael Nadal's academy in Manacor, Mallorca, with 45 tennis courts (23 hard, 22 clay), indoor and outdoor padel courts, a gym and outdoor pools.",
+    "website": "https://www.rafanadalacademy.com/en/"
+  },
+  "location": {
+    "country": "Spain",
+    "city_region": "Manacor, Mallorca",
+    "lat": null,
+    "lng": null
+  },
+  "facilities": {
+    "racket_sport": [
+      "tennis",
+      "padel",
+      "pickleball"
+    ],
+    "courts": [
+      {
+        "sport": "tennis",
+        "count": 19,
+        "surface": "Hard",
+        "indoor": false
+      },
+      {
+        "sport": "tennis",
+        "count": 4,
+        "surface": "Hard",
+        "indoor": true
+      },
+      {
+        "sport": "tennis",
+        "count": 22,
+        "surface": "Clay",
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": 9,
+        "surface": null,
+        "indoor": false
+      },
+      {
+        "sport": "padel",
+        "count": 10,
+        "surface": null,
+        "indoor": true
+      },
+      {
+        "sport": "pickleball",
+        "count": null,
+        "surface": null,
+        "indoor": false
+      }
+    ],
+    "amenities": [
+      "gym",
+      "pools",
+      "restaurants",
+      "spa",
+      "football pitch",
+      "squash"
+    ]
+  },
+  "pricing": {
+    "price_notes": null
+  },
+  "media": {
+    "thumbnail": "https://www.rafanadalacademy.com/wp-content/uploads/2024/04/DJI_0187-scaled.jpg",
+    "images": [
+      "https://www.rafanadalacademy.com/wp-content/uploads/2024/04/DJI_0187-scaled.jpg",
+      "https://www.rafanadalacademy.com/wp-content/uploads/2024/05/ISM00221-2-scaled-e1716990055306.jpg",
+      "https://www.rafanadalacademy.com/wp-content/uploads/2024/04/DSC09131-scaled.jpg",
+      "https://www.rafanadalacademy.com/wp-content/uploads/2025/08/RNA_160825_Aereas-Pistas-Padel-Indoor_029-scaled-e1756202166856.jpg",
+      "https://www.rafanadalacademy.com/wp-content/uploads/2025/02/DJI_0238-scaled.jpeg"
+    ]
+  }
+}
