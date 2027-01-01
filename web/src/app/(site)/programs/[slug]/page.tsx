@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
+import { TripCard } from "@/components/Cards";
+import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { BookingCard, MobileBookingBar } from "@/components/program/BookingCard";
 import { CourtFacts } from "@/components/program/CourtFacts";
 import { DateTable } from "@/components/program/DateTable";
@@ -11,11 +13,13 @@ import { CategoryIcon, InclusionIcon, LevelIcon, PinIcon } from "@/components/ic
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
+import { getRates } from "@/lib/currency";
 import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, placeLabel } from "@/lib/format";
 import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { RatingBadges } from "@/components/Ratings";
+import { similarTrips } from "@/lib/similar";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { LINK } from "@/lib/ui";
 
@@ -62,7 +66,8 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   if (!program) notFound();
   const session = pickSession(program, (await searchParams).date);
   const sport = program.sports[0] as Sport;
-  const [venue, { listings }] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData()]);
+  const [venue, { listings }, rates] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData(), getRates()]);
+  const similar = similarTrips(program, listings, rates);
 
   // the way back up: the sport, then the sport in this country when that has a page of its own
   const place = program.country ? landingAt(landingHref({ kind: "place", sport, country: program.country }), listings) : null;
@@ -165,6 +170,23 @@ export default async function ProgramPage({ params, searchParams }: Props) {
             </div>
           </aside>
         </div>
+
+        {similar.length > 0 && (
+          <Carousel
+            title="Similar trips"
+            action={
+              <Link href={`/${sport}`} className={`text-[0.9375rem] ${LINK}`}>
+                All {SPORT_NAMES[sport].toLowerCase()} trips
+              </Link>
+            }
+          >
+            {similar.map((trip) => (
+              <li key={trip.programSlug} className={CAROUSEL_ITEM}>
+                <TripCard trip={trip} sport={sport} />
+              </li>
+            ))}
+          </Carousel>
+        )}
       </main>
       <MobileBookingBar program={program} session={session} />
     </>
