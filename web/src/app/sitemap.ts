@@ -9,7 +9,7 @@ export const revalidate = 3600;
 // Update the date when you edit one.
 const WRITTEN_PAGES: Record<string, string> = {
   "/about": "2027-01-01",
-  "/for-operators": "2026-11-27",
+  "/for-operators": "2027-01-01",
   "/list-your-program": "2026-11-17",
   "/newsletter": "2026-11-27",
 };

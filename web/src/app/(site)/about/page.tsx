@@ -42,7 +42,7 @@ const NOT_LISTED = ["Junior-only camps", "Single lessons, memberships and open p
 const PROMISES = [
   { icon: TicketIcon, title: "No fees, no commission", text: "Players pay us nothing, operators list for free, and we take no cut of a booking." },
   { icon: CheckIcon, title: "The operator's own details", text: "Prices, dates and levels come from the operator's page. If it doesn't say, we leave it out rather than guess." },
-  { icon: PeopleIcon, title: "Read by a person", text: "Someone reads every trip against the operator's page before it goes live." },
+  { icon: PeopleIcon, title: "We read every trip", text: "We check each one against the operator's page before it goes live." },
   { icon: CompareIcon, title: "Dated checks", text: "Trip pages show the day we last checked them. Prices can change, so confirm with the operator before you book." },
 ];
 

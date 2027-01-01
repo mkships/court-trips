@@ -91,6 +91,8 @@ the admin tab is "Marketplaces & directories".
 
 ## Owner preferences and how to work here
 
+- On the site, Court Trips speaks as a team, "we" (owner, Jan 2027), never as one person ("someone reads every trip").
+  Don't invent team members or a team size.
 - The owner reviews on a phone or in a browser, often from the Claude app. Give commands as
   copy-paste blocks, one per command, and say what output to expect.
 - Copy should be concise and on-brand, and UI should feel considered rather than generic. The owner

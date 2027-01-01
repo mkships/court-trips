@@ -24,7 +24,7 @@ const BENEFITS = [
 
 const STEPS = [
   ["Tell us about the trip", "Dates, prices, level, what's included and a few photos, in one form."],
-  ["We check it", "A person reads every listing against your website before it goes live."],
+  ["We check it", "We read every listing against your website before it goes live."],
   ["Players find you", "Your trip appears in search, on your operator page and at the venue it runs at. We keep dates and prices in step with your site."],
 ];
 
