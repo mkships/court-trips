@@ -7,6 +7,8 @@ export function DateTable({ program, selected }: { program: ProgramDetail; selec
   if (program.sessions.length === 0) {
     return <p className="max-w-[65ch] text-[1rem]">{program.scheduleNotes ?? "Dates on request."}</p>;
   }
+  // no date has its own price: the line above the table says so once, and the column goes
+  const priced = program.sessions.some((s) => s.price != null);
   return (
     <ul className="divide-y divide-rule border-y border-rule">
       {program.sessions.map((s) => {
@@ -17,7 +19,7 @@ export function DateTable({ program, selected }: { program: ProgramDetail; selec
               href={`?date=${s.start}#dates`}
               scroll={false}
               aria-current={isSelected ? "true" : undefined}
-              className={`grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 px-3 py-3.5 transition-colors hover:bg-mist sm:grid-cols-[1fr_8.5rem_7.5rem] ${
+              className={`grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 px-3 py-3.5 transition-colors hover:bg-mist ${priced ? "sm:grid-cols-[1fr_8.5rem_7.5rem]" : "sm:grid-cols-[1fr_8.5rem]"} ${
                 isSelected ? "bg-mist shadow-[inset_3px_0_0_var(--color-ink)]" : ""
               } ${s.status === "sold_out" ? "text-ink-soft" : ""}`}
             >
@@ -29,9 +31,11 @@ export function DateTable({ program, selected }: { program: ProgramDetail; selec
                 <span aria-hidden="true" className={`size-2 rounded-full ${STATUS[s.status].dot}`} />
                 {STATUS[s.status].label}
               </span>
-              <span className="text-right font-semibold">
-                {s.price != null && program.currency ? <Money amount={s.price} currency={program.currency} /> : "Price on request"}
-              </span>
+              {priced && (
+                <span className="text-right font-semibold">
+                  {s.price != null && program.currency ? <Money amount={s.price} currency={program.currency} /> : "Price on request"}
+                </span>
+              )}
             </Link>
           </li>
         );

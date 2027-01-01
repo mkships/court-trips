@@ -114,6 +114,17 @@ export function TicketIcon(props: IconProps) {
   );
 }
 
+// A court from above, for its surface or how many there are
+export function CourtIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="5.5" width="18" height="13" rx="1.5" />
+      <rect x="7" y="8.5" width="10" height="7" fill={fill(props.accent)} />
+      <path d="M12 3.5v17" />
+    </Icon>
+  );
+}
+
 export function PeopleIcon(props: IconProps) {
   return (
     <Icon {...props}>

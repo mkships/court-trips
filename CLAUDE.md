@@ -107,6 +107,9 @@ the admin tab is "Marketplaces & directories".
   `ui.ts`; sections inside a column (trip and venue details) use `SUBSECTION`, 48px and 64px. The gaps had drifted to 40, 48, 56 and 64px (owner, 1 Jan 2027).
 - Trip cards carry as few labels as they can: the format only where the list mixes formats (`showFormat`), and the level
   only when it isn't "All levels" (owner, 1 Jan 2027).
+- Trip and venue facts are plain lines with an icon (`program/FactList.tsx`, `lib/trip-facts.ts`), and only what the page
+  doesn't say elsewhere. The coloured court box they used to sit in is gone: don't bring it back (owner, 1 Jan 2027). The
+  booking card may repeat the dates and length. When no date has a price, "Price on request" is said once above the dates.
 - Fact bars run the full width from 1024px up. Country and format pills are as wide as their labels and wrap at the
   full width; even-width columns were tried and dropped (owner, 1 Jan 2027).
 
