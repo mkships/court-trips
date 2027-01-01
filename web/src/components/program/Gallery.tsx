@@ -49,9 +49,14 @@ export function Gallery({ photos, sport, title, alt }: { photos: string[]; sport
           ))}
         </ul>
         {photos.length > 1 && (
-          <span className="absolute right-4 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.8125rem] text-white tabular-nums">
+          <span className="absolute bottom-4 left-4 rounded-full bg-black/55 px-2.5 py-1 text-[0.8125rem] text-white tabular-nums">
             {shown + 1} / {photos.length}
           </span>
+        )}
+        {photos.length > 2 && (
+          <button type="button" onClick={open} className={`absolute right-4 bottom-3 min-h-10 px-4 text-[0.875rem] shadow-sm ${BTN_OUTLINE}`}>
+            See all {photos.length} photos
+          </button>
         )}
       </div>
 
@@ -75,7 +80,7 @@ export function Gallery({ photos, sport, title, alt }: { photos: string[]; sport
             onClick={open}
             className={`absolute right-4 bottom-4 px-4 py-2 text-[0.9375rem] shadow-sm ${BTN_OUTLINE}`}
           >
-            Show all {photos.length} photos
+            See all {photos.length} photos
           </button>
         )}
       </div>
@@ -112,7 +117,7 @@ type PhotoProps = { src: string; alt: string; sport: Sport; priority?: boolean; 
 
 function Photo({ src, alt, sport, priority, onClick }: PhotoProps) {
   return (
-    // the "Show all photos" button is the keyboard route into the viewer; these are mouse shortcuts
+    // the "See all photos" button is the keyboard route into the viewer; these are mouse shortcuts
     <button type="button" tabIndex={-1} onClick={onClick} className="relative min-h-0 cursor-zoom-in bg-rule" aria-hidden="true">
       <SafeImage sport={sport} src={src} alt={alt} fill priority={priority} sizes={priority ? "60vw" : "20vw"} className="object-cover transition-[filter] hover:brightness-90 motion-reduce:transition-none" />
     </button>
