@@ -1,19 +1,20 @@
 import Link from "next/link";
+import { CountryFlag } from "@/components/CountryFlag";
 import { Court } from "@/components/Court";
 import { Money } from "@/components/Currency";
 import { CategoryIcon } from "@/components/icons";
-import { OperatorLogo } from "@/components/OperatorLogo";
+import { OperatorPanel } from "@/components/OperatorLogo";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
 import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
 import { tripAlt, venueAlt } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Listing, type Operator, type Sport, type Trip, type TripDate, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
-import { tileHref } from "@/lib/tiles";
+import { busiestCountries, tileHref } from "@/lib/tiles";
 import { CHIP, LINK_QUIET, PILL } from "@/lib/ui";
 
-// The three cards of the directory: a trip, a resort or club, an operator. They share one shape
-// (photo, then one line each for where, what and detail) so any mix of them lines up in a row.
+// The three cards of the directory: a trip, a resort or club, an operator. The first two share one
+// shape (photo, then one line each for where, what and detail) so any mix of them lines up in a row.
 
 // ~230px tiles from tablet up: 3, 4 then 5 columns
 export const TILE_GRID = "grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6";
@@ -124,49 +125,78 @@ export function VenueCard({ venue, sport, trips }: { venue: Venue; sport?: Sport
   );
 }
 
-// An operator: their logo on a photo from their soonest trip, how many trips they run, and where.
+// The countries an operator's card names before "+N more": up to three, as many as fit on its one line.
+// A flag, its gap and about 7px a letter, in the ~265px the narrowest column leaves.
+function namedCountries(countries: string[]) {
+  let room = 265;
+  const named: string[] = [];
+  for (const country of countries.slice(0, 3)) {
+    room -= 34 + country.length * 7;
+    const more = countries.length - named.length - 1;
+    if (named.length > 0 && room < (more > 0 ? 50 : 0)) break;
+    named.push(country);
+  }
+  return named;
+}
+// Operators' cards are wider than the photo tiles: a logo needs the room
+export const OPERATOR_GRID = "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+// the same widths in a carousel, with the next card peeking in on phones
+export const OPERATOR_ITEM = "w-[80%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]";
+
+// An operator: their logo on its own colour, how many trips they run, what they coach and where.
+// No photo, because its colours fight with the logo's.
 export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: Listing[] }) {
-  const sport = (tiles[0]?.sports[0] ?? "tennis") as Sport;
-  const countries = [...new Set(tiles.map((t) => t.country).filter(Boolean))];
+  const countries = busiestCountries(tiles).map((c) => c.country);
+  const shown = namedCountries(countries);
+  const more = countries.length - shown.length;
   const sports = SPORTS.filter((s) => tiles.some((t) => t.sports.includes(s)));
-  const pictured = tiles.find((t) => t.photos[0]);
   const n = operator.programSlugs.length;
   const rating = topRating(operator.ratings);
   return (
-    <Link href={`/operators/${operator.slug}`} className="group block">
-      <Photo src={pictured?.photos[0]} alt={pictured && tripAlt(pictured)} sport={sport} badge={<OperatorLogo slug={operator.slug} name={operator.name} />}>
-        <span className={CHIP}>
+    <Link
+      href={`/operators/${operator.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-white transition-[border-color,box-shadow] hover:border-ink hover:shadow-card"
+    >
+      <span className="relative block border-b border-rule">
+        <OperatorPanel slug={operator.slug} name={operator.name} className="aspect-[16/9]" />
+        <span className={`absolute top-3 right-3 ring-1 ring-ink/10 ${CHIP}`}>
           {n} {n === 1 ? "trip" : "trips"}
         </span>
-      </Photo>
-      {/* who they are and how they're rated come first; where they run trips is detail */}
-      <p className={`mt-3 truncate text-[0.9375rem] font-bold ${NAME}`} title={operator.name}>
-        {operator.name}
-      </p>
-      <p className="flex items-center gap-1.5 truncate text-[0.9375rem]">
-        {rating ? (
-          <>
+      </span>
+      <span className="flex flex-1 flex-col p-4 sm:p-5">
+        <span className="text-[1.0625rem] leading-snug font-extrabold tracking-[-0.01em] text-balance">{operator.name}</span>
+        <span className="mt-1 text-[0.9375rem] text-ink-soft">{sports.map((s) => SPORT_NAMES[s]).join(" · ")}</span>
+        {rating && (
+          <span className="mt-1 flex items-center gap-1.5 text-[0.9375rem] text-ink-soft">
             <Star className="size-4 shrink-0 text-warn" />
-            <span className="font-semibold">{rating.rating.toFixed(1)}</span>
-            <span className="truncate text-ink-soft">
+            <span className="font-semibold text-ink">{rating.rating.toFixed(1)}</span>
+            <span className="truncate">
               on {RATING_SOURCE_NAMES[rating.source]}
               {rating.reviewCount ? ` · ${rating.reviewCount.toLocaleString("en-US")} reviews` : ""}
             </span>
-          </>
-        ) : (
-          // no rating entered yet: say what they coach instead of pointing at the gap
-          <span className="truncate text-ink-soft">{sports.map((s) => SPORT_NAMES[s]).join(", ")}</span>
+          </span>
         )}
-      </p>
-      <p className="truncate text-[0.9375rem] text-ink-soft" title={countries.join(", ")}>
-        {countries.length > 3 ? `${countries.slice(0, 2).join(", ")} and ${countries.length - 2} more` : countries.join(", ")}
-      </p>
+        {/* at the foot of the card and on one line, so a row of cards lines up whatever the names' lengths */}
+        {countries.length > 0 && (
+          <span className="mt-auto pt-4" title={countries.join(", ")}>
+            <span className="flex items-center gap-2.5 border-t border-rule pt-3.5 text-[0.8125rem] font-semibold">
+              {shown.map((country) => (
+                <span key={country} className="inline-flex min-w-0 items-center gap-1.5">
+                  <CountryFlag country={country} className="h-3 w-[18px] rounded-[2px]" />
+                  <span className="truncate">{country}</span>
+                </span>
+              ))}
+              {more > 0 && <span className="shrink-0 font-normal text-ink-soft">+{more} more</span>}
+            </span>
+          </span>
+        )}
+      </span>
     </Link>
   );
 }
 
 // Card image; listings without usable photos get their sport's court instead.
-// `badge` (sold out, waitlist, an operator's logo) sits bottom-left so the top chips stay on one line.
+// `badge` (sold out, waitlist) sits bottom-left so the top chips stay on one line.
 function Photo({ src, alt = "", sport, badge, children }: { src?: string; alt?: string; sport: Sport; badge?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div

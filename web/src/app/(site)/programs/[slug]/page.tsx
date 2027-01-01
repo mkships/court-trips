@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TripCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
+import { OperatorMark } from "@/components/OperatorMark";
 import { AboutOperator } from "@/components/program/AboutOperator";
 import { BookingCard, MobileBookingBar } from "@/components/program/BookingCard";
 import { CourtFacts } from "@/components/program/CourtFacts";
@@ -26,7 +27,7 @@ import { RatingBadges } from "@/components/Ratings";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { LINK } from "@/lib/ui";
+import { BTN_OUTLINE, PILL } from "@/lib/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -113,16 +114,21 @@ export default async function ProgramPage({ params, searchParams }: Props) {
             <PinIcon className="size-5 text-ink-soft" />
             {placeLabel(program)}
           </li>
-          <li className="text-ink-soft">
-            Run by{" "}
+          <li className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-soft">
             {program.operatorSlug ? (
-              <Link href={`/operators/${program.operatorSlug}`} className={`text-ink ${LINK}`}>
-                {program.organizer}
+              // the whole badge goes to the operator's page
+              <Link href={`/operators/${program.operatorSlug}`} className={`py-1 pr-3.5 pl-1 text-ink ${PILL}`}>
+                <OperatorMark slug={program.operatorSlug} name={program.organizer} round />
+                <span>
+                  <span className="font-normal text-ink-soft">Run by</span> {program.organizer}
+                </span>
               </Link>
             ) : (
-              <span className="font-semibold text-ink">{program.organizer}</span>
+              <span>
+                Run by <span className="font-semibold text-ink">{program.organizer}</span>
+              </span>
             )}
-            {program.soldThrough && <>, sold through {program.soldThrough}</>}
+            {program.soldThrough && <span>Sold through {program.soldThrough}</span>}
           </li>
         </ul>
 
@@ -199,7 +205,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
           <Carousel
             title="Similar trips"
             action={
-              <Link href={`/${sport}`} className={`text-[0.9375rem] ${LINK}`}>
+              <Link href={`/${sport}`} className={`px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
                 All {SPORT_NAMES[sport].toLowerCase()} trips
               </Link>
             }

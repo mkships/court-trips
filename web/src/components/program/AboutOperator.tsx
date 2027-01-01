@@ -3,7 +3,7 @@ import { ExternalIcon } from "@/components/icons";
 import { OperatorLogo } from "@/components/OperatorLogo";
 import { operatorProfile } from "@/lib/operators";
 import { SPORT_NAMES, type Operator, type Sport } from "@/lib/sports";
-import { LINK } from "@/lib/ui";
+import { BTN_OUTLINE } from "@/lib/ui";
 
 // Who runs the trip, near the end of its page, with the way to their other trips and their own site.
 export function AboutOperator({ operator, sports }: { operator: Operator; sports: Sport[] }) {
@@ -20,12 +20,12 @@ export function AboutOperator({ operator, sports }: { operator: Operator; sports
         </div>
       </div>
       {profile.bio && <p className="mt-4 text-[1rem] leading-relaxed">{profile.bio}</p>}
-      <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-        <Link href={`/operators/${operator.slug}`} className={LINK}>
+      <p className="mt-5 flex flex-wrap gap-2.5 text-[0.9375rem]">
+        <Link href={`/operators/${operator.slug}`} className={`px-4 py-2 ${BTN_OUTLINE}`}>
           {n === 1 ? `More about ${operator.name}` : `All ${n} trips from ${operator.name}`}
         </Link>
         {profile.website && (
-          <a href={profile.website} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 ${LINK}`}>
+          <a href={profile.website} target="_blank" rel="noopener noreferrer" className={`px-4 py-2 ${BTN_OUTLINE}`}>
             Visit their website
             <ExternalIcon className="size-4" />
           </a>

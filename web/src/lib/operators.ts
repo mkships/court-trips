@@ -21,8 +21,27 @@ type Sourced = {
   reviews?: { site: string; url: string }[];
   reviewsSource?: string;
   logoSource?: string;
+  // the square icon the site names for phones' home screens; "none" when it has no usable one
+  markSource?: string;
+  // no icon on the site, but a symbol in the logo we have: [left, top, width, height] in that file
+  markCrop?: number[];
+  // instead of a source page: a file the owner sent us (scripts/operators/supplied)
+  logoFile?: string;
+  markFile?: string;
 };
-export type OperatorLogo = { file: string; width: number; height: number; background: string; source: string };
+
+export type OperatorLogo = {
+  file: string;
+  width: number;
+  height: number;
+  // the colour the logo was made for, which its tile takes
+  background: string;
+  source: string;
+  // the logo in white alone, for the footer
+  white?: { file: string; width: number; height: number };
+};
+// a square with its background and margin in it
+export type OperatorMark = { file: string; source: string };
 
 export type OperatorProfile = {
   website: string | null;
@@ -34,7 +53,8 @@ export type OperatorProfile = {
 };
 
 const PROFILES = profiles as Record<string, Sourced | undefined>;
-const LOGOS = logos as Record<string, OperatorLogo | undefined>;
+// an operator can have a square icon and no logo
+const LOGOS = logos as Record<string, (Partial<OperatorLogo> & { mark?: OperatorMark }) | undefined>;
 
 export function operatorProfile(operator: Pick<Operator, "slug" | "website" | "description">): OperatorProfile {
   const sourced = PROFILES[operator.slug];
@@ -48,7 +68,12 @@ export function operatorProfile(operator: Pick<Operator, "slug" | "website" | "d
   };
 }
 
-export const operatorLogo = (slug: string | null) => (slug ? LOGOS[slug] : undefined) ?? null;
+export function operatorLogo(slug: string | null): OperatorLogo | null {
+  const logo = slug ? LOGOS[slug] : undefined;
+  return logo?.file ? (logo as OperatorLogo) : null;
+}
+
+export const operatorMark = (slug: string | null) => (slug ? LOGOS[slug]?.mark : undefined) ?? null;
 
 const SMALL_WORDS = new Set(["the", "of", "in", "and", "at", "de", "van", "der"]);
 

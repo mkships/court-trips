@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
-import { ExternalIcon } from "@/components/icons";
+import { CompareIcon, ExternalIcon, FlagIcon, MailIcon, PhoneIcon, SuitcaseIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
 import { OperatorLogo } from "@/components/OperatorLogo";
 import { OperatorTrips } from "@/components/OperatorTrips";
-import { RatingBadges } from "@/components/Ratings";
+import { RatingBadges, Star } from "@/components/Ratings";
 import { countryLabel } from "@/lib/country-info";
 import { tripCounts } from "@/lib/counts";
 import { getRates } from "@/lib/currency";
@@ -18,8 +18,8 @@ import { landingHref, landingPages } from "@/lib/landing";
 import { operatorLogo, operatorProfile, telHref } from "@/lib/operators";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
-import { coverPhoto, programCount } from "@/lib/tiles";
-import { BTN_OUTLINE, BTN_PRIMARY, LINK, LINK_QUIET, PILL } from "@/lib/ui";
+import { busiestCountries, coverPhoto } from "@/lib/tiles";
+import { BTN_OUTLINE, BTN_PRIMARY, LINK_QUIET, PILL } from "@/lib/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,8 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// "Visit Aurora Anguilla Resort & Golf Club" is too long for a button on a phone, but still wraps
-const VISIT = `px-6 py-3 text-[1rem] text-center ${BTN_PRIMARY}`;
+// full width on a phone, where "Visit Aurora Anguilla Resort & Golf Club" takes two lines
+const ACTION = `px-5 py-3 text-[1rem] ${BTN_OUTLINE}`;
 
 export default async function OperatorPage({ params }: Props) {
   const operator = await getOperator((await params).slug);
@@ -58,10 +58,14 @@ export default async function OperatorPage({ params }: Props) {
   const counts = tripCounts(tiles, underway);
   const sports = SPORTS.filter((s) => tiles.some((t) => t.sports.includes(s)));
   const profile = operatorProfile(operator);
-  // busiest country first, each with how many of their trips run there
-  const countries = [...new Set(tiles.map((t) => t.country).filter((c): c is string => !!c))]
-    .map((country) => ({ country, trips: programCount(tiles.filter((t) => t.country === country)) }))
-    .sort((a, b) => b.trips - a.trips || a.country.localeCompare(b.country));
+  const countries = busiestCountries(tiles);
+  // an operator whose dates are on request has none to count
+  const stats = [
+    { icon: SuitcaseIcon, value: counts.trips, label: counts.trips === 1 ? "trip" : "trips" },
+    { icon: CompareIcon, value: counts.dates, label: counts.dates === 1 ? "upcoming date" : "upcoming dates" },
+    { icon: FlagIcon, value: counts.countries, label: counts.countries === 1 ? "country" : "countries" },
+  ].filter((s) => s.value > 0);
+  const actions = profile.website || profile.phone || profile.email || profile.reviews.length > 0;
   const destinations = new Set(landingPages(listings).filter((p) => p.kind === "destination").map(landingHref));
 
   return (
@@ -95,48 +99,48 @@ export default async function OperatorPage({ params }: Props) {
               </div>
             </div>
             {profile.bio && <p className="mt-6 max-w-[65ch] text-[1.0625rem] leading-relaxed">{profile.bio}</p>}
-            {(profile.website || profile.reviews.length > 0) && (
-              <div className="mt-6 flex flex-wrap gap-3">
+            {/* every way to reach them in one row: their site first, then phone, email and reviews */}
+            {actions && (
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {profile.website && (
-                  <a href={profile.website} target="_blank" rel="noopener noreferrer" className={VISIT}>
+                  <a href={profile.website} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 text-[1rem] text-center ${BTN_PRIMARY}`}>
                     Visit {operator.name}
-                    <ExternalIcon className="size-[18px] shrink-0" />
+                    <ExternalIcon className="size-[18px]" />
+                  </a>
+                )}
+                {profile.phone && (
+                  <a href={telHref(profile.phone)} className={ACTION}>
+                    <PhoneIcon className="size-[18px]" />
+                    <span className="sr-only">Call</span>
+                    {profile.phone}
+                  </a>
+                )}
+                {profile.email && (
+                  <a href={`mailto:${profile.email}`} className={ACTION}>
+                    <MailIcon className="size-[18px]" />
+                    <span className="sr-only">Email</span>
+                    {profile.email}
                   </a>
                 )}
                 {profile.reviews.map((r) => (
-                  <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className={`px-5 py-3 text-[1rem] ${BTN_OUTLINE}`}>
-                    Read reviews on {r.site}
+                  <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className={ACTION}>
+                    <Star className="size-[18px] text-warn" />
+                    Reviews on {r.site}
                   </a>
                 ))}
               </div>
             )}
-            {(profile.email || profile.phone) && (
-              <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
-                {profile.email && (
-                  <a href={`mailto:${profile.email}`} className={`break-all ${LINK}`}>
-                    {profile.email}
-                  </a>
-                )}
-                {profile.phone && (
-                  <a href={telHref(profile.phone)} className={LINK}>
-                    {profile.phone}
-                  </a>
-                )}
-              </p>
-            )}
             <RatingBadges ratings={operator.ratings} className="mt-6" />
           </div>
 
-          <div className="rounded-3xl bg-mist p-6 sm:p-7">
-            <dl aria-label="Their trips in numbers" className="grid grid-cols-3 gap-x-4">
-              {[
-                [counts.trips, counts.trips === 1 ? "trip" : "trips"],
-                [counts.dates, counts.dates === 1 ? "upcoming date" : "upcoming dates"],
-                [counts.countries, counts.countries === 1 ? "country" : "countries"],
-              ].map(([value, label]) => (
-                <div key={label} className="flex flex-col">
-                  <dt className="order-last mt-1.5 text-[0.9375rem] leading-snug text-ink-soft">{label}</dt>
-                  <dd className="text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums">{value}</dd>
+          <div className="rounded-3xl bg-mist p-4 sm:p-7">
+            {/* equal columns with a rule between them, whatever the figures' lengths */}
+            <dl aria-label="Their trips in numbers" className="grid auto-cols-fr grid-flow-col divide-x divide-ink/10">
+              {stats.map(({ icon: Icon, value, label }) => (
+                <div key={label} className="flex flex-col items-center py-1 text-center">
+                  <Icon className="size-8" />
+                  <dt className="order-last mt-1.5 text-[0.8125rem] leading-snug whitespace-nowrap text-ink-soft sm:text-[0.9375rem]">{label}</dt>
+                  <dd className="mt-2.5 text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -167,9 +171,9 @@ export default async function OperatorPage({ params }: Props) {
 
         <OperatorTrips tiles={tiles} rates={rates} />
 
-        <p className="mt-14 border-t border-rule pt-6 text-[0.9375rem] text-ink-soft">
-          Run {operator.name}?{" "}
-          <Link href="/list-your-program" className={LINK}>
+        <p className="mt-14 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-6 text-[0.9375rem] text-ink-soft">
+          Run {operator.name}?
+          <Link href="/list-your-program" className={`px-3.5 py-1.5 text-[0.875rem] text-ink ${BTN_OUTLINE}`}>
             Suggest an update
           </Link>
         </p>

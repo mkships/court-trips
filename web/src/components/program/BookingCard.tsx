@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
-import { OperatorLogo } from "@/components/OperatorLogo";
+import { OperatorMark } from "@/components/OperatorMark";
 import { ListedPrice, Money } from "@/components/Currency";
 import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, nights } from "@/lib/format";
-import { BTN_PRIMARY, LINK, PILL } from "@/lib/ui";
+import { BTN_OUTLINE, BTN_PRIMARY, PILL } from "@/lib/ui";
 import type { ProgramDetail } from "@/lib/sports";
 
 type Session = ProgramDetail["sessions"][number] | null;
@@ -85,7 +85,7 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
             })}
           </ul>
           {others > SHOWN_DATES && (
-            <a href="#dates" className={`mt-3 inline-block text-[0.9375rem] ${LINK}`}>
+            <a href="#dates" className={`mt-3 px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
               All {others} dates
             </a>
           )}
@@ -112,8 +112,8 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
         <SummaryRow icon={<StoreIcon />} label="Book with">
           {/* a marketplace takes the booking for the operator, so say both */}
           <span className="inline-flex items-center gap-2.5">
+            <OperatorMark slug={program.operatorSlug} name={program.organizer} size={24} />
             {program.soldThrough ? `${program.soldThrough}, for ${program.organizer}` : program.organizer}
-            <OperatorLogo slug={program.operatorSlug} name={program.organizer} size="xs" />
           </span>
         </SummaryRow>
       </dl>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTAINER, H1 } from "@/components/Browse";
-import { OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
+import { OPERATOR_ITEM, OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
@@ -306,7 +306,7 @@ export async function LandingPage({ page }: { page: Landing }) {
           {runners.slice(0, ROW_MAX).map((operator) => {
             const mine = new Set(operator.programSlugs);
             return (
-              <li key={operator.slug} className={CAROUSEL_ITEM}>
+              <li key={operator.slug} className={OPERATOR_ITEM}>
                 <OperatorCard operator={operator} tiles={listings.filter((t) => mine.has(t.programSlug))} />
               </li>
             );

@@ -79,8 +79,14 @@ the admin tab is "Marketplaces & directories".
   read on. They come only from the operator's own website; what isn't there stays out, and the page shows initials
   and no bio. A website or description saved in admin wins over the file's.
 - No "Verified" or "Claimed" badges. A review link is listed only when the operator links to it from its own site.
-- `npm run operators:logos` (on the Mac: the cloud can't reach operators' sites) downloads new logos;
-  `-- --check` looks for each fact on its source page.
+- `npm run operators:logos` (on the Mac: the cloud can't reach operators' sites) downloads new logos and makes their
+  white copies; `-- --marks` gets the square icons; `-- --check` looks for each fact on its source page.
+- **Logos** (owner, 1 Jan 2027): cards show the logo on its own colour with no photo behind it, because the two
+  fight. In a line of text or a pill use `OperatorMark`, the square icon, never a shrunken wordmark. The moving row of
+  white logos sits in the footer, above the line over the small print. Active Away's two logos are files the owner
+  sent (`web/scripts/operators/supplied`).
+- On trip and operator pages an action is a labelled pill, not an underlined link (owner, 1 Jan 2027); a link inside a
+  sentence stays underlined.
 - An operator's meta description still comes from admin only, so the sourced bios changed no search listing.
 
 ## Harvest

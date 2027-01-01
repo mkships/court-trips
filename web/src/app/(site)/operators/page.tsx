@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTAINER, H1 } from "@/components/Browse";
-import { OperatorCard, TILE_GRID } from "@/components/Cards";
+import { OPERATOR_GRID, OperatorCard } from "@/components/Cards";
 import { getHomeData, getOperators } from "@/lib/db";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
@@ -63,7 +63,7 @@ export default async function OperatorsPage({ searchParams }: Props) {
         {shown.length === 0 ? (
           <p className="mt-10 text-ink-soft">No operators here yet.</p>
         ) : (
-          <ul className={`mt-8 ${TILE_GRID}`}>
+          <ul className={`mt-8 ${OPERATOR_GRID}`}>
             {shown.map(({ operator, tiles }) => (
               <li key={operator.slug}>
                 <OperatorCard operator={operator} tiles={tiles} />

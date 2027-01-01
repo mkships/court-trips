@@ -38,7 +38,13 @@
     "website": "https://betterpickleball.com/",
     "bio": "Better Pickleball teaches pickleball through online courses, videos and in-person camps, mainly to players over 50. Its head coach is CJ Johnson.",
     "bioSource": "https://betterpickleball.com/about/",
-    "logoSource": "https://betterpickleball.com/wp-content/uploads/2021/08/Better-Pickleball-Logo-2023.png"
+    "logoSource": "https://betterpickleball.com/wp-content/uploads/2021/08/Better-Pickleball-Logo-2023.png",
+    "markCrop": [
+      0,
+      28,
+      140,
+      155
+    ]
   },
   "cape-columbia-pickleball": {
     "website": "https://www.capecolumbiapickleball.com/",
@@ -52,7 +58,13 @@
     "baseSource": "https://www.capecolumbiapickleball.com/",
     "email": "pickleball@lighthouseresort.net",
     "phone": "360-642-3622",
-    "contactSource": "https://www.capecolumbiapickleball.com/pages/court-rental"
+    "contactSource": "https://www.capecolumbiapickleball.com/pages/court-rental",
+    "markCrop": [
+      0,
+      0,
+      360,
+      305
+    ]
   },
   "curtain-bluff": {
     "website": "https://curtainbluff.com/",
@@ -63,7 +75,13 @@
     "email": "curtainbluff@curtainbluff.com",
     "phone": "268/462-8400",
     "contactSource": "https://curtainbluff.com/",
-    "logoSource": "https://curtainbluff.com/wp-content/uploads/2024/03/curtain-bluff-original.svg"
+    "logoSource": "https://curtainbluff.com/wp-content/uploads/2024/03/curtain-bluff-original.svg",
+    "markCrop": [
+      186,
+      0,
+      108,
+      68
+    ]
   },
   "emilio-sanchez-academy": {
     "website": "https://emiliosanchezacademy.com/en/barcelona/",
@@ -96,7 +114,13 @@
     "baseSource": "https://engagepickleball.com/pages/contact-us",
     "email": "info@engagepickleball.com",
     "phone": "+1 (407) 720-5749",
-    "contactSource": "https://engagepickleball.com/pages/contact-us"
+    "contactSource": "https://engagepickleball.com/pages/contact-us",
+    "markCrop": [
+      0,
+      6,
+      104,
+      84
+    ]
   },
   "go-tennisurlaub": {
     "website": "https://www.go-tennisurlaub.com/",
@@ -107,7 +131,13 @@
     "email": "info@go-tennisurlaub.com",
     "phone": "+49 (0)173 366 5791",
     "contactSource": "https://www.go-tennisurlaub.com/",
-    "logoSource": "https://static.wixstatic.com/media/a10cd4_d89d8329bfa04ceeb63a88d0789d0221~mv2.png"
+    "logoSource": "https://static.wixstatic.com/media/a10cd4_d89d8329bfa04ceeb63a88d0789d0221~mv2.png",
+    "markCrop": [
+      86,
+      0,
+      218,
+      78
+    ]
   },
   "goddess-retreats": {
     "website": "https://www.goddessretreats.com/",
@@ -125,7 +155,13 @@
     "baseSource": "https://www.hsbresort.com/contact-hours/",
     "phone": "877-611-0112",
     "contactSource": "https://www.hsbresort.com/contact-hours/",
-    "logoSource": "https://www.hsbresort.com/content/themes/base/assets/img/icons/logo-header-desktop.svg?v=1686202173"
+    "logoSource": "https://www.hsbresort.com/content/themes/base/assets/img/icons/logo-header-desktop.svg?v=1686202173",
+    "markCrop": [
+      202,
+      0,
+      76,
+      64
+    ]
   },
   "img-academy": {
     "website": "https://www.imgacademy.com/",
@@ -198,7 +234,13 @@
       }
     ],
     "reviewsSource": "https://micklepickleballtrips.com/",
-    "logoSource": "https://micklepickleballtrips.com/wp-content/uploads/2025/06/cropped-Mickle-Pickleball-Trips-logo-horizontal-2-290x94.png"
+    "logoSource": "https://micklepickleballtrips.com/wp-content/uploads/2025/06/cropped-Mickle-Pickleball-Trips-logo-horizontal-2-290x94.png",
+    "markCrop": [
+      0,
+      0,
+      58,
+      60
+    ]
   },
   "mouratoglou-academy": {
     "website": "https://www.mouratoglou.com/en/",
@@ -235,7 +277,8 @@
     "base": "San Rafael, California, United States",
     "baseSource": "https://www.ussportscamps.com/contact",
     "phone": "1-800-645-3226",
-    "contactSource": "https://www.ussportscamps.com/contact"
+    "contactSource": "https://www.ussportscamps.com/contact",
+    "logoSource": "https://www.ussportscamps.com/favicon.png"
   },
   "pickleball-cabo": {
     "website": "https://pickleballcabo.com/",
@@ -246,7 +289,13 @@
     "email": "info@pickleballcabo.com",
     "phone": "(760) 908-1961",
     "contactSource": "https://pickleballcabo.com/",
-    "logoSource": "https://pickleballcabo.com/wp-content/uploads/2026/07/NewLogo-2026-1200x1200-1.png"
+    "logoSource": "https://pickleballcabo.com/wp-content/uploads/2026/07/NewLogo-2026-1200x1200-1.png",
+    "markCrop": [
+      0,
+      0,
+      320,
+      320
+    ]
   },
   "pickleball-getaways": {
     "website": "https://pickleballgetaways.com/",
@@ -254,7 +303,13 @@
     "bioSource": "https://pickleballgetaways.com/founders/",
     "email": "pickleballgetaways@gmail.com",
     "contactSource": "https://pickleballgetaways.com/",
-    "logoSource": "https://pickleballgetaways.com/wp-content/uploads/2023/08/pickleball-getaways-logo-wht.png"
+    "logoSource": "https://pickleballgetaways.com/wp-content/uploads/2023/08/pickleball-getaways-logo-wht.png",
+    "markCrop": [
+      0,
+      0,
+      106,
+      208
+    ]
   },
   "pickleball-in-paradise": {
     "website": "https://pickleballinparadise.com/",
@@ -269,7 +324,13 @@
     "email": "pprdinks@gmail.com",
     "phone": "+44 7486 656703",
     "contactSource": "https://pickleballproretreats.com/",
-    "logoSource": "https://pickleballproretreats.com/airo-assets/images/logo/horizontal"
+    "logoSource": "https://pickleballproretreats.com/airo-assets/images/logo/horizontal",
+    "markCrop": [
+      0,
+      0,
+      212,
+      217
+    ]
   },
   "pickleball-trips": {
     "website": "https://pickleballtrips.com/",
@@ -382,7 +443,8 @@
     ],
     "logoSource": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030",
     "email": "info@tysonmcguffin.com",
-    "contactSource": "https://tysonmcguffin.com/pages/learn-more-about-camps"
+    "contactSource": "https://tysonmcguffin.com/pages/learn-more-about-camps",
+    "markSource": "none"
   },
   "van-der-meer-tennis": {
     "website": "https://vandermeertennis.com/",
@@ -404,7 +466,13 @@
       }
     ],
     "reviewsSource": "https://vandermeertennis.com/",
-    "logoSource": "https://vandermeertennis.com/wp-content/uploads/2017/05/logo-new-medium.jpg"
+    "logoSource": "https://vandermeertennis.com/wp-content/uploads/2017/05/logo-new-medium.jpg",
+    "markCrop": [
+      4,
+      4,
+      84,
+      86
+    ]
   },
   "wanderlands": {
     "website": "https://wanderlands.travel/",

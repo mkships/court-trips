@@ -3,7 +3,7 @@ import { SafeImage } from "@/components/SafeImage";
 import type { ProgramDetail, Sport, Venue } from "@/lib/sports";
 import { placeLabel } from "@/lib/format";
 import { venueAlt } from "@/lib/seo";
-import { LINK } from "@/lib/ui";
+import { BTN_OUTLINE } from "@/lib/ui";
 
 export function VenueBlock({ program, venue, sport }: { program: ProgramDetail; venue: Venue | null; sport: Sport }) {
   if (!venue) {
@@ -32,9 +32,9 @@ export function VenueBlock({ program, venue, sport }: { program: ProgramDetail; 
           <span className="capitalize">{venue.kind}</span> in {placeLabel(venue)}
         </p>
         {courts.length > 0 && <p className="mt-1 text-ink-soft first-letter:uppercase">{courts.join(", ")}</p>}
-        <p className="mt-2">
-          <Link href={`/resorts/${venue.slug}`} className={LINK}>
-            Courts, facilities and other trips here
+        <p className="mt-3">
+          <Link href={`/resorts/${venue.slug}`} className={`px-3.5 py-1.5 text-[0.875rem] ${BTN_OUTLINE}`}>
+            Courts, facilities and trips here
           </Link>
         </p>
       </div>

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTAINER } from "@/components/Browse";
-import { OperatorCard, TripCard, VenueCard } from "@/components/Cards";
+import { OPERATOR_ITEM, OperatorCard, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { HomeHero } from "@/components/HomeHero";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { OperatorStrip } from "@/components/OperatorStrip";
 import { Stats } from "@/components/Stats";
 import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf } from "@/lib/country-info";
@@ -141,8 +140,6 @@ export default async function Home() {
         </ol>
       </section>
 
-      <OperatorStrip operators={operators} />
-
       {rows.map((row) => (
         <Carousel
           key={row.key}
@@ -208,7 +205,7 @@ export default async function Home() {
           {operators.slice(0, ROW_MAX).map((operator) => {
             const mine = new Set(operator.programSlugs);
             return (
-              <li key={operator.slug} className={CAROUSEL_ITEM}>
+              <li key={operator.slug} className={OPERATOR_ITEM}>
                 <OperatorCard operator={operator} tiles={listings.filter((t) => mine.has(t.programSlug))} />
               </li>
             );

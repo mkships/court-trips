@@ -245,3 +245,22 @@ export function ExternalIcon(props: IconProps) {
     </Icon>
   );
 }
+
+// --- how to reach an operator (operator pages) ---------------------------------------------------
+
+export function PhoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M8.2 4H5.5A1.5 1.5 0 0 0 4 5.6 15.6 15.6 0 0 0 18.4 20a1.5 1.5 0 0 0 1.6-1.5v-2.7l-4-1.6-1.9 2a12.6 12.6 0 0 1-6.3-6.3l2-1.9L8.2 4Z" />
+    </Icon>
+  );
+}
+
+export function MailIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+      <path d="m4 7.5 8 6 8-6" />
+    </Icon>
+  );
+}

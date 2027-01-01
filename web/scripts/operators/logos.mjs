@@ -93,10 +93,8 @@ async function download(slug) {
   const { logoSource, logoFile } = profiles[slug];
   const source = logoFile ?? logoSource;
   const opened = sharp(logoFile ? await readFile(path.join(SUPPLIED, logoFile)) : await original(logoSource), { density: 300 });
-  // an opaque logo keeps its own margin, except one we were sent; a transparent one is cut to its edges
-  const { hasAlpha } = await opened.metadata();
-  const cut = hasAlpha || logoFile ? opened.trim({ threshold: 24 }) : opened;
-  const { data, info } = await cut.resize({ ...MAX, fit: "inside", withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
+  // cut to its edges: the page gives every logo the same margin, in the logo's own background colour
+  const { data, info } = await opened.trim({ threshold: 24 }).resize({ ...MAX, fit: "inside", withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
   logos[slug] = { ...logos[slug], file: await save(slug, data), width: info.width, height: info.height, background: await backdrop(data), source };
   await whiten(slug, data);
   console.log(`ok    ${slug} ${info.width}x${info.height} on ${logos[slug].background}`);
@@ -121,18 +119,55 @@ async function findMark(website) {
   return [...new Set([...found, new URL("/apple-touch-icon.png", res.url).href])];
 }
 
-const MARK = 160;
+// Every square is filled to the same extent: the icon's own margin goes and an even one is added in its
+// background colour. An icon that fills its square already loses its outermost edge instead.
+const MARK = 112;
+async function squared(image, whole = true) {
+  const background = await backdrop(image);
+  const flat = await sharp(image).flatten({ background }).png().toBuffer();
+  const { width, height } = await sharp(flat).metadata();
+  const { data } = await sharp(flat).trim({ background, threshold: 30 }).toBuffer({ resolveWithObject: true }).catch(() => ({ data: flat }));
+  if (whole && (await fillsSquare(flat, background))) {
+    const edge = Math.round(width * 0.05);
+    return sharp(flat).extract({ left: edge, top: edge, width: width - 2 * edge, height: height - 2 * edge }).resize(MARK, MARK, { fit: "cover" }).webp({ quality: 90 }).toBuffer();
+  }
+  const pad = Math.round(MARK * 0.1);
+  const inner = await sharp(data).resize(MARK - 2 * pad, MARK - 2 * pad, { fit: "contain", background }).png().toBuffer();
+  return sharp(inner).extend({ top: pad, bottom: pad, left: pad, right: pad, background }).webp({ quality: 90 }).toBuffer();
+}
+
+// whether a picture runs to its edges: most of its border isn't the background colour
+async function fillsSquare(flat, background) {
+  const { data, info } = await sharp(flat).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bg = [1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16));
+  const spots = Array.from({ length: 20 }, (_, i) => (i + 0.5) / 20).flatMap((t) => [[t, 0.02], [t, 0.98], [0.02, t], [0.98, t]]);
+  const other = spots.filter(([x, y]) => {
+    const i = (Math.floor(y * info.height) * info.width + Math.floor(x * info.width)) * 3;
+    return Math.hypot(data[i] - bg[0], data[i + 1] - bg[1], data[i + 2] - bg[2]) > 60;
+  });
+  return other.length > spots.length * 0.6;
+}
+
 async function mark(slug) {
-  const { markSource, markFile, website } = profiles[slug];
+  const { markSource, markFile, markCrop, website } = profiles[slug];
+  const keep = async (image, source, whole) => {
+    logos[slug] = { ...logos[slug], mark: { file: await save(`${slug}-mark`, await squared(image, whole)), source } };
+  };
+  // no icon on their site, but a symbol in the logo we have: [left, top, width, height] in that file
+  if (markCrop) {
+    const [left, top, width, height] = markCrop;
+    const whole = await sharp(path.join(WEB, "public", logos[slug].file)).flatten({ background: logos[slug].background }).png().toBuffer();
+    await keep(await sharp(whole).extract({ left, top, width, height }).png().toBuffer(), logos[slug].source, false);
+    return console.log(`ok    ${slug} mark from its logo`);
+  }
   const tries = markFile ? [markFile] : markSource ? [markSource] : await findMark(website);
   const why = [];
   for (const source of tries) {
     try {
-      const image = sharp(markFile ? await readFile(path.join(SUPPLIED, markFile)) : await original(source), { density: 300 });
-      const { width, height } = await image.metadata();
+      const image = await sharp(markFile ? await readFile(path.join(SUPPLIED, markFile)) : await original(source), { density: 300 }).png().toBuffer();
+      const { width, height } = await sharp(image).metadata();
       if (Math.min(width, height) < 64 || Math.max(width, height) / Math.min(width, height) > 1.15) throw new Error(`${width}x${height}`);
-      const { data } = await image.resize({ width: MARK, height: MARK, fit: "contain", background: "#ffffff00", withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
-      logos[slug] = { ...logos[slug], mark: { file: await save(`${slug}-mark`, data), background: await backdrop(data), source } };
+      await keep(image, source);
       console.log(`ok    ${slug} mark ${width}x${height} ${source}`);
       return;
     } catch (e) {
@@ -183,7 +218,7 @@ if (process.argv.includes("--check")) {
   const all = process.argv.includes("--all");
   const fail = (slug) => (e) => console.log(`FAIL  ${slug} ${e.message}`);
   if (process.argv.includes("--marks")) {
-    // "none" in markSource: we looked, and the site's icon is its web builder's or unreadable
+    // "none" in markSource: we looked, and the site has no icon that stands for the operator
     await each(slugs.filter((s) => profiles[s].markSource !== "none" && (all || !logos[s]?.mark)), (slug) => mark(slug).catch(fail(slug)));
   } else {
     await each(slugs.filter((s) => (profiles[s].logoFile ?? profiles[s].logoSource) && (all || logos[s]?.source !== (profiles[s].logoFile ?? profiles[s].logoSource))), (slug) => download(slug).catch(fail(slug)));

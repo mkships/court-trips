@@ -16,8 +16,10 @@ describe("data/operators.json", () => {
     for (const r of p.reviews ?? []) expect(r.url).toMatch(/^https:\/\//);
   });
 
-  it("has a file for every logo it records", () => {
-    for (const [slug, logo] of Object.entries(logos as Record<string, { file: string }>)) expect(existsSync(`public${logo.file}`), slug).toBe(true);
+  it("has a file for every logo, square icon and white copy it records", () => {
+    type Files = { file?: string; mark?: { file: string }; white?: { file: string } };
+    for (const [slug, logo] of Object.entries(logos as Record<string, Files>))
+      for (const file of [logo.file, logo.mark?.file, logo.white?.file]) if (file) expect(existsSync(`public${file}`), `${slug} ${file}`).toBe(true);
   });
 });
 
