@@ -63,10 +63,10 @@ export default async function AboutPage() {
 
       <div className="mt-5 grid items-center gap-8 rounded-3xl bg-warm px-6 py-9 sm:px-10 sm:py-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
         <div>
-          <h1 className={`max-w-[18ch] ${H1}`}>The guide for people who travel to play</h1>
+          <h1 className={`max-w-[18ch] ${H1}`}>For people who travel to play</h1>
           <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-            Court Trips is an independent guide to coached tennis, pickleball and padel trips for adults. Find one that suits your game, then book it
-            directly with the people who run it.
+            Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
+            run them.
           </p>
           <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-4">
             {facts.map(([value, label]) => (

@@ -10,9 +10,11 @@ decision changes, and date the change.
   that host them. It lists and links out; it never takes a booking or a payment. The player pays the
   operator. Live at https://www.courttrips.com (repo `mkships/court-trips`).
 - **"Directory" is our internal word only** (owner, Jan 2027): it reads as a software-maker's term, and our
-  visitors are sports lovers and travellers. Anywhere they, search engines or AI assistants read, Court
-  Trips is "an independent **guide** to coached tennis, pickleball and padel trips", and "you book directly
-  with the operators who run them".
+  visitors are sports lovers and travellers. On the pages themselves, give Court Trips no label; say what
+  it does: "Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the
+  people who run them." "An independent **guide** to coached tennis, pickleball and padel trips" is only for
+  text that search engines and AI assistants read (meta descriptions, structured data, llms.txt), which
+  need a plain noun.
 - Even with affiliate commissions later it stays a directory, as Kayak stays metasearch: the booking
   happens on the other side.
 

@@ -109,8 +109,8 @@ export default async function Home() {
               Every coached racket trip, in one place
             </h2>
             <p className="mt-4 max-w-[48ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-              Court Trips is an independent guide to tennis, pickleball and padel holidays. We list them, you book
-              them with the operator.
+              Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
+              run them.
             </p>
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
               {[
