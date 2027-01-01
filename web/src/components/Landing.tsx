@@ -178,12 +178,12 @@ function SectionTitle({ children, action }: { children: React.ReactNode; action?
   );
 }
 
-function TripGrid({ trips, sport }: { trips: Trip[]; sport?: Sport }) {
+function TripGrid({ trips, sport, showFormat }: { trips: Trip[]; sport?: Sport; showFormat?: boolean }) {
   return (
     <ul className={`mt-6 ${TILE_GRID}`}>
       {trips.map((trip) => (
         <li key={trip.programSlug}>
-          <TripCard trip={trip} sport={sport ?? (trip.sports[0] as Sport)} />
+          <TripCard trip={trip} sport={sport ?? (trip.sports[0] as Sport)} showFormat={showFormat} />
         </li>
       ))}
     </ul>
@@ -364,7 +364,7 @@ function SportHub({ page, listings, tiles, exists }: { page: Extract<Landing, { 
           >
             {trips.slice(0, ROW_MAX).map((trip) => (
               <li key={trip.programSlug} className={CAROUSEL_ITEM}>
-                <TripCard trip={trip} sport={sport} />
+                <TripCard trip={trip} sport={sport} showFormat={false} />
               </li>
             ))}
           </Carousel>
@@ -402,7 +402,7 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
       >
         {plural(trips.length, `${name.toLowerCase()} ${FORMAT_LABELS[page.format].toLowerCase().replace(/s$/, "")}`)}, soonest first
       </SectionTitle>
-      <TripGrid trips={trips} sport={sport} />
+      <TripGrid trips={trips} sport={sport} showFormat={false} />
       <Pills title={`${name} by country`} links={countryLinks(sport, listings, exists)} />
     </>
   );

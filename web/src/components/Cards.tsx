@@ -4,7 +4,7 @@ import { Money } from "@/components/Currency";
 import { CategoryIcon } from "@/components/icons";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
-import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
+import { ALL_LEVELS, CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
 import { tripAlt, venueAlt } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Listing, type Operator, type Sport, type Trip, type TripDate, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
@@ -24,7 +24,10 @@ const RAIL = 3;
 
 // One card per trip, however many dates it runs on. The dates sit on a rail under it: each opens
 // the trip with that date chosen.
-export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
+// `showFormat` is off in a list whose heading already names the format ("Tennis camps"). The level
+// shows only when it narrows who the trip is for; the trip page always gives it.
+export function TripCard({ trip, sport, showFormat = true }: { trip: Trip; sport: Sport; showFormat?: boolean }) {
+  const level = levelLabel(trip.level);
   const soldOut = trip.dates.length > 0 && trip.dates.every((d) => d.status === "sold_out");
   const waitlist = !soldOut && trip.dates.length > 0 && trip.dates.every((d) => d.status !== "available");
 
@@ -41,11 +44,13 @@ export function TripCard({ trip, sport }: { trip: Trip; sport: Sport }) {
             )
           }
         >
-          <span className={`inline-flex items-center gap-1.5 pl-2 ${CHIP}`}>
-            <CategoryIcon category={trip.category} className="size-4" />
-            {CATEGORY_NAMES[trip.category]}
-          </span>
-          <span className="rounded-full bg-white/85 px-3 py-1 text-[0.8125rem] backdrop-blur-sm">{levelLabel(trip.level)}</span>
+          {showFormat && (
+            <span className={`inline-flex items-center gap-1.5 pl-2 ${CHIP}`}>
+              <CategoryIcon category={trip.category} className="size-4" />
+              {CATEGORY_NAMES[trip.category]}
+            </span>
+          )}
+          {level !== ALL_LEVELS && <span className="rounded-full bg-white/85 px-3 py-1 text-[0.8125rem] backdrop-blur-sm">{level}</span>}
         </Photo>
         {/* one line each, so cards in a row line up */}
         <p className="mt-3 truncate text-[0.9375rem] font-bold" title={placeLabel(trip)}>

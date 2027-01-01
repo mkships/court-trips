@@ -48,7 +48,8 @@ const ROW_MAX = 12;
 const featuredFirst = (trips: Trip[]) =>
   [...trips].sort((a, b) => (a.featuredRank ?? Infinity) - (b.featuredRank ?? Infinity));
 
-type Row = { key: string; title: string; href: string; sport: Sport; trips: Trip[] };
+// `mixed` is a row of more than one format, whose cards say which each trip is
+type Row = { key: string; mixed?: boolean; title: string; href: string; sport: Sport; trips: Trip[] };
 
 // One row per sport and format with enough trips ("Tennis camps", "Padel getaways"); a sport
 // without any such row still gets one row of everything it has.
@@ -63,7 +64,7 @@ function showcase(trips: Trip[]): Row[] {
       trips: featuredFirst(mine.filter((t) => t.category === format)),
     })).filter((row) => row.trips.length >= ROW_MIN);
     if (rows.length > 0 || mine.length === 0) return rows;
-    return [{ key: sport, title: `${SPORT_NAMES[sport]} trips`, href: `/${sport}`, sport, trips: featuredFirst(mine) }];
+    return [{ key: sport, mixed: true, title: `${SPORT_NAMES[sport]} trips`, href: `/${sport}`, sport, trips: featuredFirst(mine) }];
   });
 }
 
@@ -152,7 +153,7 @@ export default async function Home() {
         >
           {row.trips.slice(0, ROW_MAX).map((trip) => (
             <li key={trip.programSlug} className={CAROUSEL_ITEM}>
-              <TripCard trip={trip} sport={row.sport} />
+              <TripCard trip={trip} sport={row.sport} showFormat={row.mixed ?? false} />
             </li>
           ))}
         </Carousel>
