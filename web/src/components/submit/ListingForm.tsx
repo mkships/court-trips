@@ -120,7 +120,7 @@ export function ListingForm({ siteKey, turnstileAction }: { siteKey: string; tur
         </Field>
         <Choices name="racket_sport" legend="Sport" options={SPORT_OPTIONS} error={errors.racket_sport} />
         <Choices name="category" legend="Kind of program" type="radio" options={CATEGORY_OPTIONS} icons={CATEGORY_ICONS} error={errors.category} />
-        <Choices name="level" legend="Who it's for" options={LEVEL_OPTIONS} icons={LEVEL_ICONS} columns="grid-cols-2 sm:grid-cols-4" error={errors.level} />
+        <Choices name="level" legend="Who it's for" options={LEVEL_OPTIONS} icons={LEVEL_ICONS} columns="min-[480px]:grid-cols-2" error={errors.level} />
         <Choices name="theme" legend="Good for" optional options={THEME_OPTIONS} error={errors.theme} />
         <div className="grid gap-6 sm:grid-cols-2">
           <SelectField name="gender" label="Open to" optional options={GENDER_OPTIONS} placeholder="Everyone" error={errors.gender} />
@@ -186,12 +186,12 @@ export function ListingForm({ siteKey, turnstileAction }: { siteKey: string; tur
         </div>
         <SelectField name="price_unit" label="The price is" optional options={PRICE_UNIT_OPTIONS} error={errors.price_unit} />
         <TextField name="price_notes" label="Price notes" optional placeholder="e.g. Single room supplement €200; early-bird 10% off" maxLength={300} error={errors.price_notes} />
-        <Choices name="inclusions" legend="Included" optional options={INCLUSION_OPTIONS} columns="grid-cols-2 sm:grid-cols-4" error={errors.inclusions} />
+        <Choices name="inclusions" legend="Included" optional options={INCLUSION_OPTIONS} columns="min-[380px]:grid-cols-2 lg:grid-cols-4" error={errors.inclusions} />
         <TextField name="other_inclusions" label="Also included" optional hint="Anything else, separated by commas." error={errors.other_inclusions} />
       </Section>
 
       <Section title="On court" intro="Optional, but players filter and compare on these.">
-        <Choices name="court_surface" legend="Court surface" optional options={SURFACE_OPTIONS} columns="grid-cols-2 sm:grid-cols-5" error={errors.court_surface} />
+        <Choices name="court_surface" legend="Court surface" optional options={SURFACE_OPTIONS} columns="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" error={errors.court_surface} />
         <div className="grid gap-6 sm:grid-cols-3">
           <TextField name="coaching_hours_total" label="Coaching hours in total" optional type="number" min={0} step="0.5" error={errors.coaching_hours_total} />
           <SelectField name="player_to_coach_ratio" label="Players per coach" optional options={RATIO_OPTIONS} error={errors.player_to_coach_ratio} />
