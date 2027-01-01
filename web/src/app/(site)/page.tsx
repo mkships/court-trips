@@ -16,7 +16,7 @@ import { MIN_TRIPS, formatSlug } from "@/lib/landing";
 import { SPORTS, SPORT_NAMES, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
-import { LINK } from "@/lib/ui";
+import { LINK, SECTION } from "@/lib/ui";
 
 // The country count comes from the listings, so the description stays true as they change.
 export async function generateMetadata(): Promise<Metadata> {
@@ -106,7 +106,7 @@ export default async function Home() {
       <HomeHero stats={stats} listings={listings} />
 
       {/* what Court Trips is, on the brand's warm paper with its illustration */}
-      <section aria-labelledby="about-heading" className="mt-16 rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10">
+      <section aria-labelledby="about-heading" className={`${SECTION} rounded-3xl bg-warm px-6 py-8 sm:px-10 sm:py-10`}>
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div>
             <h2 id="about-heading" className="text-[2rem] leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-[2.5rem] lg:text-pretty xl:text-[3.5rem]">
@@ -160,7 +160,7 @@ export default async function Home() {
 
       <section
         aria-labelledby="newsletter-heading"
-        className="mt-16 grid gap-6 rounded-3xl bg-mist px-6 py-8 sm:px-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12"
+        className={`${SECTION} grid gap-6 rounded-3xl bg-mist px-6 py-8 sm:px-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12`}
       >
         <div>
           <h2 id="newsletter-heading" className="text-[1.625rem] leading-tight font-black tracking-[-0.03em] text-balance sm:text-[2rem]">

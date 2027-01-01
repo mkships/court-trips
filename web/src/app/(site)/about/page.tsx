@@ -10,7 +10,7 @@ import { getHomeData, getOperators } from "@/lib/db";
 import { breadcrumbs, organization } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
-import { BTN_OUTLINE, LINK } from "@/lib/ui";
+import { BTN_OUTLINE, LINK, SECTION } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About Court Trips: how listings are chosen",
@@ -74,7 +74,7 @@ export default async function AboutPage() {
         <Illustration eager className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[400px]" />
       </div>
 
-      <section aria-labelledby="how" className="mt-16">
+      <section aria-labelledby="how" className={SECTION}>
         <h2 id="how" className={H2}>
           How it works
         </h2>
@@ -89,7 +89,7 @@ export default async function AboutPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="chosen" className="mt-16">
+      <section aria-labelledby="chosen" className={SECTION}>
         <h2 id="chosen" className={H2}>
           How trips are chosen
         </h2>
@@ -102,7 +102,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="promises" className="mt-16 rounded-3xl bg-mist px-6 py-9 sm:px-10 sm:py-12">
+      <section aria-labelledby="promises" className={`${SECTION} rounded-3xl bg-mist px-6 py-9 sm:px-10 sm:py-12`}>
         <h2 id="promises" className={H2}>
           What you can count on
         </h2>
@@ -117,7 +117,7 @@ export default async function AboutPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="start" className="mt-16 flex flex-col gap-x-12 gap-y-6 border-t border-rule pt-10 lg:flex-row lg:items-center lg:justify-between">
+      <section aria-labelledby="start" className={`${SECTION} flex flex-col gap-x-12 gap-y-6 border-t border-rule pt-10 lg:flex-row lg:items-center lg:justify-between`}>
         <div>
           <h2 id="start" className={H2}>
             Where will you play next?

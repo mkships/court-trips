@@ -6,7 +6,7 @@ import { LISTING_NEEDS } from "@/content/listing";
 import { getHomeData } from "@/lib/db";
 import { SURFACES } from "@/lib/surfaces";
 import { groupTrips } from "@/lib/tiles";
-import { BTN_PRIMARY, LINK } from "@/lib/ui";
+import { BTN_PRIMARY, LINK, SECTION } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "For operators | Court Trips",
@@ -58,7 +58,7 @@ export default async function ForOperatorsPage() {
         </div>
       </div>
 
-      <section aria-labelledby="why-heading" className="mt-14">
+      <section aria-labelledby="why-heading" className={SECTION}>
         <h2 id="why-heading" className="text-[1.625rem] font-extrabold tracking-[-0.02em]">
           What a listing gets you
         </h2>
@@ -72,7 +72,7 @@ export default async function ForOperatorsPage() {
         </ul>
       </section>
 
-      <section id="how" aria-labelledby="how-heading" className="mt-14 scroll-mt-6 rounded-3xl bg-mist px-6 py-9 sm:px-10 sm:py-12">
+      <section id="how" aria-labelledby="how-heading" className={`${SECTION} scroll-mt-6 rounded-3xl bg-mist px-6 py-9 sm:px-10 sm:py-12`}>
         <h2 id="how-heading" className="text-[1.625rem] font-extrabold tracking-[-0.02em]">
           How it works
         </h2>
@@ -89,7 +89,7 @@ export default async function ForOperatorsPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="need-heading" className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+      <section aria-labelledby="need-heading" className={`${SECTION} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16`}>
         <div>
           <h2 id="need-heading" className="text-[1.625rem] font-extrabold tracking-[-0.02em]">
             What we need from you
@@ -117,7 +117,7 @@ export default async function ForOperatorsPage() {
         </div>
       </section>
 
-      <div className="mt-14 flex flex-col items-start gap-4 border-t border-rule pt-10 sm:flex-row sm:items-center sm:justify-between">
+      <div className={`${SECTION} flex flex-col items-start gap-4 border-t border-rule pt-10 sm:flex-row sm:items-center sm:justify-between`}>
         <p className="max-w-[40ch] text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]">Ready to add your trip?</p>
         <Link href="/list-your-program" className={`h-14 shrink-0 px-7 text-[1.0625rem] ${BTN_PRIMARY}`}>
           List your program

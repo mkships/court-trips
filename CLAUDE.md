@@ -79,6 +79,8 @@ the admin tab is "Marketplaces & directories".
   Don't give a page or section a narrower one of its own (the newsletter's two confirmation pages are the exception).
 - Page headers use `web/src/components/PageHeader.tsx`: heading and introduction on the left (60%), a photo, facts
   or the sport pills on the right (40%), one stack below 1024px. Headings get no `max-w-[..ch]` cap; introductions stop at 70ch.
+- Every section starts with `SECTION` (56px above it on phones, 72px from laptops up) and uses `H2` for its heading, both in
+  `ui.ts`; sections inside a column use `SUBSECTION`. The gaps had drifted to 40, 48, 56 and 64px (owner, 1 Jan 2027).
 - Fact bars run the full width from 1024px up. Country and format pills are as wide as their labels and wrap at the
   full width; even-width columns were tried and dropped (owner, 1 Jan 2027).
 

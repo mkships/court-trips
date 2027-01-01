@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { H1 } from "@/components/Browse";
 import { Illustration } from "@/components/Illustration";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { PAGE } from "@/lib/ui";
+import { PAGE, SECTION } from "@/lib/ui";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function NewsletterPage() {
         </div>
         <Illustration eager className="mx-auto h-auto w-[240px] md:w-[300px] lg:w-[360px]" />
       </div>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-3">
+      <ul className={`${SECTION} grid gap-6 sm:grid-cols-3`}>
         {POINTS.map(([title, text]) => (
           <li key={title} className="border-t-2 border-ink pt-4">
             <h2 className="text-[1.125rem] font-extrabold tracking-[-0.01em]">{title}</h2>

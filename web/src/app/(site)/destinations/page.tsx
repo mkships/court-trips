@@ -14,6 +14,7 @@ import { breadcrumbs } from "@/lib/jsonld";
 import { landingAt, landingHref, sportsIn } from "@/lib/landing";
 import { SPORT_NAMES, type Listing } from "@/lib/sports";
 import { coverPhoto, programCount } from "@/lib/tiles";
+import { SECTION, H2 } from "@/lib/ui";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = "Tennis, pickleball and padel trips by country | Court Trips";
@@ -85,8 +86,8 @@ export default async function DestinationsPage() {
         }
       />
       {continents.map(({ continent, countries: list }) => (
-        <section key={continent} aria-labelledby={`in-${continent}`} className="mt-12">
-          <h2 id={`in-${continent}`} className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
+        <section key={continent} aria-labelledby={`in-${continent}`} className={SECTION}>
+          <h2 id={`in-${continent}`} className={H2}>
             {continent}
           </h2>
           <ul className="mt-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">

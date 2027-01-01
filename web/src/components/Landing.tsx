@@ -36,7 +36,7 @@ import {
 import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type Listing, type Operator, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
-import { LINK, LINK_QUIET, PILL } from "@/lib/ui";
+import { H2, LINK, LINK_QUIET, PILL, SECTION } from "@/lib/ui";
 
 // The landing pages (src/lib/landing.ts): what a visitor from a search sees for "padel holidays in
 // Spain" or "pickleball camps". One template for all four kinds, so each has the same parts in the
@@ -127,7 +127,7 @@ function FactBar({ facts }: { facts: Facts }) {
     // the hairlines are the gaps: one pixel of the rule colour showing between white cells
     <dl
       aria-label="What's listed"
-      className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule lg:flex"
+      className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule lg:mt-9 lg:flex"
     >
       {items.map(({ icon: Icon, label, value, wide }, i) => (
         <div
@@ -152,9 +152,9 @@ type PillLink = MenuLink;
 function Pills({ title, links }: { title: string; links: PillLink[] }) {
   if (links.length === 0) return null;
   return (
-    <nav aria-label={title} className="mt-10">
-      <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
-      <ul className="mt-4 flex flex-wrap gap-2">
+    <nav aria-label={title} className={SECTION}>
+      <h2 className={H2}>{title}</h2>
+      <ul className="mt-5 flex flex-wrap gap-2">
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className={`px-4 py-1.5 text-[0.9375rem] ${PILL}`}>
@@ -171,8 +171,8 @@ function Pills({ title, links }: { title: string; links: PillLink[] }) {
 
 function SectionTitle({ children, action }: { children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="mt-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-      <h2 className="text-[1.375rem] font-extrabold tracking-[-0.02em]">{children}</h2>
+    <div className={`${SECTION} flex flex-wrap items-end justify-between gap-x-6 gap-y-2`}>
+      <h2 className={H2}>{children}</h2>
       {action}
     </div>
   );
@@ -195,9 +195,9 @@ const FAQ_ICONS: Record<Faq["topic"], IconType> = { price: TicketIcon, dates: Co
 // The questions people ask before booking (src/lib/faq.ts), on the page and as structured data.
 function GoodToKnow({ faqs }: { faqs: Faq[] }) {
   return (
-    <section aria-labelledby="good-to-know" className="mt-14 max-w-[70ch]">
+    <section aria-labelledby="good-to-know" className={`${SECTION} max-w-[70ch]`}>
       <JsonLd data={faqPage(faqs)} />
-      <h2 id="good-to-know" className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
+      <h2 id="good-to-know" className={H2}>
         Good to know
       </h2>
       <dl className="mt-5 divide-y divide-rule border-y border-rule">

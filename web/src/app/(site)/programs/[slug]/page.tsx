@@ -23,7 +23,7 @@ import { RatingBadges } from "@/components/Ratings";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
-import { LINK } from "@/lib/ui";
+import { LINK, SUBSECTION } from "@/lib/ui";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -209,7 +209,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
 
 function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mt-10 scroll-mt-6">
+    <section id={id} className={`${SUBSECTION} scroll-mt-6`}>
       <h2 className="mb-4 text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
       {children}
     </section>

@@ -15,7 +15,7 @@ import { placedTitle, venueAlt } from "@/lib/seo";
 import { SPORT_NAMES, type Sport, type Venue } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
 import { coverPhoto, groupTrips } from "@/lib/tiles";
-import { BTN_PRIMARY, LINK, LINK_QUIET } from "@/lib/ui";
+import { BTN_PRIMARY, H2, LINK, LINK_QUIET, SECTION, SUBSECTION } from "@/lib/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -148,8 +148,8 @@ export default async function VenuePage({ params }: Props) {
         </aside>
       </div>
 
-      <section className="mt-14">
-        <h2 className="text-[1.625rem] font-extrabold tracking-[-0.02em]">
+      <section className={SECTION}>
+        <h2 className={H2}>
           {trips.length > 0 ? `${trips.length} ${trips.length === 1 ? "trip" : "trips"} at ${venue.name}` : `Trips at ${venue.name}`}
         </h2>
         {trips.length > 0 ? (
@@ -177,7 +177,7 @@ export default async function VenuePage({ params }: Props) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-10">
+    <section className={SUBSECTION}>
       <h2 className="mb-4 text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
       {children}
     </section>
