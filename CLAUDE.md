@@ -67,6 +67,8 @@ the admin tab is "Marketplaces & directories".
 - Titles stay within 60 characters and say a place once; the "| Court Trips" is dropped before the town.
 - Photo alt text names the trip or venue, not what's in the frame, because nobody has captioned the photos.
 - Landing and operator pages share a real trip photo in link previews; the illustration is the fallback.
+- `web/src/app/icon1.png` (192px, rendered from the kit's `favicon-light.svg`) is there for Google, which wants an icon
+  over 48px and doesn't list SVG as supported.
 
 ## Harvest
 
