@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Court } from "@/components/Court";
 import { Money } from "@/components/Currency";
 import { CategoryIcon } from "@/components/icons";
+import { OperatorLogo } from "@/components/OperatorLogo";
 import { RATING_SOURCE_NAMES, Star, topRating } from "@/components/Ratings";
 import { SafeImage } from "@/components/SafeImage";
 import { CATEGORY_NAMES, dateRange, levelLabel, placeLabel, shortDay, shortPlaceLabel } from "@/lib/format";
@@ -123,7 +124,7 @@ export function VenueCard({ venue, sport, trips }: { venue: Venue; sport?: Sport
   );
 }
 
-// An operator: a photo from their soonest trip, how many trips they run, and where.
+// An operator: their logo on a photo from their soonest trip, how many trips they run, and where.
 export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: Listing[] }) {
   const sport = (tiles[0]?.sports[0] ?? "tennis") as Sport;
   const countries = [...new Set(tiles.map((t) => t.country).filter(Boolean))];
@@ -133,7 +134,7 @@ export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: L
   const rating = topRating(operator.ratings);
   return (
     <Link href={`/operators/${operator.slug}`} className="group block">
-      <Photo src={pictured?.photos[0]} alt={pictured && tripAlt(pictured)} sport={sport}>
+      <Photo src={pictured?.photos[0]} alt={pictured && tripAlt(pictured)} sport={sport} badge={<OperatorLogo slug={operator.slug} name={operator.name} />}>
         <span className={CHIP}>
           {n} {n === 1 ? "trip" : "trips"}
         </span>
@@ -165,7 +166,7 @@ export function OperatorCard({ operator, tiles }: { operator: Operator; tiles: L
 }
 
 // Card image; listings without usable photos get their sport's court instead.
-// `badge` (sold out, waitlist) sits bottom-left so the top chips stay on one line.
+// `badge` (sold out, waitlist, an operator's logo) sits bottom-left so the top chips stay on one line.
 function Photo({ src, alt = "", sport, badge, children }: { src?: string; alt?: string; sport: Sport; badge?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div

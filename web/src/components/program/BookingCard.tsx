@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
+import { OperatorLogo } from "@/components/OperatorLogo";
 import { ListedPrice, Money } from "@/components/Currency";
 import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, nights } from "@/lib/format";
 import { BTN_PRIMARY, LINK, PILL } from "@/lib/ui";
@@ -110,7 +111,10 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
         )}
         <SummaryRow icon={<StoreIcon />} label="Book with">
           {/* a marketplace takes the booking for the operator, so say both */}
-          {program.soldThrough ? `${program.soldThrough}, for ${program.organizer}` : program.organizer}
+          <span className="inline-flex items-center gap-2.5">
+            {program.soldThrough ? `${program.soldThrough}, for ${program.organizer}` : program.organizer}
+            <OperatorLogo slug={program.operatorSlug} name={program.organizer} size="xs" />
+          </span>
         </SummaryRow>
       </dl>
 

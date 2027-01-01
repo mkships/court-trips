@@ -7,6 +7,7 @@ import { HomeHero } from "@/components/HomeHero";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { OperatorStrip } from "@/components/OperatorStrip";
 import { Stats } from "@/components/Stats";
 import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf } from "@/lib/country-info";
@@ -139,6 +140,8 @@ export default async function Home() {
           ))}
         </ol>
       </section>
+
+      <OperatorStrip operators={operators} />
 
       {rows.map((row) => (
         <Carousel

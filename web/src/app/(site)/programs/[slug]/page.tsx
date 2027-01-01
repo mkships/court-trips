@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CONTAINER, H1 } from "@/components/Browse";
 import { TripCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
+import { AboutOperator } from "@/components/program/AboutOperator";
 import { BookingCard, MobileBookingBar } from "@/components/program/BookingCard";
 import { CourtFacts } from "@/components/program/CourtFacts";
 import { DateTable } from "@/components/program/DateTable";
@@ -15,13 +16,13 @@ import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
 import { getRates } from "@/lib/currency";
 import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, longDay, placeLabel } from "@/lib/format";
-import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
+import { getHomeData, getOperator, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { RatingBadges } from "@/components/Ratings";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
-import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
+import { SPORTS, SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { LINK } from "@/lib/ui";
 
 type Props = {
@@ -68,7 +69,12 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   if (!program) notFound();
   const session = pickSession(program, (await searchParams).date);
   const sport = program.sports[0] as Sport;
-  const [venue, { listings }, rates] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData(), getRates()]);
+  const [venue, { listings }, rates, operator] = await Promise.all([
+    program.venueSlug ? getVenue(program.venueSlug) : null,
+    getHomeData(),
+    getRates(),
+    program.operatorSlug ? getOperator(program.operatorSlug) : null,
+  ]);
   const similar = similarTrips(program, listings, rates);
 
   const priced = program.priceMin != null || program.sessions.some((s) => s.price != null);
@@ -170,6 +176,15 @@ export default async function ProgramPage({ params, searchParams }: Props) {
             {(venue || program.venueName) && (
               <Section title="Where you'll play">
                 <VenueBlock program={program} venue={venue} sport={sport} />
+              </Section>
+            )}
+
+            {operator && (
+              <Section title="About the operator">
+                <AboutOperator
+                  operator={operator}
+                  sports={SPORTS.filter((s) => listings.some((t) => operator.programSlugs.includes(t.programSlug) && t.sports.includes(s)))}
+                />
               </Section>
             )}
           </div>
