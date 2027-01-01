@@ -8,8 +8,10 @@ import { BookingCard, MobileBookingBar } from "@/components/program/BookingCard"
 import { CourtFacts } from "@/components/program/CourtFacts";
 import { DateTable } from "@/components/program/DateTable";
 import { Gallery } from "@/components/program/Gallery";
+import { Inclusions } from "@/components/program/Inclusions";
+import { ReportListing } from "@/components/program/ReportListing";
 import { VenueBlock } from "@/components/program/VenueBlock";
-import { CategoryIcon, InclusionIcon, LevelIcon, PinIcon } from "@/components/icons";
+import { CategoryIcon, LevelIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
@@ -19,6 +21,7 @@ import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
 import { PageHeader } from "@/components/PageHeader";
+import { notIncluded } from "@/lib/not-included";
 import { RatingBadges } from "@/components/Ratings";
 import { placedTitle, tripAlt, tripDescription } from "@/lib/seo";
 import { similarTrips } from "@/lib/similar";
@@ -72,6 +75,7 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   const [venue, { listings }, rates] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData(), getRates()]);
   const similar = similarTrips(program, listings, rates);
 
+  const excluded = notIncluded(program);
   const priced = program.priceMin != null || program.sessions.some((s) => s.price != null);
 
   // the way back up: the sport, then the sport in this country when that has a page of its own
@@ -135,16 +139,9 @@ export default async function ProgramPage({ params, searchParams }: Props) {
               )}
             </Section>
 
-            {program.inclusions.length > 0 && (
+            {(program.inclusions.length > 0 || excluded.length > 0) && (
               <Section title="What's included">
-                <ul className="grid max-w-[640px] gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {program.inclusions.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-[1rem]">
-                      <InclusionIcon item={item} className="size-6" />
-                      <span className="first-letter:uppercase">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <Inclusions included={program.inclusions} excluded={excluded} />
               </Section>
             )}
 
@@ -176,6 +173,8 @@ export default async function ProgramPage({ params, searchParams }: Props) {
                 <VenueBlock program={program} venue={venue} sport={sport} />
               </Section>
             )}
+
+            <ReportListing title={program.title} slug={program.slug} />
           </div>
 
           <aside className="hidden lg:block">

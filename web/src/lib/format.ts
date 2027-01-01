@@ -8,9 +8,9 @@ export const CATEGORY_NAMES: Record<Listing["category"], string> = {
 
 const LEVEL_ORDER = ["beginner", "intermediate", "advanced"] as const;
 
-// Short enough for a card chip: "All levels", "Advanced", "Intermediate+", "Up to intermediate"
 export const ALL_LEVELS = "All levels";
 
+// Short enough for a card chip: "All levels", "Advanced", "Intermediate+", "Up to intermediate"
 export function levelLabel(level: Listing["level"]) {
   const steps = LEVEL_ORDER.filter((l) => level.includes(l));
   if (level.includes("all levels") || steps.length === LEVEL_ORDER.length || steps.length === 0) return ALL_LEVELS;

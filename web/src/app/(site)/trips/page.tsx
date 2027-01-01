@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { CONTAINER, Empty, FORMAT_NOUNS, FilterChips, H1_RESULTS, SportPills, inCountry, monthLabel, resolveWhere } from "@/components/Browse";
+import { CONTAINER, CountryChips, Empty, FORMAT_NOUNS, FilterChips, H1_RESULTS, SportPills, inCountry, monthLabel, resolveWhere } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
 import { PageHeader } from "@/components/PageHeader";
+import { RefineBar } from "@/components/RefineBar";
 import { SearchBar } from "@/components/SearchBar";
-import { getHomeData } from "@/lib/db";
-import { matchesTile, parseSearch, type SearchKey, type SearchValues } from "@/lib/filters";
+import { countLine, tripCounts } from "@/lib/counts";
+import { getRates } from "@/lib/currency";
+import { getHomeData, getUnderway } from "@/lib/db";
+import { cheapestFirst, matchesTile, parseMax, parseSearch, withinMax, type SearchKey, type SearchValues } from "@/lib/filters";
 import { landingForSearch } from "@/lib/landing";
 import { withBrand } from "@/lib/seo";
-import { SPORT_NAMES, type Sport } from "@/lib/sports";
-import { groupTrips } from "@/lib/tiles";
+import { SPORT_NAMES, type Listing, type Sport } from "@/lib/sports";
+import { groupTrips, programCount } from "@/lib/tiles";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -45,27 +48,29 @@ function heading(n: number, sport: Sport, v: SearchValues) {
     .join(" ");
 }
 
-// The trips are the headline number; dates and countries say how much is behind them.
-// "68 dates across 9 countries, soonest first."
-function summary(dates: number, countries: number) {
-  const parts = [];
-  if (dates > 0) parts.push(`${dates} ${dates === 1 ? "date" : "dates"}`);
-  if (countries > 1) parts.push(`${parts.length ? "across" : "Across"} ${countries} countries`);
-  return parts.length ? `${parts.join(" ")}, soonest first.` : "Soonest first.";
-}
-
 export default async function TripsPage({ searchParams }: Props) {
   const { sport, values } = parseSearch(await searchParams);
-  const { listings } = await getHomeData();
-  const forSport = listings.filter((l) => l.sports.includes(sport));
-  resolveWhere(values, forSport.map((l) => l.country));
+  const [{ listings }, underway, rates] = await Promise.all([getHomeData(), getUnderway(), getRates()]);
+  const all = listings.filter((l) => l.sports.includes(sport));
+  resolveWhere(values, all.map((l) => l.country));
 
-  // filter the dates, then show each trip once with the dates that passed
+  // filter the dates, then show each trip once with the dates that passed. The price goes first: the
+  // bar and the chips count what's left under it.
+  const max = parseMax(values.max);
+  const affordable = (t: Listing) => !max || withinMax(t, max, rates) === true;
+  const forSport = all.filter(affordable);
   const tiles = forSport.filter((t) => matchesTile(t, values));
-  const trips = groupTrips(tiles);
-  const dates = tiles.filter((t) => t.start).length;
-  const countries = new Set(tiles.map((t) => t.country).filter(Boolean)).size;
-  const active = (Object.entries(values) as [SearchKey, string][]).filter(([k]) => k !== "courts");
+  const soonest = groupTrips(tiles);
+  const trips = values.sort === "price" ? cheapestFirst(soonest, rates) : soonest;
+  const counts = tripCounts(tiles, underway.filter((t) => affordable(t) && matchesTile(t, values)));
+  // trips the maximum leaves out only because there is no price to compare with it
+  const unpriced = max ? programCount(all.filter((t) => matchesTile(t, values) && withinMax(t, max, rates) === null)) : 0;
+  const active = (Object.entries(values) as [SearchKey, string][]).filter(([k]) => k !== "courts" && k !== "sort");
+
+  const forOperators = forSport.filter((t) => matchesTile(t, values, "operator"));
+  const operators = [...new Set(forOperators.map((t) => t.organizer).filter((o): o is string => !!o))]
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => ({ name, trips: programCount(forOperators.filter((t) => t.organizer === name)) }));
 
   return (
     <main className={CONTAINER}>
@@ -74,19 +79,26 @@ export default async function TripsPage({ searchParams }: Props) {
         className="mt-8"
         title={heading(trips.length, sport, values)}
         titleClass={H1_RESULTS}
-        intro={trips.length > 0 && summary(dates, countries)}
+        intro={trips.length > 0 && countLine(counts)}
         introClass="mt-2 text-ink-soft"
         aside={<SportPills sport={sport} mode="programs" values={values} />}
         asideFirst
       />
+      <CountryChips sport={sport} values={values} tiles={forSport.filter((t) => matchesTile(t, values, "where"))} />
+      <RefineBar sport={sport} values={values} operators={operators} />
       <FilterChips sport={sport} mode="programs" values={values} active={active} />
+      {unpriced > 0 && (
+        <p className="mt-4 text-[0.9375rem] text-ink-soft">
+          {unpriced} more {unpriced === 1 ? "trip has" : "trips have"} no price we can compare, so {unpriced === 1 ? "it isn't" : "they aren't"} shown.
+        </p>
+      )}
       {trips.length === 0 ? (
         <Empty sport={sport} mode="programs" values={values} active={active} />
       ) : (
         <ul className={`mt-8 ${TILE_GRID}`}>
           {trips.map((trip) => (
             <li key={trip.programSlug}>
-              <TripCard trip={trip} sport={sport} />
+              <TripCard trip={trip} sport={sport} showFormat={!values.format} />
             </li>
           ))}
         </ul>

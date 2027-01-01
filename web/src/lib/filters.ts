@@ -1,9 +1,11 @@
-import type { Listing, Sport, Venue } from "@/lib/sports";
+import { CURRENCIES, convert, type Rates } from "@/lib/currency";
+import type { Listing, Sport, Trip, Venue } from "@/lib/sports";
 import { SPORTS } from "@/lib/sports";
 
 // One set of filter rules for the search bar's counts and the /search page.
 
-export type SearchKey = "where" | "month" | "level" | "format" | "courts";
+// `max` is an amount and its currency ("1500EUR"); `operator` is the operator's name; `sort` is an order, not a filter.
+export type SearchKey = "where" | "month" | "level" | "format" | "courts" | "max" | "operator" | "sort";
 export type SearchValues = Partial<Record<SearchKey, string>>;
 
 // Does a tile pass every chosen filter except `skip`? The bar uses `skip` so each panel's
@@ -22,7 +24,28 @@ export function matchesTile(t: Listing, v: SearchValues, skip?: SearchKey) {
   )
     return false;
   if (skip !== "format" && v.format && t.category !== v.format) return false;
+  if (skip !== "operator" && v.operator && t.organizer !== v.operator) return false;
   return true;
+}
+
+// "1500EUR" -> { amount: 1500, currency: "EUR" }; null for anything else
+export function parseMax(value: string | undefined) {
+  const [, digits, currency] = value?.match(/^([1-9]\d{0,8})([A-Z]{3})$/) ?? [];
+  return CURRENCIES.some(([code]) => code === currency) ? { amount: Number(digits), currency } : null;
+}
+
+// Does a date cost no more than the chosen maximum? Null when it can't be compared: no listed price,
+// or no exchange rate. Kept out of matchesTile because it needs the day's rates.
+export function withinMax(t: Listing, max: NonNullable<ReturnType<typeof parseMax>>, rates: Rates | null) {
+  const price = t.priceFrom == null || !t.currency ? null : convert(t.priceFrom, t.currency, max.currency, rates);
+  return price == null ? null : price <= max.amount;
+}
+
+// Cheapest first, compared in euros; trips without a price we can compare go last, soonest first.
+export function cheapestFirst(trips: Trip[], rates: Rates | null) {
+  const euros = (t: Trip) => (t.priceFrom == null || !t.currency ? null : convert(t.priceFrom, t.currency, "EUR", rates)) ?? Infinity;
+  const priced = trips.map((trip) => ({ trip, price: euros(trip) }));
+  return priced.sort((a, b) => (a.price === b.price ? 0 : a.price - b.price)).map(({ trip }) => trip);
 }
 
 export function matchesVenue(venue: Venue, sport: Sport, v: SearchValues) {
@@ -40,10 +63,13 @@ const one = (p: RawParams, key: string) => {
 export function parseSearch(p: RawParams) {
   const sport = SPORTS.find((s) => s === one(p, "sport")) ?? "tennis";
   const values: SearchValues = {};
-  for (const key of ["where", "month", "level", "format", "courts"] as const) {
+  for (const key of ["where", "month", "level", "format", "courts", "max", "operator", "sort"] as const) {
     const value = one(p, key);
     if (value) values[key] = value;
   }
+  // a maximum we can't read, or an order we don't offer, would be a filter that does nothing
+  if (!parseMax(values.max)) delete values.max;
+  if (values.sort !== "price") delete values.sort;
   return { sport, values };
 }
 

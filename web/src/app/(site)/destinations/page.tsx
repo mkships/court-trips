@@ -6,9 +6,10 @@ import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { INTRO, PageHeader } from "@/components/PageHeader";
 import { Stats } from "@/components/Stats";
-import { FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
+import { CompareIcon, FlagIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf, countryLabel, type Continent } from "@/lib/country-info";
-import { getHomeData } from "@/lib/db";
+import { countLine, tripCounts } from "@/lib/counts";
+import { getHomeData, getUnderway } from "@/lib/db";
 import { searchHref } from "@/lib/filters";
 import { breadcrumbs } from "@/lib/jsonld";
 import { landingAt, landingHref, sportsIn } from "@/lib/landing";
@@ -40,7 +41,7 @@ const CONTINENT_ORDER: Continent[] = ["Europe", "North America", "Asia", "South 
 // Every country with a trip, by continent. A country with enough trips has its own page
 // (src/lib/landing.ts); the others open their main sport's page there, or the search for it.
 export default async function DestinationsPage() {
-  const { listings } = await getHomeData();
+  const [{ listings }, underway] = await Promise.all([getHomeData(), getUnderway()]);
   const byCountry = new Map<string, Listing[]>();
   for (const t of listings) if (t.country) byCountry.set(t.country, [...(byCountry.get(t.country) ?? []), t]);
   const countries = [...byCountry]
@@ -64,6 +65,7 @@ export default async function DestinationsPage() {
   const continents = CONTINENT_ORDER.map((continent) => ({ continent, countries: countries.filter((c) => c.continent === continent) })).filter(
     (c) => c.countries.length > 0,
   );
+  const counts = tripCounts(listings, underway);
 
   return (
     <main className={CONTAINER}>
@@ -72,17 +74,19 @@ export default async function DestinationsPage() {
       <PageHeader
         title="Destinations"
         introClass={`mt-5 text-ink-soft ${INTRO}`}
-        intro={`Coached tennis, pickleball and padel trips in ${countries.length} countries. Pick a country to see what runs there.`}
-        // the introduction already gives the number that matters on a phone
+        intro="Coached tennis, pickleball and padel trips by country. Pick a country to see what runs there."
         aside={
-          <Stats
-            className="max-lg:hidden lg:flex! lg:justify-between lg:gap-x-4! lg:max-xl:[&_svg]:hidden"
-            items={[
-              { icon: SuitcaseIcon, value: programCount(listings), label: "trips" },
-              { icon: FlagIcon, value: countries.length, label: countries.length === 1 ? "country" : "countries" },
-              { icon: GlobeIcon, value: continents.length, label: continents.length === 1 ? "continent" : "continents" },
-            ]}
-          />
+          <>
+            <p className="mt-3 font-semibold tabular-nums lg:hidden">{countLine(counts)}</p>
+            <Stats
+              className="max-lg:hidden lg:flex! lg:justify-between lg:gap-x-4! lg:max-xl:[&_svg]:hidden"
+              items={[
+                { icon: SuitcaseIcon, value: counts.trips, label: "trips" },
+                { icon: CompareIcon, value: counts.dates, label: "upcoming dates" },
+                { icon: FlagIcon, value: counts.countries, label: counts.countries === 1 ? "country" : "countries" },
+              ]}
+            />
+          </>
         }
       />
       {continents.map(({ continent, countries: list }) => (
