@@ -4,17 +4,18 @@ import { CONTAINER, H1 } from "@/components/Browse";
 import { AddMore, CompareStart, ForgetUnlisted, RemoveFromCompare } from "@/components/CompareControls";
 import { Court } from "@/components/Court";
 import { Money } from "@/components/Currency";
+import { DatePicker } from "@/components/DatePicker";
 import { OperatorMark } from "@/components/OperatorMark";
-import { PillLink } from "@/components/PillLink";
+import { PillArrow } from "@/components/PillLink";
 import { SafeImage } from "@/components/SafeImage";
 import { MAX_COMPARE, comparedSlugs, lengths, priceFrom } from "@/lib/compare";
 import { getProgram, programSlugs } from "@/lib/db";
 import { CATEGORY_NAMES, PRICE_UNIT_NAMES, dateRange, levelLabel, placeLabel, ratioLabel } from "@/lib/format";
 import { notIncluded } from "@/lib/not-included";
-import { tripAlt, withBrand } from "@/lib/seo";
+import { withBrand } from "@/lib/seo";
 import { SPORT_NAMES, type ProgramDetail, type Sport } from "@/lib/sports";
 import { SURFACES } from "@/lib/surfaces";
-import { BTN_GHOST, PILL } from "@/lib/ui";
+import { BTN_GHOST, BTN_OUTLINE, PILL } from "@/lib/ui";
 
 type Props = { searchParams: Promise<{ t?: string | string[] }> };
 
@@ -73,9 +74,10 @@ function Dates({ program }: { program: ProgramDetail }) {
       })}
       {more > 0 && (
         <li>
-          <Link href={`/programs/${program.slug}#dates`} className={`px-3 py-1.5 text-[0.875rem] ${BTN_GHOST}`}>
+          {/* every date, without leaving the comparison */}
+          <DatePicker dates={program.sessions} path={`/programs/${program.slug}`} title={program.title} className={`px-3 py-1.5 text-[0.875rem] ${BTN_GHOST}`}>
             +{more} more {more === 1 ? "date" : "dates"}
-          </Link>
+          </DatePicker>
         </li>
       )}
     </ul>
@@ -124,9 +126,11 @@ const ROWS: [label: string, value: (p: ProgramDetail) => React.ReactNode, tall?:
   ["Not included", (p) => list(notIncluded(p)), true],
 ];
 
-// The label column stays put while the trips scroll under it on a phone.
-const LABEL = "sticky left-0 z-10 w-[6.5rem] min-w-[6.5rem] bg-white pr-3 text-left sm:w-[10rem] sm:min-w-[10rem]";
-const CELL = "min-w-[13rem] px-3 sm:px-4";
+// The label column stays put while the trips scroll under it on a phone. It's the only column with a width:
+// the trips share the rest, so spare room on a wide screen goes to them and not to a gap after the labels.
+const LABEL = "sticky left-0 z-10 w-[6.5rem] bg-white pr-2 text-left sm:w-[8rem]";
+const CELL = "px-3 sm:px-4";
+const TABLE = "w-full min-w-[calc(6.5rem+var(--trips)*14rem)] max-w-[calc(8rem+var(--trips)*24rem)] table-fixed border-separate border-spacing-0 text-[0.9375rem]";
 
 export default async function ComparePage({ searchParams }: Props) {
   const asked = comparedSlugs((await searchParams).t);
@@ -154,7 +158,7 @@ export default async function ComparePage({ searchParams }: Props) {
           </div>
           {/* focusable, so the keyboard can scroll it too */}
           <div role="region" aria-label="Trips side by side" tabIndex={0} className="relative mt-8 -mr-4 overflow-x-auto pr-4 sm:mr-0 sm:pr-0">
-            <table className="w-full table-fixed border-separate border-spacing-0 text-[0.9375rem]" style={{ maxWidth: `${10 + programs.length * 24}rem` }}>
+            <table className={TABLE} style={{ "--trips": programs.length } as React.CSSProperties}>
               <caption className="sr-only">The chosen trips side by side</caption>
               <thead>
                 <tr>
@@ -162,18 +166,27 @@ export default async function ComparePage({ searchParams }: Props) {
                   {programs.map((p) => {
                     const sport = (p.sports[0] ?? "tennis") as Sport;
                     return (
-                      <th key={p.slug} scope="col" className={`${CELL} w-[14rem] pb-5 text-left align-top font-normal`}>
-                        <div className="relative aspect-[3/2] overflow-hidden rounded-2xl" style={{ backgroundColor: SURFACES[sport].surround }}>
-                          {p.photos[0] ? (
-                            <SafeImage sport={sport} src={p.photos[0]} alt={tripAlt(p)} fill sizes="(min-width: 640px) 25vw, 60vw" className="object-cover" />
-                          ) : (
-                            <Court sport={sport} className="absolute inset-0 m-auto h-full w-[78%]" />
-                          )}
+                      <th key={p.slug} scope="col" abbr={p.title} className={`${CELL} relative pb-[4.75rem] text-left align-top font-normal`}>
+                        {/* one link for the photo, the name and the button, which sits on the cell's floor so the
+                            buttons line up whether a name takes two lines or three */}
+                        <Link href={`/programs/${p.slug}`} className="group/pill block">
+                          <span className="relative block aspect-[3/2] overflow-hidden rounded-2xl" style={{ backgroundColor: SURFACES[sport].surround }}>
+                            {p.photos[0] ? (
+                              <SafeImage sport={sport} src={p.photos[0]} alt="" fill sizes="(min-width: 640px) 25vw, 60vw" className="object-cover" />
+                            ) : (
+                              <Court sport={sport} className="absolute inset-0 m-auto h-full w-[78%]" />
+                            )}
+                          </span>
+                          <span className="mt-3 block text-[1.0625rem] leading-snug font-extrabold text-balance">{p.title}</span>
+                          <span className={`absolute bottom-5 min-h-10 px-4 py-2 text-[0.9375rem] leading-tight group-hover/pill:border-ink group-hover/pill:bg-mist group-active/pill:bg-rule ${BTN_OUTLINE}`}>
+                            View trip
+                            <PillArrow />
+                          </span>
+                        </Link>
+                        {/* a button can't sit inside the link, so it's laid over the photo's corner */}
+                        <div className="absolute inset-x-3 top-0 h-0 sm:inset-x-4">
                           <RemoveFromCompare slug={p.slug} title={p.title} slugs={slugs} />
                         </div>
-                        <Link href={`/programs/${p.slug}`} className="mt-3 block text-[1.0625rem] leading-snug font-extrabold text-balance underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-current">
-                          {p.title}
-                        </Link>
                       </th>
                     );
                   })}
@@ -192,16 +205,6 @@ export default async function ComparePage({ searchParams }: Props) {
                     ))}
                   </tr>
                 ))}
-                <tr>
-                  <td className={`${LABEL} border-t border-rule`} />
-                  {programs.map((p) => (
-                    <td key={p.slug} className={`${CELL} border-t border-rule py-5`}>
-                      <PillLink href={`/programs/${p.slug}`} label={`View trip: ${p.title}`}>
-                        View trip
-                      </PillLink>
-                    </td>
-                  ))}
-                </tr>
               </tbody>
             </table>
           </div>
