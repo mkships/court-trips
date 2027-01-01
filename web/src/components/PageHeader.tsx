@@ -62,7 +62,7 @@ export function HeaderPhoto({ tiles }: { tiles: Listing[] }) {
           alt={tripAlt(trip)}
           fill
           fetchPriority="high"
-          sizes="(min-width: 1320px) 470px, 40vw"
+          sizes="(min-width: 1464px) 510px, 40vw"
           className="object-cover"
         />
       ) : (

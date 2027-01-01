@@ -75,7 +75,7 @@ the admin tab is "Marketplaces & directories".
 
 ## Page layout (Jan 2027)
 
-- One container for everything on a public page: `PAGE` in `web/src/lib/ui.ts`, 1320px including its side padding.
+- One container for everything on a public page: `PAGE` in `web/src/lib/ui.ts`, 1320px of content, 1464px with its side padding (owner, 1 Jan 2027).
   Don't give a page or section a narrower one of its own (the newsletter's two confirmation pages are the exception).
 - Page headers use `web/src/components/PageHeader.tsx`: heading and introduction on the left (60%), a photo, facts
   or the sport pills on the right (40%), one stack below 1024px. Headings get no `max-w-[..ch]` cap; introductions stop at 70ch.
