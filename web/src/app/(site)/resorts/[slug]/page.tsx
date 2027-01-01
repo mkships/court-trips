@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { PillLink } from "@/components/PillLink";
 import { CONTAINER } from "@/components/Browse";
 import { TILE_GRID, TripCard } from "@/components/Cards";
-import { CheckIcon, ExternalIcon, PinIcon } from "@/components/icons";
+import { CheckIcon, CourtIcon, ExternalIcon, PinIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
+import { FactList } from "@/components/program/FactList";
 import { Gallery } from "@/components/program/Gallery";
 import { PageHeader } from "@/components/PageHeader";
 import { RatingBadges } from "@/components/Ratings";
@@ -14,7 +15,6 @@ import { hostOf, placeLabel } from "@/lib/format";
 import { breadcrumbs, venueData } from "@/lib/jsonld";
 import { placedTitle, venueAlt } from "@/lib/seo";
 import { SPORT_NAMES, type Sport, type Venue } from "@/lib/sports";
-import { SURFACES } from "@/lib/surfaces";
 import { coverPhoto, groupTrips } from "@/lib/tiles";
 import { BTN_PRIMARY, H2, LINK_QUIET, SECTION, SUBSECTION } from "@/lib/ui";
 
@@ -44,9 +44,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // "6 clay courts", "2 indoor hard courts", "Courts"
-function courtLabel(c: Venue["courts"][number]) {
+// "3 indoor clay courts" and "for tennis"; a venue that doesn't give a number just has "Courts"
+function courtFact(c: Venue["courts"][number]) {
   const words = [c.count, c.indoor ? "indoor" : null, c.surface?.toLowerCase(), c.count === 1 ? "court" : "courts"].filter(Boolean).join(" ");
-  return words.replace(/^./, (ch) => ch.toUpperCase());
+  return { value: words.replace(/^./, (ch) => ch.toUpperCase()), detail: `for ${(SPORT_NAMES[c.sport as Sport] ?? c.sport).toLowerCase()}` };
 }
 
 export default async function VenuePage({ params }: Props) {
@@ -91,22 +92,17 @@ export default async function VenuePage({ params }: Props) {
 
       <Gallery photos={venue.photos} sport={sport} title={venue.name} alt={venueAlt(venue)} />
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_380px] xl:gap-x-14">
         <div className="min-w-0">
-          {venue.courts.length > 0 && (
-            <dl aria-label="Courts" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {venue.courts.map((c, i) => (
-                <div key={i} className="flex flex-col-reverse rounded-2xl px-5 py-4 text-white" style={{ backgroundColor: SURFACES[c.sport as Sport]?.court ?? SURFACES.tennis.court }}>
-                  <dt className="mt-0.5 text-[0.875rem]">{SPORT_NAMES[c.sport as Sport] ?? c.sport}</dt>
-                  <dd className="text-[1.25rem] leading-tight font-extrabold tracking-[-0.02em]">{courtLabel(c)}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
           {venue.description && (
             <Section title={`About ${venue.name}`}>
               <p className="max-w-[65ch] text-[1.0625rem] leading-relaxed">{venue.description}</p>
+            </Section>
+          )}
+
+          {venue.courts.length > 0 && (
+            <Section title="Courts">
+              <FactList label="Courts" items={venue.courts.map((c) => ({ icon: CourtIcon, ...courtFact(c) }))} />
             </Section>
           )}
 
@@ -178,8 +174,8 @@ export default async function VenuePage({ params }: Props) {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className={SUBSECTION}>
-      <h2 className="mb-4 text-[1.375rem] font-extrabold tracking-[-0.02em]">{title}</h2>
+    <section className={`${SUBSECTION} first:mt-0`}>
+      <h2 className={`mb-5 ${H2}`}>{title}</h2>
       {children}
     </section>
   );

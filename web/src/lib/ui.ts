@@ -16,9 +16,9 @@
 export const PAGE = "mx-auto max-w-[1464px] px-4 sm:px-8 lg:px-[min(5vw,4.5rem)]";
 
 // The space above every section of a page: 56px on phones, 72px from laptops up. One gap everywhere,
-// so a page keeps one rhythm; sections inside a column (a trip's details) use the smaller one.
+// so a page keeps one rhythm; sections inside a column (a trip's or venue's details) use the smaller one, 48px and 64px.
 export const SECTION = "mt-14 lg:mt-18";
-export const SUBSECTION = "mt-10 lg:mt-12";
+export const SUBSECTION = "mt-12 lg:mt-16";
 
 // A section's heading, the same size above cards, pills, a table or the questions.
 export const H2 = "text-[1.625rem] leading-tight font-extrabold tracking-[-0.02em]";

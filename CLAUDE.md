@@ -101,10 +101,15 @@ the admin tab is "Marketplaces & directories".
 - Page headers use `web/src/components/PageHeader.tsx`: heading and introduction on the left (60%), a photo, facts
   or the sport pills on the right (40%), one stack below 1024px. Headings get no `max-w-[..ch]` cap; introductions stop at 70ch.
   One pill under the introduction goes in `action`.
+  Trip pages are the exception: the name runs the full width, with one row under it, facts on the left and Save and
+  Compare on the right. In two columns the facts wrapped and sat above the name (owner, 1 Jan 2027).
 - Every section starts with `SECTION` (56px above it on phones, 72px from laptops up) and uses `H2` for its heading, both in
-  `ui.ts`; sections inside a column use `SUBSECTION`. The gaps had drifted to 40, 48, 56 and 64px (owner, 1 Jan 2027).
+  `ui.ts`; sections inside a column (trip and venue details) use `SUBSECTION`, 48px and 64px. The gaps had drifted to 40, 48, 56 and 64px (owner, 1 Jan 2027).
 - Trip cards carry as few labels as they can: the format only where the list mixes formats (`showFormat`), and the level
   only when it isn't "All levels" (owner, 1 Jan 2027).
+- Trip and venue facts are plain lines with an icon (`program/FactList.tsx`, `lib/trip-facts.ts`), and only what the page
+  doesn't say elsewhere. The coloured court box they used to sit in is gone: don't bring it back (owner, 1 Jan 2027). The
+  booking card may repeat the dates and length. When no date has a price, "Price on request" is said once above the dates.
 - Fact bars run the full width from 1024px up. Country and format pills are as wide as their labels and wrap at the
   full width; even-width columns were tried and dropped (owner, 1 Jan 2027).
 
