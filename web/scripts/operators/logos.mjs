@@ -4,11 +4,15 @@
  *
  *   npm run operators:logos              download each logoSource we don't have yet
  *   npm run operators:logos -- --all     download every one again
+ *   npm run operators:logos -- --marks   download each operator's square icon (markSource), or find one: the
+ *                                        home screen icon its own site names
  *   npm run operators:logos -- --check   instead, look for each base, email, phone and review link on
  *                                        the page named as its source, and suggest logos where none is set
  *
  * A logo is trimmed, shrunk and saved as public/logos/<slug>.webp, and data/operator-logos.json records
- * its size and the colour it needs behind it (many are white, made for a dark header).
+ * its size and the colour it needs behind it (many are white, made for a dark header). Each also gets a
+ * one-colour white copy for the footer's moving row. A logo the owner sent us is a file in
+ * scripts/operators/supplied, named by logoFile or markFile instead of a source page.
  * Run it where the operators' sites can be reached. Never work around a site's bot check.
  */
 import { createHash } from "node:crypto";
@@ -55,22 +59,87 @@ async function backdrop(image) {
   return seen && light / seen > 0.6 ? INK : WHITE;
 }
 
-async function download(slug) {
-  const source = profiles[slug].logoSource;
-  const res = await get(source);
+const SUPPLIED = path.join(WEB, "scripts", "operators", "supplied");
+const save = async (name, data) => {
+  const file = `${name}-${createHash("sha256").update(data).digest("hex").slice(0, 8)}.webp`;
+  await writeFile(path.join(OUT, file), data);
+  return `/logos/${file}`;
+};
+
+async function original(url) {
+  const res = await get(url);
   const type = res.headers.get("content-type") ?? "";
   if (!res.ok || !/image|octet-stream/.test(type)) throw new Error(`${res.status} ${type}`);
-  const original = Buffer.from(await res.arrayBuffer());
-  const opened = sharp(original, { density: 300 });
-  // an opaque logo keeps its own margin; a transparent one is cut to its edges
+  return Buffer.from(await res.arrayBuffer());
+}
+
+// The logo in white alone: the further a pixel is from the logo's background, the more solid it is.
+async function inWhite(image, background) {
+  const { data, info } = await sharp(image).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const bg = [1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16));
+  const far = [];
+  for (let i = 0; i < data.length; i += 4) far.push((data[i + 3] / 255) * Math.hypot(data[i] - bg[0], data[i + 1] - bg[1], data[i + 2] - bg[2]));
+  // a pale or grey logo is as white as a black one; faint noise in the background is nothing
+  const strong = far.filter((d) => d > 40).sort((a, b) => a - b);
+  const full = Math.max(60, (strong[Math.floor(strong.length * 0.5)] ?? 255) * 0.9);
+  for (let i = 0; i < data.length; i += 4) {
+    const solid = Math.min(1, Math.max(0, (far[i / 4] - 12) / (full - 12)));
+    data.set([255, 255, 255, Math.round(solid * 255)], i);
+  }
+  return sharp(data, { raw: info }).trim({ background: "#ffffff00", threshold: 20 }).webp({ quality: 90, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
+}
+
+async function download(slug) {
+  const { logoSource, logoFile } = profiles[slug];
+  const source = logoFile ?? logoSource;
+  const opened = sharp(logoFile ? await readFile(path.join(SUPPLIED, logoFile)) : await original(logoSource), { density: 300 });
+  // an opaque logo keeps its own margin, except one we were sent; a transparent one is cut to its edges
   const { hasAlpha } = await opened.metadata();
-  const cut = hasAlpha ? opened.trim() : opened;
+  const cut = hasAlpha || logoFile ? opened.trim({ threshold: 24 }) : opened;
   const { data, info } = await cut.resize({ ...MAX, fit: "inside", withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
-  const hash = createHash("sha256").update(data).digest("hex").slice(0, 8);
-  const file = `${slug}-${hash}.webp`;
-  await writeFile(path.join(OUT, file), data);
-  logos[slug] = { file: `/logos/${file}`, width: info.width, height: info.height, background: await backdrop(data), source };
+  logos[slug] = { ...logos[slug], file: await save(slug, data), width: info.width, height: info.height, background: await backdrop(data), source };
+  await whiten(slug, data);
   console.log(`ok    ${slug} ${info.width}x${info.height} on ${logos[slug].background}`);
+}
+
+async function whiten(slug, image) {
+  const { data, info } = await inWhite(image, logos[slug].background);
+  logos[slug].white = { file: await save(`${slug}-white`, data), width: info.width, height: info.height };
+}
+
+// The square icon a site names for phones' home screens, biggest first; its plain favicon only when it's big enough.
+async function findMark(website) {
+  const res = await get(website);
+  if (!res.ok) throw new Error(`site not read (${res.status})`);
+  const html = await res.text();
+  const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(([t]) => t).filter((t) => /rel=["']?[^"'>]*(apple-touch-icon|icon)/i.test(t) && !/mask-icon/i.test(t));
+  const found = tags
+    .map((t) => ({ href: t.match(/href=["']?([^"'\s>]+)/i)?.[1], touch: /apple-touch/i.test(t), size: Number(t.match(/sizes=["']?(\d+)/i)?.[1] ?? 0) }))
+    .filter((t) => t.href && !t.href.startsWith("data:"))
+    .sort((a, b) => Number(b.touch) - Number(a.touch) || b.size - a.size)
+    .map((t) => new URL(t.href.replaceAll("&amp;", "&"), res.url).href);
+  return [...new Set([...found, new URL("/apple-touch-icon.png", res.url).href])];
+}
+
+const MARK = 160;
+async function mark(slug) {
+  const { markSource, markFile, website } = profiles[slug];
+  const tries = markFile ? [markFile] : markSource ? [markSource] : await findMark(website);
+  const why = [];
+  for (const source of tries) {
+    try {
+      const image = sharp(markFile ? await readFile(path.join(SUPPLIED, markFile)) : await original(source), { density: 300 });
+      const { width, height } = await image.metadata();
+      if (Math.min(width, height) < 64 || Math.max(width, height) / Math.min(width, height) > 1.15) throw new Error(`${width}x${height}`);
+      const { data } = await image.resize({ width: MARK, height: MARK, fit: "contain", background: "#ffffff00", withoutEnlargement: true }).webp({ quality: 90, alphaQuality: 100 }).toBuffer({ resolveWithObject: true });
+      logos[slug] = { ...logos[slug], mark: { file: await save(`${slug}-mark`, data), background: await backdrop(data), source } };
+      console.log(`ok    ${slug} mark ${width}x${height} ${source}`);
+      return;
+    } catch (e) {
+      why.push(`${source} ${e.message}`);
+    }
+  }
+  console.log(`none  ${slug} ${why.join(" | ")}`);
 }
 
 const digits = (s) => s.replace(/\D/g, "");
@@ -111,7 +180,15 @@ if (process.argv.includes("--check")) {
   await each(slugs, check);
 } else {
   await mkdir(OUT, { recursive: true });
-  const wanted = slugs.filter((s) => profiles[s].logoSource && (process.argv.includes("--all") || logos[s]?.source !== profiles[s].logoSource));
-  await each(wanted, (slug) => download(slug).catch((e) => console.log(`FAIL  ${slug} ${e.message} ${profiles[slug].logoSource}`)));
+  const all = process.argv.includes("--all");
+  const fail = (slug) => (e) => console.log(`FAIL  ${slug} ${e.message}`);
+  if (process.argv.includes("--marks")) {
+    // "none" in markSource: we looked, and the site's icon is its web builder's or unreadable
+    await each(slugs.filter((s) => profiles[s].markSource !== "none" && (all || !logos[s]?.mark)), (slug) => mark(slug).catch(fail(slug)));
+  } else {
+    await each(slugs.filter((s) => (profiles[s].logoFile ?? profiles[s].logoSource) && (all || logos[s]?.source !== (profiles[s].logoFile ?? profiles[s].logoSource))), (slug) => download(slug).catch(fail(slug)));
+    // a logo we already have only needs its white copy
+    await each(slugs.filter((s) => logos[s]?.file && !logos[s].white), async (slug) => whiten(slug, await readFile(path.join(WEB, "public", logos[slug].file))));
+  }
   await writeFile(LOGOS, JSON.stringify(Object.fromEntries(Object.entries(logos).sort()), null, 2) + "\n");
 }

@@ -14,7 +14,8 @@
       }
     ],
     "reviewsSource": "https://activeaway.com/",
-    "logoSource": "https://activeaway.com/cdn-cgi/imagedelivery/-aT8Z2F9gGvZ9fdofZcCaQ/4a4fae2f-b29c-4e69-5a9e-acf953fd3c00/w=640"
+    "logoFile": "active-away-logo.png",
+    "markFile": "active-away-mark.png"
   },
   "aurora-anguilla-resort-golf-club": {
     "website": "https://www.auroraanguilla.com/",
