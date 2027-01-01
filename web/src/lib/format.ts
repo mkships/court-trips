@@ -51,6 +51,12 @@ export const longDay = (iso: string) => day(iso, { day: "numeric", month: "long"
 // "12 May": a date chip on a trip card (the full range is in its tooltip)
 export const shortDay = (iso: string) => day(iso, { day: "numeric", month: "short" });
 
+// "24–29 Oct", "22 Apr – 1 May": a range under a heading that gives its month and year
+export const shortRange = ({ start, end }: { start: string; end: string }) => dateRange({ start, end, scheduleNotes: null }).replace(/ \d{4}/g, "");
+
+// "2027-04" -> "April 2027"
+export const monthName = (month: string) => day(`${month}-01`, { month: "long", year: "numeric" });
+
 // How a date's availability is named and dotted, wherever dates are listed.
 export const SESSION_STATUS = {
   available: { label: "Available", dot: "bg-ok" },

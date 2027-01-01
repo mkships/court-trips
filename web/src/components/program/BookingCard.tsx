@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
+import { DatePicker } from "@/components/DatePicker";
 import { ListedPrice, Money } from "@/components/Currency";
 import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, tripLength } from "@/lib/format";
-import { BTN_PRIMARY, LINK, PILL } from "@/lib/ui";
+import { BTN_PRIMARY, PILL } from "@/lib/ui";
 import type { ProgramDetail } from "@/lib/sports";
 
 type Session = ProgramDetail["sessions"][number] | null;
@@ -24,6 +25,12 @@ const goHref = (program: ProgramDetail, session: Session) =>
 function price(program: ProgramDetail, session: Session) {
   const amount = session?.price ?? program.priceMin;
   return amount != null && program.currency ? { amount, currency: program.currency } : null;
+}
+
+// The first few dates, plus the selected one when it's later than those, so the card always shows what's picked.
+function shownDates(sessions: ProgramDetail["sessions"], selected: Session) {
+  const first = sessions.slice(0, SHOWN_DATES);
+  return !selected || first.some((s) => s.start === selected.start) ? first : [...first.slice(0, -1), selected];
 }
 
 function SummaryRow({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
@@ -59,7 +66,7 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
         <div className="mt-5">
           <p className="text-[0.8125rem] font-extrabold">Choose dates</p>
           <ul className="mt-2 flex flex-wrap gap-2">
-            {program.sessions.slice(0, SHOWN_DATES).map((s) => {
+            {shownDates(program.sessions, session).map((s) => {
               const on = s.start === session?.start;
               return (
                 <li key={s.start}>
@@ -82,9 +89,11 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
             })}
           </ul>
           {others > SHOWN_DATES && (
-            <a href="#dates" className={`mt-3 inline-block text-[0.9375rem] ${LINK}`}>
-              All {others} dates
-            </a>
+            <div className="mt-3">
+              <DatePicker dates={program.sessions} selected={session?.start} title={program.title}>
+                All {others} dates
+              </DatePicker>
+            </div>
           )}
         </div>
       ) : (
