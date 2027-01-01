@@ -4,7 +4,7 @@
 //
 // Keep them true whatever is listed this month: no counts, prices or dates (the page shows those live,
 // under the introduction) and nothing that reads as first-hand experience. A page with no entry here
-// shows its live facts alone.
+// shows its live facts alone, after one plain sentence on a sport-and-country page (placeIntro).
 
 export const INTROS: Record<string, string> = {
   "/tennis":

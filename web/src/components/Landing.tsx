@@ -7,6 +7,7 @@ import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
 import { BookDirectIcon, CompareIcon, FindIcon, PeopleIcon, TicketIcon } from "@/components/icons";
+import { TripTable } from "@/components/TripTable";
 import { INTROS } from "@/content/landing";
 import { countryLabel, inCountry } from "@/lib/country-info";
 import { getRates } from "@/lib/currency";
@@ -23,6 +24,7 @@ import {
   landingHeading,
   landingHref,
   landingPages,
+  placeIntro,
   some,
   sportsIn,
   tilesFor,
@@ -31,7 +33,7 @@ import {
   type MenuLink,
 } from "@/lib/landing";
 import { withBrand } from "@/lib/seo";
-import { SPORT_NAMES, type Listing, type Sport, type Trip } from "@/lib/sports";
+import { SPORT_NAMES, type Listing, type Operator, type Sport, type Trip } from "@/lib/sports";
 import { coverPhoto, groupTrips, programCount } from "@/lib/tiles";
 import { LINK, LINK_QUIET, PILL } from "@/lib/ui";
 
@@ -244,7 +246,7 @@ export async function LandingPage({ page }: { page: Landing }) {
   const crumbs = crumbsFor(page);
   const pages = landingPages(listings);
   const exists = (other: Landing) => pages.some((p) => landingHref(p) === landingHref(other));
-  const intro = INTROS[landingHref(page)];
+  const intro = INTROS[landingHref(page)] ?? (page.kind === "place" ? placeIntro(page, tiles) : undefined);
 
   // who runs these trips, and (for a country) where you can stay and play
   const slugs = new Set(trips.map((t) => t.programSlug));
@@ -266,7 +268,7 @@ export async function LandingPage({ page }: { page: Landing }) {
 
       {page.kind === "sport" && <SportHub page={page} listings={listings} tiles={tiles} exists={exists} />}
       {page.kind === "format" && <FormatPage page={page} listings={listings} trips={trips} exists={exists} />}
-      {page.kind === "place" && <PlacePage page={page} listings={listings} trips={trips} pages={pages} />}
+      {page.kind === "place" && <PlacePage page={page} listings={listings} trips={trips} pages={pages} operators={runners} />}
       {page.kind === "destination" && <DestinationPage page={page} tiles={tiles} pages={pages} exists={exists} />}
 
       {stays.length > 0 && country && (
@@ -399,8 +401,9 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
   );
 }
 
-// A sport in a country: all of its trips there, then the same sport elsewhere and other sports here.
-function PlacePage({ page, listings, trips, pages }: { page: Extract<Landing, { kind: "place" }>; listings: Listing[]; trips: Trip[]; pages: Landing[] }) {
+// A sport in a country: all of its trips there, as cards and as a table, then the same sport elsewhere and other sports here.
+type PlacePageProps = { page: Extract<Landing, { kind: "place" }>; listings: Listing[]; trips: Trip[]; pages: Landing[]; operators: Operator[] };
+function PlacePage({ page, listings, trips, pages, operators }: PlacePageProps) {
   const { sport, country } = page;
   const name = SPORT_NAMES[sport];
   const exists: Exists = (other) => pages.some((p) => landingHref(p) === landingHref(other));
@@ -420,6 +423,8 @@ function PlacePage({ page, listings, trips, pages }: { page: Extract<Landing, { 
         {plural(trips.length, `${name.toLowerCase()} trip`)} {inCountry(country)}, soonest first
       </SectionTitle>
       <TripGrid trips={trips} sport={sport} />
+      <SectionTitle>Compare dates and prices</SectionTitle>
+      <TripTable trips={trips} operators={operators} caption={`${name} trips ${inCountry(country)}: dates, prices, levels and operators`} />
       <Pills title={`${name} in other countries`} links={countryLinks(sport, listings, exists, country)} />
       <Pills
         title={`Also ${inCountry(country)}`}

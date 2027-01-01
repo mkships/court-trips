@@ -28,7 +28,7 @@ const CRUMBS = [
 const CONTINENT_ORDER: Continent[] = ["Europe", "North America", "Asia", "South America", "Africa", "Oceania", "Antarctica"];
 
 // Every country with a trip, by continent. A country with enough trips has its own page
-// (src/lib/landing.ts); the others open the search for the sport they have most of.
+// (src/lib/landing.ts); the others open their main sport's page there, or the search for it.
 export default async function DestinationsPage() {
   const { listings } = await getHomeData();
   const byCountry = new Map<string, Listing[]>();
@@ -38,12 +38,15 @@ export default async function DestinationsPage() {
       const sports = sportsIn(tiles)
         .map((sport) => ({ sport, trips: programCount(tiles.filter((t) => t.sports.includes(sport))) }))
         .sort((a, b) => b.trips - a.trips);
-      const hub = landingAt(landingHref({ kind: "destination", country }), listings);
+      // its hub, else its main sport's page there, else the search
+      const page =
+        landingAt(landingHref({ kind: "destination", country }), listings) ??
+        landingAt(landingHref({ kind: "place", sport: sports[0].sport, country }), listings);
       return {
         country,
         sports,
         trips: programCount(tiles),
-        href: hub ? landingHref(hub) : searchHref(sports[0].sport, "programs", { where: country }),
+        href: page ? landingHref(page) : searchHref(sports[0].sport, "programs", { where: country }),
         continent: continentOf(country),
       };
     })
