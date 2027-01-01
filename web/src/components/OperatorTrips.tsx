@@ -5,7 +5,7 @@ import { TILE_GRID, TripCard } from "@/components/Cards";
 import { convert, type Rates } from "@/lib/currency";
 import type { Listing, Sport } from "@/lib/sports";
 import { groupTrips } from "@/lib/tiles";
-import { INPUT } from "@/lib/ui";
+import { PILL } from "@/lib/ui";
 
 // with fewer trips than this, everything is already in view
 const MIN_TO_SORT = 4;
@@ -22,8 +22,10 @@ export function OperatorTrips({ tiles, rates }: { tiles: Listing[]; rates: Rates
   const trips = useMemo(() => {
     const shown = groupTrips(month ? tiles.filter((t) => t.start?.startsWith(month)) : tiles);
     if (order === "soonest") return shown;
-    // prices are in each trip's own currency, so compare them in one; a trip with no price goes last
-    const price = (t: (typeof shown)[number]) => (t.priceFrom != null && t.currency ? (convert(t.priceFrom, t.currency, "EUR", rates) ?? Infinity) : Infinity);
+    // Compare prices in one currency: the operator's own, which needs no exchange rates when all its
+    // trips share it. A trip with no price goes last.
+    const own = shown.find((t) => t.currency)?.currency ?? "EUR";
+    const price = (t: (typeof shown)[number]) => (t.priceFrom != null && t.currency ? (convert(t.priceFrom, t.currency, own, rates) ?? Infinity) : Infinity);
     return [...shown].sort((a, b) => {
       const [x, y] = [price(a), price(b)];
       return x === y ? 0 : x - y;
@@ -34,7 +36,7 @@ export function OperatorTrips({ tiles, rates }: { tiles: Listing[]; rates: Rates
 
   return (
     <section aria-labelledby={`${id}-title`} className="mt-12">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <h2 id={`${id}-title`} className="text-[1.375rem] font-extrabold tracking-[-0.02em]">
           Their trips
         </h2>
@@ -69,17 +71,21 @@ export function OperatorTrips({ tiles, rates }: { tiles: Listing[]; rates: Rates
   );
 }
 
+// looks like the menus above the results on /trips
 function Select({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: (readonly [string, string])[] }) {
   return (
-    <label className="min-w-0 flex-1 sm:flex-none">
-      <span className="mb-1.5 block text-[0.8125rem] font-extrabold">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={INPUT}>
+    <label className="relative block min-w-0 flex-1 sm:flex-none">
+      <span className="sr-only">{label}</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className={`w-full cursor-pointer appearance-none truncate py-1.5 pr-9 pl-4 text-[0.9375rem] sm:w-auto ${PILL}`}>
         {options.map(([v, text]) => (
           <option key={v} value={v}>
             {text}
           </option>
         ))}
       </select>
+      <svg viewBox="0 0 12 12" className="pointer-events-none absolute top-1/2 right-3.5 size-3 -translate-y-1/2" aria-hidden="true">
+        <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </label>
   );
 }

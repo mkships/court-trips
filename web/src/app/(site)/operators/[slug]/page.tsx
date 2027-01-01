@@ -12,6 +12,7 @@ import { countryLabel } from "@/lib/country-info";
 import { tripCounts } from "@/lib/counts";
 import { getRates } from "@/lib/currency";
 import { getHomeData, getOperator, getOperators, getUnderway } from "@/lib/db";
+import { searchHref } from "@/lib/filters";
 import { breadcrumbs, operatorData } from "@/lib/jsonld";
 import { landingHref, landingPages } from "@/lib/landing";
 import { operatorLogo, operatorProfile, telHref } from "@/lib/operators";
@@ -144,24 +145,17 @@ export default async function OperatorPage({ params }: Props) {
                 <h2 className="text-[0.8125rem] font-extrabold">Where they run trips</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {countries.map(({ country, trips }) => {
-                    const href = landingHref({ kind: "destination", country });
-                    const label = (
-                      <>
-                        <LinkIcon country={country} />
-                        {countryLabel(country)}
-                        <span className="font-normal text-ink-soft tabular-nums">{trips}</span>
-                      </>
-                    );
+                    const page = landingHref({ kind: "destination", country });
+                    // too few trips there for a page of its own: search for them instead
+                    const sport = (tiles.find((t) => t.country === country)?.sports[0] ?? "tennis") as Sport;
+                    const href = destinations.has(page) ? page : searchHref(sport, "programs", { where: country });
                     return (
                       <li key={country}>
-                        {destinations.has(href) ? (
-                          <Link href={href} className={`px-3.5 py-1.5 text-[0.9375rem] ${PILL}`}>
-                            {label}
-                          </Link>
-                        ) : (
-                          // too few trips there for a page of its own, so it isn't a link and doesn't look like one
-                          <span className="inline-flex items-center gap-2 px-1.5 py-1.5 text-[0.9375rem] font-semibold">{label}</span>
-                        )}
+                        <Link href={href} className={`px-3.5 py-1.5 text-[0.9375rem] ${PILL}`}>
+                          <LinkIcon country={country} />
+                          {countryLabel(country)}
+                          <span className="font-normal text-ink-soft tabular-nums">{trips}</span>
+                        </Link>
                       </li>
                     );
                   })}

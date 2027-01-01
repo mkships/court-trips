@@ -8,19 +8,20 @@ const SIZES = {
 } as const;
 
 // An operator's logo on a tile, or its initials when we have no logo from its own site. Every tile of a
-// size is equally tall; a wide logo gets a wider one so it stays readable. Decorative: the operator's
+// size is equally tall; a wide logo gets a wider one so it stays readable, unless `fill` makes
+// them all as wide as their column. Decorative: the operator's
 // name is always written beside it.
-export function OperatorLogo({ slug, name, size = "md", className = "" }: { slug: string | null; name: string; size?: keyof typeof SIZES; className?: string }) {
+export function OperatorLogo({ slug, name, size = "md", fill = false }: { slug: string | null; name: string; size?: keyof typeof SIZES; fill?: boolean }) {
   const { height, pad, widest, box, text } = SIZES[size];
   const logo = operatorLogo(slug);
-  const shape = `flex shrink-0 items-center justify-center overflow-hidden ring-1 ring-ink/10 ${box} ${className}`;
+  const shape = `flex shrink-0 items-center justify-center overflow-hidden ring-1 ring-ink/10 ${box}`;
   if (!logo)
     return (
-      <span aria-hidden="true" className={`bg-mist font-black tracking-[-0.02em] text-ink ${text} ${shape}`} style={{ height, width: height }}>
+      <span aria-hidden="true" className={`bg-mist font-black tracking-[-0.02em] text-ink ${text} ${shape}`} style={{ height, width: fill ? "100%" : height }}>
         {initials(name)}
       </span>
     );
-  const width = Math.round(height * Math.min(Math.max(logo.width / logo.height, 1), widest));
+  const width = fill ? "100%" : Math.round(height * Math.min(Math.max(logo.width / logo.height, 1), widest));
   return (
     <span className={shape} style={{ height, width, padding: pad, backgroundColor: logo.background }}>
       {/* a few KB, already at its size (scripts/operators/logos.mjs): next/image would add nothing */}

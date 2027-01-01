@@ -4,10 +4,10 @@ import { operatorLogo } from "@/lib/operators";
 import type { Operator } from "@/lib/sports";
 import { LINK, LINK_QUIET } from "@/lib/ui";
 
-const SHOWN = 12;
+const SHOWN = 8;
 
 // A quiet row of the operators' logos on the home page, each to its operator's page. Those whose logo
-// we have come first; the row scrolls sideways when it doesn't fit.
+// we have come first. One row of equal tiles on a laptop; on smaller screens it scrolls sideways.
 export function OperatorStrip({ operators }: { operators: Operator[] }) {
   if (operators.length === 0) return null;
   const shown = [...operators].sort((a, b) => Number(!!operatorLogo(b.slug)) - Number(!!operatorLogo(a.slug))).slice(0, SHOWN);
@@ -21,11 +21,11 @@ export function OperatorStrip({ operators }: { operators: Operator[] }) {
           All {operators.length} operators
         </Link>
       </div>
-      <ul className="-mx-4 mt-4 flex gap-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-1 sm:px-1 [&::-webkit-scrollbar]:hidden">
+      <ul className="-mx-4 mt-4 flex gap-4 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-1 sm:px-1 lg:grid lg:grid-cols-8 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
         {shown.map((o) => (
-          <li key={o.slug} className="w-32 shrink-0">
-            <Link href={`/operators/${o.slug}`} className={`flex flex-col items-start gap-2 rounded-xl ${LINK_QUIET}`}>
-              <OperatorLogo slug={o.slug} name={o.name} />
+          <li key={o.slug} className="w-32 shrink-0 lg:w-auto">
+            <Link href={`/operators/${o.slug}`} className={`flex flex-col gap-2 rounded-xl ${LINK_QUIET}`}>
+              <OperatorLogo slug={o.slug} name={o.name} fill />
               <span className="line-clamp-2 text-[0.8125rem] leading-snug">{o.name}</span>
             </Link>
           </li>
