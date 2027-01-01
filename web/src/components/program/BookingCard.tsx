@@ -75,9 +75,15 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
                     href={`?date=${s.start}`}
                     scroll={false}
                     aria-current={on ? "true" : undefined}
-                    className={`px-3.5 py-1.5 text-[0.9375rem] font-medium ${PILL} ${s.status === "sold_out" ? "line-through decoration-1" : ""}`}
+                    title={STATUS[s.status].label}
+                    className={`px-3.5 py-1.5 text-[0.9375rem] ${PILL} ${s.status === "sold_out" ? "text-ink-soft" : ""}`}
                   >
-                    {dateRange({ start: s.start, end: s.end, scheduleNotes: null })}
+                    {/* the same dots as the date list beside the card; the sold-out grey needs lightening on a selected (ink) pill */}
+                    <span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${on && s.status === "sold_out" ? "bg-white/50" : STATUS[s.status].dot}`} />
+                    <span className={s.status === "sold_out" ? "line-through decoration-1" : ""}>
+                      {dateRange({ start: s.start, end: s.end, scheduleNotes: null })}
+                    </span>
+                    <span className="sr-only">, {STATUS[s.status].label}</span>
                   </Link>
                 </li>
               );
