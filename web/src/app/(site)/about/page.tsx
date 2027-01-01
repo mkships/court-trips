@@ -4,7 +4,8 @@ import { CONTAINER, H1 } from "@/components/Browse";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
-import { BookDirectIcon, CheckIcon, CompareIcon, CrossIcon, FindIcon, PeopleIcon, TicketIcon } from "@/components/icons";
+import { Stats } from "@/components/Stats";
+import { BookDirectIcon, CheckIcon, CompareIcon, CrossIcon, FindIcon, FlagIcon, PeopleIcon, SuitcaseIcon, TicketIcon } from "@/components/icons";
 import { getHomeData, getOperators } from "@/lib/db";
 import { breadcrumbs, organization } from "@/lib/jsonld";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
@@ -51,9 +52,9 @@ const H2 = "text-[1.625rem] leading-tight font-black tracking-[-0.03em] text-bal
 export default async function AboutPage() {
   const [{ listings }, operators] = await Promise.all([getHomeData(), getOperators()]);
   const facts = [
-    [groupTrips(listings).length, "trips"],
-    [new Set(listings.map((l) => l.country).filter(Boolean)).size, "countries"],
-    [operators.length, "operators"],
+    { icon: SuitcaseIcon, value: groupTrips(listings).length, label: "trips" },
+    { icon: FlagIcon, value: new Set(listings.map((l) => l.country).filter(Boolean)).size, label: "countries" },
+    { icon: BookDirectIcon, value: operators.length, label: "operators" },
   ];
 
   return (
@@ -68,14 +69,7 @@ export default async function AboutPage() {
             Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
             run them.
           </p>
-          <dl className="mt-7 flex flex-wrap gap-x-10 xl:mt-9 xl:gap-x-14 gap-y-4">
-            {facts.map(([value, label]) => (
-              <div key={label} className="flex flex-col-reverse">
-                <dt className="text-[0.9375rem] text-ink-soft">{label}</dt>
-                <dd className="text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums xl:text-[2.5rem]">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <Stats items={facts} className="mt-7 xl:mt-9" />
         </div>
         <Illustration eager className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[440px]" />
       </div>

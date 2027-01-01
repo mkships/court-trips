@@ -264,6 +264,35 @@ export function FindIcon(props: IconProps) {
   );
 }
 
+// --- what Court Trips covers, in numbers (home and about pages) -------------------------------
+
+export function SuitcaseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="8" width="18" height="11.5" rx="2.5" fill={fill(props.accent)} />
+      <path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M7.5 8v11.5M16.5 8v11.5" />
+    </Icon>
+  );
+}
+
+export function FlagIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5.5 4.5c2.3-1.3 4.6-1.3 7 0s4.7 1.3 7 0v9c-2.3 1.3-4.6 1.3-7 0s-4.7-1.3-7 0v-9Z" fill={fill(props.accent)} />
+      <path d="M5.5 3v18" />
+    </Icon>
+  );
+}
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" fill={fill(props.accent)} />
+      <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z" />
+    </Icon>
+  );
+}
+
 export function CompareIcon(props: IconProps) {
   return (
     <Icon {...props}>

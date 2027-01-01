@@ -7,7 +7,8 @@ import { HomeHero } from "@/components/HomeHero";
 import { Illustration } from "@/components/Illustration";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsletterForm } from "@/components/NewsletterForm";
-import { BookDirectIcon, CompareIcon, FindIcon } from "@/components/icons";
+import { Stats } from "@/components/Stats";
+import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, GlobeIcon, SuitcaseIcon } from "@/components/icons";
 import { continentOf } from "@/lib/country-info";
 import { getHomeData, getOperators } from "@/lib/db";
 import { organization, website } from "@/lib/jsonld";
@@ -112,18 +113,14 @@ export default async function Home() {
               Court Trips helps you find coached tennis, pickleball and padel trips, and book direct with the people who
               run them.
             </p>
-            <dl className="mt-6 flex flex-wrap gap-x-10 xl:mt-9 xl:gap-x-14 gap-y-4">
-              {[
-                [atLeast(trips.length), "trips"],
-                [atLeast(countries.size), "countries"],
-                [continents, continents === 1 ? "continent" : "continents"],
-              ].map(([value, label]) => (
-                <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-[0.9375rem] text-ink-soft">{label}</dt>
-                  <dd className="text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums xl:text-[2.5rem]">{value}</dd>
-                </div>
-              ))}
-            </dl>
+            <Stats
+              className="mt-6 xl:mt-9"
+              items={[
+                { icon: SuitcaseIcon, value: atLeast(trips.length), label: "trips" },
+                { icon: FlagIcon, value: atLeast(countries.size), label: "countries" },
+                { icon: GlobeIcon, value: continents, label: continents === 1 ? "continent" : "continents" },
+              ]}
+            />
           </div>
           <Illustration className="mx-auto h-auto w-[220px] md:w-[320px] xl:w-[440px]" />
         </div>
