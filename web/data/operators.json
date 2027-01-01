@@ -40,7 +40,8 @@
     "logoSource": "https://betterpickleball.com/wp-content/uploads/2021/08/Better-Pickleball-Logo-2023.png"
   },
   "cape-columbia-pickleball": {
-    "website": "https://www.capecolumbiapickleball.com/"
+    "website": "https://www.capecolumbiapickleball.com/",
+    "logoSource": "https://www.capecolumbiapickleball.com/cdn/shop/files/Cape_Columbia_PC_Logo.jpg?v=1763595550"
   },
   "curtain-bluff": {
     "website": "https://curtainbluff.com/",
@@ -72,7 +73,8 @@
   "engage-pickleball": {
     "website": "https://engagepickleball.com/",
     "bio": "Engage Pickleball is a US maker of pickleball paddles and clothing that also runs training camps.",
-    "bioSource": "https://engagepickleball.com/"
+    "bioSource": "https://engagepickleball.com/",
+    "logoSource": "https://engagepickleball.com/cdn/shop/files/Large_Logo_Engage_P_P-Black.png?v=1788135920"
   },
   "go-tennisurlaub": {
     "website": "https://www.go-tennisurlaub.com/",
@@ -100,7 +102,8 @@
     "base": "Horseshoe Bay, Texas, United States",
     "baseSource": "https://www.hsbresort.com/contact-hours/",
     "phone": "877-611-0112",
-    "contactSource": "https://www.hsbresort.com/contact-hours/"
+    "contactSource": "https://www.hsbresort.com/contact-hours/",
+    "logoSource": "https://www.hsbresort.com/content/themes/base/assets/img/icons/logo-header-desktop.svg?v=1686202173"
   },
   "img-academy": {
     "website": "https://www.imgacademy.com/",
@@ -110,7 +113,8 @@
     "baseSource": "https://www.imgacademy.com/",
     "email": "info@imgacademy.com",
     "phone": "+1 800-872-6425",
-    "contactSource": "https://www.imgacademy.com/"
+    "contactSource": "https://www.imgacademy.com/",
+    "logoSource": "https://www.imgacademy.com/sites/default/files/IMGA+_Logo_Primary_2022_Blue.png"
   },
   "john-newcombe-tennis-ranch": {
     "website": "https://newktennis.com/",
@@ -191,7 +195,8 @@
     "base": "Bandar Baru Enstek, Negeri Sembilan, Malaysia",
     "baseSource": "https://www.mouratoglou.epsomcollege.edu.my/",
     "email": "events@epsomschool.com",
-    "contactSource": "https://www.mouratoglou.epsomcollege.edu.my/"
+    "contactSource": "https://www.mouratoglou.epsomcollege.edu.my/",
+    "logoSource": "https://images.squarespace-cdn.com/content/v1/65b32c0c6f5820180eea2f84/be095c38-80cb-40ab-8daf-d7f410b3cf9b/Logo+MA+I+Malaysia+-+Horizontal+-+Black.png?format=1500w"
   },
   "mouratoglou-tennis-center-bali": {
     "website": "https://www.mouratoglou.com/en/international/bali/",
@@ -344,7 +349,8 @@
   "tyson-mcguffin-pickleball": {
     "website": "https://tysonmcguffin.com/",
     "bio": "Tyson McGuffin is a professional pickleball player and coach who runs his own pickleball camps.",
-    "bioSource": "https://tysonmcguffin.com/"
+    "bioSource": "https://tysonmcguffin.com/",
+    "logoSource": "https://tysonmcguffin.com/cdn/shop/files/TM_Signature_Logo_Gold.png?v=1750361030"
   },
   "van-der-meer-tennis": {
     "website": "https://vandermeertennis.com/",
