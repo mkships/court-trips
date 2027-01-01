@@ -5,7 +5,8 @@ import { CountryFlag } from "@/components/CountryFlag";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { continentOf, countryLabel, type Continent } from "@/lib/country-info";
-import { getHomeData } from "@/lib/db";
+import { countLine, tripCounts } from "@/lib/counts";
+import { getHomeData, getUnderway } from "@/lib/db";
 import { searchHref } from "@/lib/filters";
 import { breadcrumbs } from "@/lib/jsonld";
 import { landingAt, landingHref, sportsIn } from "@/lib/landing";
@@ -36,7 +37,7 @@ const CONTINENT_ORDER: Continent[] = ["Europe", "North America", "Asia", "South 
 // Every country with a trip, by continent. A country with enough trips has its own page
 // (src/lib/landing.ts); the others open their main sport's page there, or the search for it.
 export default async function DestinationsPage() {
-  const { listings } = await getHomeData();
+  const [{ listings }, underway] = await Promise.all([getHomeData(), getUnderway()]);
   const byCountry = new Map<string, Listing[]>();
   for (const t of listings) if (t.country) byCountry.set(t.country, [...(byCountry.get(t.country) ?? []), t]);
   const countries = [...byCountry]
@@ -67,8 +68,9 @@ export default async function DestinationsPage() {
       <Crumbs crumbs={CRUMBS} />
       <h1 className={`mt-4 ${H1}`}>Destinations</h1>
       <p className="mt-5 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-        Coached tennis, pickleball and padel trips in {countries.length} countries. Pick a country to see what runs there.
+        Coached tennis, pickleball and padel trips by country. Pick a country to see what runs there.
       </p>
+      <p className="mt-3 font-semibold tabular-nums">{countLine(tripCounts(listings, underway))}</p>
       {continents.map(({ continent, countries: list }) => (
         <section key={continent} aria-labelledby={`in-${continent}`} className="mt-12">
           <h2 id={`in-${continent}`} className="text-[1.375rem] font-extrabold tracking-[-0.02em]">

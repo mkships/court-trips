@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTAINER, H1 } from "@/components/Browse";
+import { CONTAINER, CountryChips, H1 } from "@/components/Browse";
 import { OPERATOR_ITEM, OperatorCard, TILE_GRID, TripCard, VenueCard } from "@/components/Cards";
 import { CAROUSEL_ITEM, Carousel } from "@/components/Carousel";
 import { Money } from "@/components/Currency";
 import { JsonLd } from "@/components/JsonLd";
 import { LinkIcon } from "@/components/LinkIcon";
-import { BookDirectIcon, CompareIcon, FindIcon, PeopleIcon, TicketIcon } from "@/components/icons";
+import { BookDirectIcon, CompareIcon, FindIcon, FlagIcon, PeopleIcon, TicketIcon } from "@/components/icons";
 import { TripTable } from "@/components/TripTable";
 import { INTROS } from "@/content/landing";
 import { countryLabel, inCountry } from "@/lib/country-info";
+import { tripCounts, type TripCounts } from "@/lib/counts";
 import { getRates } from "@/lib/currency";
-import { getHomeData, getOperators } from "@/lib/db";
+import { getHomeData, getOperators, getUnderway } from "@/lib/db";
 import { faqsFor, shortMonth, type Faq } from "@/lib/faq";
 import { searchHref } from "@/lib/filters";
 import { PRICE_UNIT_NAMES } from "@/lib/format";
@@ -101,14 +102,20 @@ type BarFact = { icon: IconType; label: string; value: React.ReactNode; wide?: b
 // from "3" to a range of months, and the lines and even padding are what make that look deliberate.
 // It stays white so the icons keep their ink and yellow.
 // A tablet has no room for one row, so the bar is two by two, still only as wide as its facts. On a
-// phone it is full width: the two counts share a row, and the price and the dates (the long ones)
+// phone it is full width: the counts sit two to a row, and the price and the dates (the long ones)
 // take a row each.
-function FactBar({ facts }: { facts: Facts }) {
+function FactBar({ facts, counts }: { facts: Facts; counts: TripCounts }) {
   const { cheapest, firstMonth, lastMonth } = facts;
   const items: BarFact[] = [
-    { icon: FindIcon, label: facts.trips === 1 ? "trip" : "trips", value: facts.trips },
-    { icon: BookDirectIcon, label: facts.operators.length === 1 ? "operator" : "operators", value: facts.operators.length },
+    { icon: FindIcon, label: facts.trips === 1 ? "trip" : "trips", value: counts.trips },
+    { icon: CompareIcon, label: counts.dates === 1 ? "upcoming date" : "upcoming dates", value: counts.dates },
   ];
+  // on a country's own page "1 country" says nothing
+  if (counts.countries > 1) items.push({ icon: FlagIcon, label: "countries", value: counts.countries });
+  items.push(
+    { icon: BookDirectIcon, label: facts.operators.length === 1 ? "operator" : "operators", value: facts.operators.length },
+  );
+  const numbers = items.length;
   if (cheapest)
     items.push({
       icon: TicketIcon,
@@ -127,12 +134,15 @@ function FactBar({ facts }: { facts: Facts }) {
     // the hairlines are the gaps: one pixel of the rule colour showing between white cells
     <dl
       aria-label="What's listed"
-      className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule sm:w-fit sm:grid-cols-[auto_auto] lg:flex"
+      className={`mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-rule ring-1 ring-rule sm:w-fit ${
+        // six facts need a wide screen for one row; until then, two rows of three
+        items.length === 6 ? "sm:grid-cols-[repeat(3,auto)] xl:flex" : "sm:grid-cols-[auto_auto] lg:flex"
+      }`}
     >
       {items.map(({ icon: Icon, label, value, wide }, i) => (
         <div
           key={label}
-          className={`grid grid-cols-[auto_1fr] items-center gap-x-3 bg-white px-4 py-3.5 sm:px-5 ${wide ? "max-sm:col-span-2" : ""} ${
+          className={`grid grid-cols-[auto_1fr] items-center gap-x-3 bg-white px-4 py-3.5 sm:px-5 ${wide || (numbers % 2 === 1 && i === numbers - 1) ? "max-sm:col-span-2" : ""} ${
             // an odd fact out fills its row, so the bar never shows an empty cell
             items.length % 2 === 1 && i === items.length - 1 ? "sm:max-lg:col-span-2" : ""
           }`}
@@ -238,7 +248,7 @@ export async function landingMetadata(page: Landing): Promise<Metadata> {
 }
 
 export async function LandingPage({ page }: { page: Landing }) {
-  const [{ listings, venues }, operators, rates] = await Promise.all([getHomeData(), getOperators(), getRates()]);
+  const [{ listings, venues }, operators, rates, underway] = await Promise.all([getHomeData(), getOperators(), getRates(), getUnderway()]);
   const tiles = tilesFor(page, listings);
   const trips = groupTrips(tiles);
   const facts = factsFor(tiles, rates);
@@ -264,7 +274,7 @@ export async function LandingPage({ page }: { page: Landing }) {
         {intro && `${intro} `}
         {liveLine(page, facts)}
       </p>
-      <FactBar facts={facts} />
+      <FactBar facts={facts} counts={tripCounts(tiles, underway)} />
 
       {page.kind === "sport" && <SportHub page={page} listings={listings} tiles={tiles} exists={exists} />}
       {page.kind === "format" && <FormatPage page={page} listings={listings} trips={trips} exists={exists} />}
@@ -385,11 +395,12 @@ function FormatPage({ page, listings, trips, exists }: { page: Extract<Landing, 
     });
   return (
     <>
+      <CountryChips sport={sport} values={{ format: page.format }} tiles={listings.filter((t) => t.sports.includes(sport) && t.category === page.format)} />
       <Pills title={`More ${name.toLowerCase()} trips`} links={[...others, { href: `/${sport}`, label: `All ${name.toLowerCase()}`, sport }]} />
       <SectionTitle
         action={
           <Link href={searchHref(sport, "programs", { format: page.format })} className={`text-[0.9375rem] ${LINK}`}>
-            Filter by country, month and level
+            Filter by country, price and month
           </Link>
         }
       >
@@ -416,7 +427,7 @@ function PlacePage({ page, listings, trips, pages, operators }: PlacePageProps) 
       <SectionTitle
         action={
           <Link href={searchHref(sport, "programs", { where: country })} className={`text-[0.9375rem] ${LINK}`}>
-            Filter by month, level and format
+            Filter by price, month and level
           </Link>
         }
       >
