@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PillLink } from "@/components/PillLink";
 import { CONTAINER, H1 } from "@/components/Browse";
-import { TILE_GRID, TripCard } from "@/components/Cards";
-import { ExternalIcon } from "@/components/icons";
+import { CompareIcon, ExternalIcon, FlagIcon, MailIcon, PhoneIcon, SuitcaseIcon } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
-import { RatingBadges } from "@/components/Ratings";
-import { getHomeData, getOperator, getOperators } from "@/lib/db";
+import { LinkIcon } from "@/components/LinkIcon";
+import { OperatorLogo } from "@/components/OperatorLogo";
+import { OperatorTrips } from "@/components/OperatorTrips";
+import { RatingBadges, Star } from "@/components/Ratings";
+import { countryLabel } from "@/lib/country-info";
+import { tripCounts } from "@/lib/counts";
+import { getRates } from "@/lib/currency";
+import { getHomeData, getOperator, getOperators, getUnderway } from "@/lib/db";
+import { searchHref } from "@/lib/filters";
 import { breadcrumbs, operatorData } from "@/lib/jsonld";
+import { landingHref, landingPages } from "@/lib/landing";
+import { operatorLogo, operatorProfile, telHref } from "@/lib/operators";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
-import { coverPhoto, groupTrips } from "@/lib/tiles";
-import { LINK, LINK_QUIET } from "@/lib/ui";
+import { busiestCountries, coverPhoto } from "@/lib/tiles";
+import { BTN_OUTLINE, BTN_PRIMARY, LINK_QUIET, PILL } from "@/lib/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -38,23 +47,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const host = (url: string) => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-};
+// full width on a phone, where "Visit Aurora Anguilla Resort & Golf Club" takes two lines
+const ACTION = `px-5 py-3 text-[1rem] ${BTN_OUTLINE}`;
 
 export default async function OperatorPage({ params }: Props) {
   const operator = await getOperator((await params).slug);
   if (!operator) notFound();
-  const { listings } = await getHomeData();
+  const [{ listings }, underway, rates] = await Promise.all([getHomeData(), getUnderway(), getRates()]);
   const mine = new Set(operator.programSlugs);
   const tiles = listings.filter((t) => mine.has(t.programSlug));
-  const cards = groupTrips(tiles);
+  const counts = tripCounts(tiles, underway);
   const sports = SPORTS.filter((s) => tiles.some((t) => t.sports.includes(s)));
-  const countries = [...new Set(tiles.map((t) => t.country).filter(Boolean))];
+  const profile = operatorProfile(operator);
+  const countries = busiestCountries(tiles);
+  // an operator whose dates are on request has none to count
+  const stats = [
+    { icon: SuitcaseIcon, value: counts.trips, label: counts.trips === 1 ? "trip" : "trips" },
+    { icon: CompareIcon, value: counts.dates, label: counts.dates === 1 ? "upcoming date" : "upcoming dates" },
+    { icon: FlagIcon, value: counts.countries, label: counts.countries === 1 ? "country" : "countries" },
+  ].filter((s) => s.value > 0);
+  const actions = profile.website || profile.phone || profile.email || profile.reviews.length > 0;
+  const destinations = new Set(landingPages(listings).filter((p) => p.kind === "destination").map(landingHref));
 
   return (
       <main className={CONTAINER}>
@@ -65,7 +78,7 @@ export default async function OperatorPage({ params }: Props) {
               { name: "Operators", href: "/operators" },
               { name: operator.name, href: `/operators/${operator.slug}` },
             ]),
-            operatorData(operator, sports),
+            operatorData({ ...operator, website: profile.website, description: profile.bio }, sports, operatorLogo(operator.slug)?.file),
           ]}
         />
         <Link href="/operators" className={`inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK_QUIET}`}>
@@ -74,32 +87,97 @@ export default async function OperatorPage({ params }: Props) {
           </svg>
           All operators
         </Link>
-        <h1 className={`mt-3 max-w-[22ch] ${H1}`}>{operator.name}</h1>
-        <p className="mt-4 text-[0.9375rem] text-ink-soft">
-          {[
-            `${cards.length} ${cards.length === 1 ? "trip" : "trips"}`,
-            sports.map((s) => SPORT_NAMES[s as Sport]).join(", "),
-            countries.join(", "),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
+
+        <header className="mt-5 grid gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-x-12">
+          <div>
+            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+              <OperatorLogo slug={operator.slug} name={operator.name} size="lg" />
+              <div className="min-w-0">
+                <h1 className={H1}>{operator.name}</h1>
+                <p className="mt-2.5 text-[0.9375rem] text-ink-soft">
+                  {[sports.map((s) => SPORT_NAMES[s as Sport]).join(", "), profile.base && `Based in ${profile.base}`].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+            </div>
+            {profile.bio && <p className="mt-6 max-w-[65ch] text-[1.0625rem] leading-relaxed">{profile.bio}</p>}
+            {/* every way to reach them in one row: their site first, then phone, email and reviews */}
+            {actions && (
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                {profile.website && (
+                  <a href={profile.website} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 text-[1rem] text-center ${BTN_PRIMARY}`}>
+                    Visit {operator.name}
+                    <ExternalIcon className="size-[18px]" />
+                  </a>
+                )}
+                {profile.phone && (
+                  <a href={telHref(profile.phone)} className={ACTION}>
+                    <PhoneIcon className="size-[18px]" />
+                    <span className="sr-only">Call</span>
+                    {profile.phone}
+                  </a>
+                )}
+                {profile.email && (
+                  <a href={`mailto:${profile.email}`} className={ACTION}>
+                    <MailIcon className="size-[18px]" />
+                    <span className="sr-only">Email</span>
+                    {profile.email}
+                  </a>
+                )}
+                {profile.reviews.map((r) => (
+                  <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className={ACTION}>
+                    <Star className="size-[18px] text-warn" />
+                    Reviews on {r.site}
+                  </a>
+                ))}
+              </div>
+            )}
+            <RatingBadges ratings={operator.ratings} className="mt-6" />
+          </div>
+
+          <div className="rounded-3xl bg-mist p-4 sm:p-7">
+            {/* equal columns with a rule between them, whatever the figures' lengths */}
+            <dl aria-label="Their trips in numbers" className="grid auto-cols-fr grid-flow-col divide-x divide-ink/10">
+              {stats.map(({ icon: Icon, value, label }) => (
+                <div key={label} className="flex flex-col items-center py-1 text-center">
+                  <Icon className="size-8" />
+                  <dt className="order-last mt-1.5 text-[0.8125rem] leading-snug whitespace-nowrap text-ink-soft sm:text-[0.9375rem]">{label}</dt>
+                  <dd className="mt-2.5 text-[2rem] leading-none font-black tracking-[-0.03em] tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {countries.length > 0 && (
+              <div className="mt-6 border-t border-ink/10 pt-5">
+                <h2 className="text-[0.8125rem] font-extrabold">Where they run trips</h2>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {countries.map(({ country, trips }) => {
+                    const page = landingHref({ kind: "destination", country });
+                    // too few trips there for a page of its own: search for them instead
+                    const sport = (tiles.find((t) => t.country === country)?.sports[0] ?? "tennis") as Sport;
+                    const href = destinations.has(page) ? page : searchHref(sport, "programs", { where: country });
+                    return (
+                      <li key={country}>
+                        <Link href={href} className={`px-3.5 py-1.5 text-[0.9375rem] ${PILL}`}>
+                          <LinkIcon country={country} />
+                          {countryLabel(country)}
+                          <span className="font-normal text-ink-soft tabular-nums">{trips}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </header>
+
+        <OperatorTrips tiles={tiles} rates={rates} />
+
+        <p className="mt-14 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-rule pt-6 text-[0.9375rem] text-ink-soft">
+          Run {operator.name}?
+          <PillLink href="/list-your-program">
+            Suggest an update
+          </PillLink>
         </p>
-        {operator.description && <p className="mt-5 max-w-[65ch] text-[1.0625rem] leading-relaxed">{operator.description}</p>}
-        {operator.website && (
-          <a href={operator.website} target="_blank" rel="noopener noreferrer" className={`mt-4 inline-flex items-center gap-1.5 text-[0.9375rem] ${LINK}`}>
-            {host(operator.website)}
-            <ExternalIcon className="size-4" />
-          </a>
-        )}
-        <RatingBadges ratings={operator.ratings} className="mt-6" />
-        <h2 className="mt-10 text-[1.375rem] font-extrabold tracking-[-0.02em]">Their trips</h2>
-        <ul className={`mt-6 ${TILE_GRID}`}>
-          {cards.map((t) => (
-            <li key={t.programSlug}>
-              <TripCard trip={t} sport={t.sports[0] as Sport} />
-            </li>
-          ))}
-        </ul>
       </main>
   );
 }

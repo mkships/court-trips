@@ -19,6 +19,8 @@ export const INTRO = "text-[1.0625rem] leading-relaxed";
 type Props = {
   title: ReactNode;
   intro?: ReactNode;
+  // one pill under the introduction
+  action?: ReactNode;
   // the right-hand column
   aside: ReactNode;
   // space above the header, and between the heading and the introduction
@@ -31,13 +33,14 @@ type Props = {
   asideFirst?: boolean;
 };
 
-export function PageHeader({ title, intro, aside, className = "mt-4", titleClass = H1, introClass = `mt-5 ${INTRO}`, align = "end", asideFirst = false }: Props) {
+export function PageHeader({ title, intro, action, aside, className = "mt-4", titleClass = H1, introClass = `mt-5 ${INTRO}`, align = "end", asideFirst = false }: Props) {
   return (
     <div className={`${className} ${HEADER_GRID} ${align === "end" ? "lg:items-end" : ""}`}>
       {asideFirst && <div className="min-w-0 lg:order-last">{aside}</div>}
       <div className={`min-w-0 ${align === "stretch" ? "lg:self-center" : ""}`}>
         <h1 className={titleClass}>{title}</h1>
         {intro && <p className={`max-w-[70ch] ${introClass}`}>{intro}</p>}
+        {action && <div className="mt-5">{action}</div>}
       </div>
       {!asideFirst && <div className="min-w-0">{aside}</div>}
     </div>

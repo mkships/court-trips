@@ -47,7 +47,8 @@ export const INPUT = `block w-full rounded-xl px-3.5 py-2.5 text-[1rem] placehol
 // A checkbox or radio drawn as a card. Selected is mist with an ink ring; focus outlines the whole card.
 export const CHOICE = `flex cursor-pointer items-start gap-2.5 rounded-xl px-3.5 py-2.5 has-checked:border-ink has-checked:bg-mist has-checked:shadow-[inset_0_0_0_1px_var(--color-ink)] has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${BORDER_HOVER}`;
 
-// A text link: a faint underline that turns solid on hover.
+// A link inside a sentence: a faint underline that turns solid on hover. A link that stands on its own is a
+// PillLink (components/PillLink.tsx), never underlined text.
 export const LINK =
   "font-semibold underline decoration-ink/35 decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-ink";
 

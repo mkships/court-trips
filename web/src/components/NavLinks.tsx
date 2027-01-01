@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { PillLink } from "@/components/PillLink";
 import { LinkIcon } from "@/components/LinkIcon";
-import { PinIcon } from "@/components/icons";
+import { PinIcon, SearchIcon } from "@/components/icons";
 import type { MenuLink, TripsMenu } from "@/lib/landing";
-import { LINK } from "@/lib/ui";
 
 const NAV = [
   ["/", "Home"],
@@ -132,9 +132,7 @@ export function HeaderNav({ menu }: { menu: TripsMenu }) {
           </section>
         </div>
         <p className="mx-3 mt-6 border-t border-rule pt-5">
-          <Link href="/trips" className={`text-[0.9375rem] ${LINK}`}>
-            Search all trips by month and level
-          </Link>
+          <PillLink href="/trips" icon={SearchIcon}>Search all trips by month and level</PillLink>
         </p>
       </nav>
     </>

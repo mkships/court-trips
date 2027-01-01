@@ -4,7 +4,9 @@ import { CONTAINER, H1 } from "@/components/Browse";
 import { AddMore, CompareStart, ForgetUnlisted, RemoveFromCompare } from "@/components/CompareControls";
 import { Court } from "@/components/Court";
 import { Money } from "@/components/Currency";
+import { DatePicker } from "@/components/DatePicker";
 import { OperatorMark } from "@/components/OperatorMark";
+import { PillArrow } from "@/components/PillLink";
 import { SafeImage } from "@/components/SafeImage";
 import { MAX_COMPARE, comparedSlugs, lengths, priceFrom } from "@/lib/compare";
 import { getProgram, programSlugs } from "@/lib/db";
@@ -72,9 +74,10 @@ function Dates({ program }: { program: ProgramDetail }) {
       })}
       {more > 0 && (
         <li>
-          <Link href={`/programs/${program.slug}#dates`} className={`px-3 py-1.5 text-[0.875rem] ${BTN_GHOST}`}>
+          {/* every date, without leaving the comparison */}
+          <DatePicker dates={program.sessions} path={`/programs/${program.slug}`} title={program.title} className={`px-3 py-1.5 text-[0.875rem] ${BTN_GHOST}`}>
             +{more} more {more === 1 ? "date" : "dates"}
-          </Link>
+          </DatePicker>
         </li>
       )}
     </ul>
@@ -166,7 +169,7 @@ export default async function ComparePage({ searchParams }: Props) {
                       <th key={p.slug} scope="col" abbr={p.title} className={`${CELL} relative pb-[4.75rem] text-left align-top font-normal`}>
                         {/* one link for the photo, the name and the button, which sits on the cell's floor so the
                             buttons line up whether a name takes two lines or three */}
-                        <Link href={`/programs/${p.slug}`} className="group block">
+                        <Link href={`/programs/${p.slug}`} className="group/pill block">
                           <span className="relative block aspect-[3/2] overflow-hidden rounded-2xl" style={{ backgroundColor: SURFACES[sport].surround }}>
                             {p.photos[0] ? (
                               <SafeImage sport={sport} src={p.photos[0]} alt="" fill sizes="(min-width: 640px) 25vw, 60vw" className="object-cover" />
@@ -175,7 +178,10 @@ export default async function ComparePage({ searchParams }: Props) {
                             )}
                           </span>
                           <span className="mt-3 block text-[1.0625rem] leading-snug font-extrabold text-balance">{p.title}</span>
-                          <span className={`absolute bottom-5 px-4 py-2 text-[0.875rem] group-hover:border-ink group-hover:bg-mist group-active:bg-rule ${BTN_OUTLINE}`}>View trip</span>
+                          <span className={`absolute bottom-5 min-h-10 px-4 py-2 text-[0.9375rem] leading-tight group-hover/pill:border-ink group-hover/pill:bg-mist group-active/pill:bg-rule ${BTN_OUTLINE}`}>
+                            View trip
+                            <PillArrow />
+                          </span>
                         </Link>
                         {/* a button can't sit inside the link, so it's laid over the photo's corner */}
                         <div className="absolute inset-x-3 top-0 h-0 sm:inset-x-4">

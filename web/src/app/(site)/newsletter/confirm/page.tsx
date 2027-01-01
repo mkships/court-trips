@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { H1 } from "@/components/Browse";
 import { subscriberByToken } from "@/lib/newsletter";
-import { LINK } from "@/lib/ui";
+
 import { ConfirmPanel } from "./ConfirmPanel";
 
 export const metadata: Metadata = { title: "Confirm your email | Court Trips", robots: { index: false } };
@@ -20,12 +20,12 @@ export default async function ConfirmPage({ searchParams }: { searchParams: Prom
         <>
           <h1 className={`mt-6 ${H1}`}>This link doesn&apos;t work</h1>
           <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft">
-            It may have been cut short by your email app. Copy the whole link from the email into your browser, or{" "}
-            <Link href="/newsletter" className={`text-ink ${LINK}`}>
-              sign up again
-            </Link>
-            .
+            It may have been cut short by your email app. Copy the whole link from the email into your browser, or sign
+            up again.
           </p>
+          <PillLink href="/newsletter" className="mt-5">
+            Sign up again
+          </PillLink>
         </>
       )}
     </main>

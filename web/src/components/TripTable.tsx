@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Money } from "@/components/Currency";
+import { OperatorMark } from "@/components/OperatorMark";
 import { dateRange, levelLabel } from "@/lib/format";
 import type { Operator, Trip } from "@/lib/sports";
-import { LINK } from "@/lib/ui";
+import { PILL } from "@/lib/ui";
 
+// the trip's name leads its row, so it reads as a title: bold, with an underline that fades in
+const TITLE = "underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-ink";
 const CELL = "px-3 py-3.5 align-top first:pl-0 last:pr-0";
 
 // The same trips as the cards, one line each, to compare side by side: when, from how much, for whom and
@@ -31,7 +34,7 @@ export function TripTable({ trips, operators, caption }: { trips: Trip[]; operat
             return (
               <tr key={trip.programSlug}>
                 <th scope="row" className={`${CELL} font-semibold`}>
-                  <Link href={`/programs/${trip.programSlug}`} className={LINK}>
+                  <Link href={`/programs/${trip.programSlug}`} className={TITLE}>
                     {trip.title}
                   </Link>
                 </th>
@@ -50,7 +53,8 @@ export function TripTable({ trips, operators, caption }: { trips: Trip[]; operat
                 <td className={CELL}>{levelLabel(trip.level)}</td>
                 <td className={CELL}>
                   {operator ? (
-                    <Link href={`/operators/${operator.slug}`} className={LINK}>
+                    <Link href={`/operators/${operator.slug}`} className={`py-1 pr-3 pl-1 text-[0.875rem] ${PILL}`}>
+                      <OperatorMark slug={operator.slug} name={operator.name} size={24} round />
                       {operator.name}
                     </Link>
                   ) : (

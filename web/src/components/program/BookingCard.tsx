@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { PillLink } from "@/components/PillLink";
 import { CalendarIcon, ExternalIcon, MoonIcon, StoreIcon } from "@/components/icons";
+import { OperatorMark } from "@/components/OperatorMark";
 import { ListedPrice, Money } from "@/components/Currency";
 import { PRICE_UNIT_NAMES, SESSION_STATUS as STATUS, dateRange, hostOf, tripLength } from "@/lib/format";
-import { BTN_PRIMARY, LINK, PILL } from "@/lib/ui";
+import { BTN_PRIMARY, PILL } from "@/lib/ui";
 import type { ProgramDetail } from "@/lib/sports";
 
 type Session = ProgramDetail["sessions"][number] | null;
@@ -82,9 +84,9 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
             })}
           </ul>
           {others > SHOWN_DATES && (
-            <a href="#dates" className={`mt-3 inline-block text-[0.9375rem] ${LINK}`}>
+            <PillLink href="#dates" className="mt-3">
               All {others} dates
-            </a>
+            </PillLink>
           )}
         </div>
       ) : (
@@ -108,7 +110,10 @@ export function BookingCard({ program, session }: { program: ProgramDetail; sess
         )}
         <SummaryRow icon={<StoreIcon />} label="Book with">
           {/* a marketplace takes the booking for the operator, so say both */}
-          {program.soldThrough ? `${program.soldThrough}, for ${program.organizer}` : program.organizer}
+          <span className="flex items-center justify-end gap-2.5">
+            <OperatorMark slug={program.operatorSlug} name={program.organizer} size={24} />
+            {program.soldThrough ? `${program.soldThrough}, for ${program.organizer}` : program.organizer}
+          </span>
         </SummaryRow>
       </dl>
 
@@ -129,8 +134,11 @@ export function MobileBookingBar({ program, session }: { program: ProgramDetail;
     <div data-booking-bar className="fixed inset-x-0 bottom-0 z-20 flex items-center gap-4 border-t border-rule bg-white px-4 py-3 lg:hidden">
       <div className="min-w-0 flex-1">
         <p className="truncate font-extrabold">{amount ? <Money {...amount} /> : "Price on request"}</p>
-        <a href="#dates" className="block truncate text-[0.875rem] text-ink-soft underline decoration-ink-soft/40 decoration-[1.5px] underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">
-          {session ? dateRange({ start: session.start, end: session.end, scheduleNotes: null }) : "Dates on request"}
+        <a href="#dates" className="flex items-center gap-1 text-[0.875rem] text-ink-soft transition-colors hover:text-ink">
+          <span className="truncate">{session ? dateRange({ start: session.start, end: session.end, scheduleNotes: null }) : "Dates on request"}</span>
+          <svg viewBox="0 0 16 16" className="size-3.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m3.5 6 4.5 4.5L12.5 6" />
+          </svg>
         </a>
       </div>
       <a

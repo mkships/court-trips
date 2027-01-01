@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTAINER, SPORT_NAV } from "@/components/Browse";
-import { OperatorCard, TILE_GRID } from "@/components/Cards";
+import { OPERATOR_GRID, OperatorCard } from "@/components/Cards";
+import { LinkIcon } from "@/components/LinkIcon";
 import { INTRO, PageHeader } from "@/components/PageHeader";
+import { PillLink } from "@/components/PillLink";
 import { getHomeData, getOperators } from "@/lib/db";
 import { withBrand } from "@/lib/seo";
 import { SPORTS, SPORT_NAMES, type Sport } from "@/lib/sports";
 import { coverPhoto } from "@/lib/tiles";
-import { LINK, PILL } from "@/lib/ui";
+import { PILL } from "@/lib/ui";
 
 type Props = { searchParams: Promise<{ sport?: string }> };
 
@@ -48,11 +50,13 @@ export default async function OperatorsPage({ searchParams }: Props) {
           introClass={`mt-3 text-ink-soft ${INTRO}`}
           intro={
             <>
-              The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.{" "}
-              <Link href="/for-operators" className={`text-ink ${LINK}`}>
-                Run trips yourself?
-              </Link>
+              The academies, coaches, resorts and tour operators who run the trips on Court Trips. You book directly with them.
             </>
+          }
+          action={
+            <PillLink href="/list-your-program" ask="Run trips yourself?">
+              List them free
+            </PillLink>
           }
           aside={
             <nav aria-label="Sport" className={`max-lg:mt-6 ${SPORT_NAV}`}>
@@ -63,6 +67,10 @@ export default async function OperatorsPage({ searchParams }: Props) {
                   aria-current={s === sport ? "page" : undefined}
                   className={`px-4 py-1.5 text-[0.9375rem] whitespace-nowrap lg:max-xl:px-2 ${PILL}`}
                 >
+                  {/* no room for the courts beside four labels on a small laptop */}
+                  <span className="contents lg:max-xl:hidden">
+                    <LinkIcon sport={s} />
+                  </span>
                   {s ? SPORT_NAMES[s as Sport] : "All sports"}
                 </Link>
               ))}
@@ -72,7 +80,7 @@ export default async function OperatorsPage({ searchParams }: Props) {
         {shown.length === 0 ? (
           <p className="mt-10 text-ink-soft">No operators here yet.</p>
         ) : (
-          <ul className={`mt-8 ${TILE_GRID}`}>
+          <ul className={`mt-8 ${OPERATOR_GRID}`}>
             {shown.map(({ operator, tiles }) => (
               <li key={operator.slug}>
                 <OperatorCard operator={operator} tiles={tiles} />

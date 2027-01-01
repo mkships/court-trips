@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { CurrencyPicker } from "@/components/Currency";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { OperatorMarquee } from "@/components/OperatorMarquee";
 import { inCountry } from "@/lib/country-info";
-import { getHomeData } from "@/lib/db";
+import { getHomeData, getOperators } from "@/lib/db";
 import { busiest, landingHref } from "@/lib/landing";
+import { operatorLogo } from "@/lib/operators";
 import { SPORTS, SPORT_NAMES } from "@/lib/sports";
 import { NEWSLETTER_TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
 import { BTN_DARK, PAGE } from "@/lib/ui";
@@ -46,9 +48,18 @@ async function destinations(): Promise<Column> {
   };
 }
 
+// The operators whose logo we have, in white for the ink background.
+async function operatorLogos() {
+  return (await getOperators()).flatMap(({ slug, name }) => {
+    const white = operatorLogo(slug)?.white;
+    return white ? [{ slug, name, ...white }] : [];
+  });
+}
+
 // The reversed theme: ink, with the white emblem and the wordmark's yellow "court". `on-surface` turns focus rings yellow.
 export async function Footer() {
-  const columns = [EXPLORE, await destinations(), FOR_OPERATORS];
+  const [places, logos] = await Promise.all([destinations(), operatorLogos()]);
+  const columns = [EXPLORE, places, FOR_OPERATORS];
   return (
     <footer className="on-surface mt-20 text-white md:mt-24">
       {/* the band straddles the footer's top edge: the ink behind it starts halfway down, whatever its height */}
@@ -97,6 +108,8 @@ export async function Footer() {
             </nav>
           ))}
         </div>
+
+        {logos.length > 0 && <OperatorMarquee logos={logos} />}
 
         <p className="border-t border-white/15 py-6 text-[0.8125rem] leading-relaxed text-white/60">
           Dates and prices come from each operator and can change. Converted prices are a guide; the operator charges in

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CONTAINER } from "@/components/Browse";
 import { CheckIcon } from "@/components/icons";
 import { INTRO, PageHeader } from "@/components/PageHeader";
+import { PillLink } from "@/components/PillLink";
 import { ListingForm } from "@/components/submit/ListingForm";
 import { LISTING_NEEDS } from "@/content/listing";
 import { TURNSTILE_ACTION, turnstileSiteKey } from "@/lib/turnstile";
-import { LINK } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "List your program | Court Trips",
@@ -24,11 +23,13 @@ export default function ListYourProgramPage() {
           intro={
             <>
               Tennis, pickleball or padel camps, clinics and getaways. It&apos;s free: players book with you directly and we
-              never take a cut. We check every listing before it goes live.{" "}
-              <Link href="/for-operators" className={`text-ink ${LINK}`}>
-                How listing works
-              </Link>
+              never take a cut. We check every listing before it goes live.
             </>
+          }
+          action={
+            <PillLink href="/for-operators">
+              How listing works
+            </PillLink>
           }
           align="stretch"
           aside={

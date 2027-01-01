@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useTransition } from "react";
+import { PillLink } from "@/components/PillLink";
 import { H1 } from "@/components/Browse";
-import { BTN_DARK, LINK } from "@/lib/ui";
+import { BTN_DARK } from "@/lib/ui";
 import { unsubscribe } from "../actions";
 
 const LEAD = "mt-4 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft";
@@ -19,12 +19,11 @@ export function UnsubscribeButton({ token }: { token: string }) {
       <>
         <h1 className={`mt-6 ${H1}`}>You&apos;re unsubscribed</h1>
         <p className={LEAD}>
-          You won&apos;t get any more emails from us. Changed your mind?{" "}
-          <Link href="/newsletter" className={`text-ink ${LINK}`}>
-            Sign up again
-          </Link>
-          .
+          You won&apos;t get any more emails from us. 
         </p>
+        <PillLink href="/newsletter" ask="Changed your mind?" className="mt-5">
+          Sign up again
+        </PillLink>
       </>
     );
 

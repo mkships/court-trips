@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { submitProgram } from "@/app/(site)/list-your-program/actions";
-import { CategoryIcon, LevelIcon } from "@/components/icons";
+import { CategoryIcon, LevelIcon, PlusIcon } from "@/components/icons";
 import { Choices, ErrorText, Field, INPUT, invalid, Section, SelectField, TextField } from "@/components/submit/fields";
 import { PhotoPicker, type PickedPhoto } from "@/components/submit/PhotoPicker";
 import { Turnstile, type TurnstileHandle } from "@/components/submit/Turnstile";
@@ -169,6 +169,7 @@ export function ListingForm({ siteKey, turnstileAction }: { siteKey: string; tur
               onClick={() => setRows([...rows, newRow()])}
               className={`mt-3 px-4 py-2 text-[0.9375rem] ${BTN_OUTLINE}`}
             >
+              <PlusIcon className="size-[1.125rem]" />
               Add another date
             </button>
           )}
