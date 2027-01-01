@@ -56,6 +56,15 @@ the admin tab is "Marketplaces & directories".
 - **Bot checks:** never work around one. Record the page as unread; the Mac refresh retries it with
   Claude's web tool, or someone adds the listing by hand.
 
+## SEO decisions (Jan 2027)
+
+- A sport in a country gets its own page from **two** trips; formats and country hubs still need three.
+- Trips without dates are described as a TouristTrip, not an Event (Google needs a start date). Unknown
+  prices are left out of structured data. Google and Tripadvisor ratings stay out of it too.
+- Titles stay within 60 characters and say a place once; the "| Court Trips" is dropped before the town.
+- Photo alt text names the trip or venue, not what's in the frame, because nobody has captioned the photos.
+- Landing and operator pages share a real trip photo in link previews; the illustration is the fallback.
+
 ## Harvest
 
 - Mechanics are in the README (fetch → `/harvest` in Claude Code → check → import) and the rules for

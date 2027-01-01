@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, gte, inArray, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { db as maybeDb } from "@/db";
-import { organizations, photos, programs, ratings, sessions, venues } from "@/db/schema";
+import { organizations, photos, programs, ratings, sessions, venues, type PendingChanges } from "@/db/schema";
 import { photoUrl } from "@/lib/photos";
 import { SPORTS, type Listing, type Operator, type ProgramDetail, type Rating, type Sport, type SportStats, type Venue } from "@/lib/sports";
 
@@ -27,7 +27,11 @@ const venueIsPublic = and(eq(venues.status, "active"), eq(venues.needsReview, fa
 const upcoming = gte(sessions.startDate, sql`current_date`);
 
 const placeOf = (r: { cityRegion: string | null; country: string }) => r.cityRegion || r.country;
-const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : "");
+const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
+
+const PRICE_FIELDS = ["price_min", "price_max", "currency", "price_unit", "price_notes"];
+const unconfirmed = (pending: PendingChanges | null) =>
+  !!pending && (!!pending.missing || !!pending.sessions || PRICE_FIELDS.some((f) => pending.fields && f in pending.fields));
 
 // A record's photo paths in display order, resolved to where photos are served from.
 const photoPaths = (owner: typeof photos.programId | typeof photos.venueId, id: typeof programs.id | typeof venues.id) =>
@@ -186,7 +190,8 @@ async function queryProgram(slug: string): Promise<ProgramDetail | null> {
     photos: p.photos.map((ph) => photoUrl(ph.path)),
     bookingUrl: p.bookingUrl,
     sourceUrl: p.sourceUrl ?? p.bookingUrl,
-    checkedAt: day(p.lastSeenAt ?? p.scrapedAt),
+    // a harvest that found a different price or date we haven't applied yet means the ones shown aren't confirmed
+    checkedAt: unconfirmed(p.pendingChanges) ? null : day(p.lastSeenAt ?? p.scrapedAt),
   };
 }
 

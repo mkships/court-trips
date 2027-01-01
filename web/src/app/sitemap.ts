@@ -8,6 +8,7 @@ export const revalidate = 3600;
 // Pages whose words are in the code rather than the database: the day their text last changed.
 // Update the date when you edit one.
 const WRITTEN_PAGES: Record<string, string> = {
+  "/about": "2027-01-01",
   "/for-operators": "2026-11-27",
   "/list-your-program": "2026-11-17",
   "/newsletter": "2026-11-27",

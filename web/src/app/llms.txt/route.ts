@@ -29,6 +29,8 @@ export async function GET() {
 
 Prices, dates and availability come from each operator and can change. Check the operator's own page, linked from every trip, before booking. Court Trips does not take bookings or payments.
 
+${link("About Court Trips", "/about", "what it is, how trips are chosen and checked")}
+
 ## Sports
 
 ${pages.filter((p) => p.kind === "sport" || p.kind === "format").map(landing).join("\n")}

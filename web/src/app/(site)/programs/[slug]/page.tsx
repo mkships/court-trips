@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Crumbs } from "@/components/Landing";
 import { countryLabel } from "@/lib/country-info";
 import { getRates } from "@/lib/currency";
-import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, placeLabel } from "@/lib/format";
+import { CATEGORY_NAMES, PRICE_UNIT_NAMES, levelLabel, longDay, placeLabel } from "@/lib/format";
 import { getHomeData, getProgram, getVenue, programSlugs } from "@/lib/db";
 import { breadcrumbs, tripData, type Crumb } from "@/lib/jsonld";
 import { landingAt, landingHref } from "@/lib/landing";
@@ -70,6 +70,8 @@ export default async function ProgramPage({ params, searchParams }: Props) {
   const sport = program.sports[0] as Sport;
   const [venue, { listings }, rates] = await Promise.all([program.venueSlug ? getVenue(program.venueSlug) : null, getHomeData(), getRates()]);
   const similar = similarTrips(program, listings, rates);
+
+  const priced = program.priceMin != null || program.sessions.some((s) => s.price != null);
 
   // the way back up: the sport, then the sport in this country when that has a page of its own
   const place = program.country ? landingAt(landingHref({ kind: "place", sport, country: program.country }), listings) : null;
@@ -151,6 +153,12 @@ export default async function ProgramPage({ params, searchParams }: Props) {
                 </p>
               )}
               <DateTable program={program} selected={session?.start ?? null} />
+              {program.checkedAt && (
+                <p className="mt-3 text-[0.9375rem] text-ink-soft">
+                  {priced ? "Prices checked" : "Details checked"} on <time dateTime={program.checkedAt}>{longDay(program.checkedAt)}</time>, on the
+                  operator&apos;s own page.
+                </p>
+              )}
             </Section>
 
             {program.operatorRatings.length > 0 && (
